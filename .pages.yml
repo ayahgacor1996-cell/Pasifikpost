@@ -1,4 +1,3 @@
-
 media:
   input: public/uploads
   output: /uploads
@@ -25,9 +24,18 @@ content:
         options:
           values:
             - Morotai
-            - Daerah
+            - Maluku Utara
             - Nasional
-            - Budaya
+            - Politik & Pemerintahan
+            - Hukum & Kriminal
+            - Ekonomi & Bisnis
+            - Pendidikan & Kesehatan
+            - Lingkungan & Kelautan
+            - Kabar Desa
+            - Feature
+            - Perspektif
+            - Budaya & Cerita Rakyat
+            - Advetorial
 
       - name: date
         label: Tanggal Terbit
