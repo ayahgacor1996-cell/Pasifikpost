@@ -3,212 +3,314 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d36">
-<title>PASIFIKPOST | Media Informasi dan Cerita Rakyat</title>
-<meta name="description" content="PASIFIKPOST - Suara Daerah, Cerita Indonesia. Media informasi Morotai dan Maluku Utara.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10213c">
+<title>PASIFIKPOST - Media Informasi dan Cerita Rakyat</title>
+<meta name="description" content="PASIFIKPOST menyajikan berita Morotai, Maluku Utara, nasional, dan cerita rakyat Indonesia.">
 <style>
-:root {
-  --navy:#101d36;
-  --red:#d92735;
-  --yellow:#f5c542;
-  --light:#f4f6f9;
-  --text:#202735;
-  --muted:#788292;
+:root{
+ --navy:#10213c;
+ --red:#d92735;
+ --yellow:#f5c542;
+ --bg:#f4f6f9;
+ --text:#202b3b;
+ --muted:#778295;
+ --line:#e7ebf0;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
 a{text-decoration:none;color:inherit}
-.topbar{background:var(--navy);color:#fff;padding:9px 5%;font-size:12px}
-.header{background:#fff;border-bottom:1px solid #e9edf2}
-.header-inner{max-width:1180px;margin:auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-size:30px;font-weight:900;letter-spacing:-1.5px;color:var(--navy)}
+button,input{font:inherit}
+.topline{background:var(--navy);color:#fff;padding:9px 5%;font-size:12px}
+.header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.header-inner{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{font-size:29px;font-weight:900;letter-spacing:-1.5px;color:var(--navy)}
 .brand span{color:var(--red)}
 .tagline{font-size:11px;color:var(--muted);margin-top:4px}
-.nav{display:flex;gap:24px;align-items:center;font-size:13px;font-weight:bold}
-.nav a:hover{color:var(--red)}
-.nav .active{color:var(--red)}
-.breaking{background:var(--red);color:#fff;padding:10px 5%;font-size:12px;font-weight:bold}
-.breaking span{background:#fff;color:var(--red);padding:4px 8px;margin-right:10px}
-.container{max-width:1180px;margin:30px auto;padding:0 22px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:20px}
-.section-heading h2{font-size:19px;margin:0;color:var(--navy)}
-.section-heading small{color:var(--red);font-weight:bold}
-.hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}
-.hero{position:relative;min-height:390px;border-radius:8px;overflow:hidden;background:#263b58}
-.hero img{width:100%;height:390px;object-fit:cover;display:block}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(5,13,27,.88))}
-.hero-content{position:absolute;z-index:1;bottom:25px;left:25px;right:25px;color:#fff}
-.category{display:inline-block;background:var(--red);color:#fff;padding:6px 10px;font-size:10px;font-weight:bold;border-radius:3px;margin-bottom:10px}
-.hero h1{font-size:30px;line-height:1.2;margin:0 0 10px}
-.hero p{font-size:13px;line-height:1.6;color:#e4e8ef;margin:0}
-.side-news{display:flex;flex-direction:column;gap:15px}
-.side-item{display:grid;grid-template-columns:110px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid #e8ebef}
-.side-item img{width:110px;height:85px;object-fit:cover;border-radius:5px}
-.side-item small{font-size:10px;color:var(--red);font-weight:bold}
-.side-item h3{font-size:14px;line-height:1.4;margin:6px 0}
-.side-item p{font-size:11px;color:var(--muted);margin:0}
-.quick-categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:35px 0}
-.quick-categories a{background:var(--navy);color:white;text-align:center;padding:17px 8px;border-radius:5px;font-size:13px;font-weight:bold}
-.quick-categories a:nth-child(even){background:var(--red)}
-.content-grid{display:grid;grid-template-columns:1fr 300px;gap:30px}
-.news-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.news-card{border:1px solid #e9edf2;border-radius:7px;overflow:hidden;background:#fff}
-.news-card img{width:100%;height:175px;object-fit:cover;display:block}
+.nav{display:flex;gap:22px;align-items:center;font-size:12px;font-weight:bold}
+.nav a:hover,.nav a.active{color:var(--red)}
+.search{display:flex;align-items:center;gap:5px}
+.search input{width:145px;border:1px solid var(--line);border-radius:20px;padding:9px 12px;font-size:12px;outline:none}
+.search button{border:0;background:var(--red);color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.breaking{background:var(--red);color:white;padding:11px 5%;font-size:12px}
+.breaking b{background:white;color:var(--red);padding:5px 9px;margin-right:10px}
+.container{max-width:1200px;margin:28px auto;padding:0 22px}
+.heading{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:20px}
+.heading h2{font-size:19px;color:var(--navy);margin:0}
+.heading span{font-size:11px;color:var(--red);font-weight:bold}
+.hero-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px}
+.hero{position:relative;height:410px;border-radius:8px;overflow:hidden;background:var(--navy)}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(5,15,32,.9))}
+.hero-content{position:absolute;bottom:26px;left:27px;right:27px;color:#fff;z-index:1}
+.label{display:inline-block;background:var(--red);color:#fff;padding:6px 10px;font-size:10px;font-weight:bold;border-radius:3px}
+.hero h1{font-size:32px;line-height:1.2;margin:12px 0}
+.hero p{font-size:13px;line-height:1.6;color:#e2e8f0}
+.side-list{background:#fff;border-radius:8px;padding:18px}
+.side-list h3{margin:0 0 12px;color:var(--navy);font-size:16px}
+.side-item{display:grid;grid-template-columns:105px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.side-item:last-child{border:0}
+.side-item img{width:105px;height:82px;object-fit:cover;border-radius:5px}
+.side-item small,.news-card small{font-size:10px;color:var(--red);font-weight:bold}
+.side-item h4{font-size:13px;line-height:1.4;margin:6px 0}
+.side-item p{font-size:10px;color:var(--muted);margin:0}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0 35px}
+.channels a{background:var(--navy);color:#fff;text-align:center;padding:17px 8px;border-radius:5px;font-size:12px;font-weight:bold}
+.channels a:nth-child(even){background:var(--red)}
+.channels a:hover{opacity:.85}
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:25px}
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.news-card{background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden;display:block;transition:.2s}
+.news-card:hover{transform:translateY(-3px);box-shadow:0 7px 22px #10213c15}
+.news-card img{width:100%;height:185px;object-fit:cover;display:block}
 .news-body{padding:15px}
-.news-body small{color:var(--red);font-size:10px;font-weight:bold}
-.news-body h3{font-size:16px;line-height:1.45;margin:8px 0}
+.news-body h3{font-size:16px;line-height:1.4;margin:8px 0;color:var(--navy)}
 .news-body p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
-.sidebar-box{background:var(--light);padding:18px;border-radius:7px;margin-bottom:20px}
-.sidebar-box h3{font-size:16px;color:var(--navy);margin:0 0 15px;border-bottom:2px solid var(--red);padding-bottom:10px}
-.popular-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #dfe4eb}
-.number{font-size:23px;font-weight:900;color:var(--red)}
-.popular-item p{font-size:13px;font-weight:bold;line-height:1.4;margin:0}
-.about{background:var(--navy);color:#fff;padding:35px;border-radius:8px;margin:35px 0}
+.meta{font-size:10px;color:var(--muted);margin-top:12px}
+.sidebar-box{background:#fff;border:1px solid var(--line);border-radius:7px;padding:17px;margin-bottom:18px}
+.sidebar-box h3{font-size:15px;color:var(--navy);border-bottom:2px solid var(--red);padding-bottom:11px;margin:0 0 12px}
+.popular{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.popular:last-child{border:0}
+.popular strong{font-size:23px;color:var(--red)}
+.popular p{font-size:12px;font-weight:bold;line-height:1.5;margin:2px 0}
+.sidebar-box a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sidebar-box a:hover{color:var(--red)}
+.about{background:var(--navy);color:white;padding:30px;border-radius:8px;margin:35px 0}
 .about h2{margin:0 0 10px}
-.about p{font-size:14px;line-height:1.7;color:#d9e0eb;max-width:700px}
-footer{background:#0b1426;color:#fff;padding:35px 22px;margin-top:45px}
-.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-footer p{font-size:12px;color:#c1cad8;line-height:1.7}
-footer .brand{color:white}
-@media(max-width:760px){
- .header-inner{align-items:flex-start;flex-direction:column;padding:16px}
- .brand{font-size:27px}
- .nav{width:100%;gap:17px;overflow-x:auto;white-space:nowrap;padding:8px 0;font-size:12px}
- .container{padding:0 15px;margin:22px auto}
- .hero-grid,.content-grid{grid-template-columns:1fr}
- .hero,.hero img{min-height:300px;height:300px}
- .hero h1{font-size:23px}
- .side-news{display:grid;grid-template-columns:1fr 1fr}
- .side-item{grid-template-columns:85px 1fr}
- .side-item img{width:85px;height:75px}
- .side-item h3{font-size:12px}
- .quick-categories{grid-template-columns:repeat(2,1fr);gap:9px;margin:25px 0}
- .news-list{grid-template-columns:1fr 1fr;gap:11px}
+.about p{max-width:750px;font-size:14px;line-height:1.8;color:#dce4ef}
+.empty{display:none;padding:25px;background:#fff;border-radius:7px;color:var(--muted);font-size:13px}
+footer{background:#0a1427;color:white;padding:35px 22px;margin-top:40px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{font-size:12px;line-height:1.8;color:#c5cfdd}
+footer .brand{color:#fff}
+@media(max-width:850px){
+ .header-inner{flex-wrap:wrap}
+ .nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding:8px 0}
+ .hero-grid{grid-template-columns:1fr}
+ .hero{height:340px}
+ .side-list{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+ .side-list h3{grid-column:1/-1}
+ .main-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ .topline{font-size:10px}
+ .header-inner{padding:13px 15px;gap:12px}
+ .brand{font-size:26px}
+ .search{margin-left:auto}
+ .search input{width:115px}
+ .nav{gap:17px;font-size:11px}
+ .container{padding:0 13px;margin:21px auto}
+ .hero{height:290px}
+ .hero-content{left:18px;right:18px;bottom:17px}
+ .hero h1{font-size:24px}
+ .hero p{font-size:12px}
+ .side-list{padding:13px;grid-template-columns:1fr}
+ .side-item{grid-template-columns:90px 1fr}
+ .side-item img{width:90px;height:75px}
+ .channels{grid-template-columns:repeat(2,1fr);gap:8px;margin:22px 0}
+ .channels a{padding:14px 5px;font-size:11px}
+ .news-grid{gap:10px}
  .news-card img{height:115px}
  .news-body{padding:10px}
  .news-body h3{font-size:13px}
  .news-body p{font-size:11px}
- .about{padding:23px}
+ .meta{font-size:9px}
+ .heading h2{font-size:16px}
+ .about{padding:22px}
 }
-@media(max-width:380px){
- .side-news{grid-template-columns:1fr}
- .news-list{grid-template-columns:1fr}
+@media(max-width:360px){
+ .news-grid{grid-template-columns:1fr}
  .news-card img{height:180px}
 }
 </style>
 </head>
 <body>
 
-<div class="topbar">PASIFIKPOST | Morotai, Maluku Utara</div>
+<div class="topline">PASIFIKPOST | MOROTAI, MALUKU UTARA</div>
 
 <header class="header">
  <div class="header-inner">
-  <div>
-   <a class="brand" href="#">PASIFIK<span>POST</span></a>
+  <a href="index.html">
+   <div class="brand">PASIFIK<span>POST</span></div>
    <div class="tagline">Media Informasi dan Cerita Rakyat</div>
-  </div>
+  </a>
   <nav class="nav">
-   <a class="active" href="#">BERANDA</a>
+   <a class="active" href="index.html">BERANDA</a>
    <a href="#daerah">DAERAH</a>
    <a href="#nasional">NASIONAL</a>
    <a href="#budaya">CERITA RAKYAT</a>
    <a href="#tentang">TENTANG KAMI</a>
   </nav>
+  <form class="search" id="searchForm">
+   <input id="searchInput" type="search" placeholder="Cari berita...">
+   <button aria-label="Cari" type="submit">⌕</button>
+  </form>
  </div>
 </header>
 
-<div class="breaking"><span>INFO</span> Suara Daerah, Cerita Indonesia</div>
+<div class="breaking"><b>INFO</b> Suara Daerah, Cerita Indonesia.</div>
 
 <main class="container">
- <div class="section-heading">
+
+ <div class="heading">
   <h2>BERITA PILIHAN</h2>
-  <small>PASIFIKPOST</small>
+  <span>PASIFIKPOST</span>
  </div>
 
  <section class="hero-grid">
-  <article class="hero">
+  <a class="hero" href="berita.html?artikel=utama">
    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200" alt="Pemandangan alam kepulauan">
    <div class="hero-content">
-    <span class="category">LIPUTAN UTAMA</span>
+    <span class="label">LIPUTAN UTAMA</span>
     <h1>Suara Daerah, Cerita Indonesia</h1>
-    <p>Mengangkat kehidupan, peristiwa, dan suara masyarakat Morotai serta Maluku Utara.</p>
+    <p>Mengangkat kehidupan, persoalan, peristiwa, dan suara masyarakat Morotai serta Maluku Utara.</p>
    </div>
-  </article>
+  </a>
 
-  <div class="side-news">
-   <article class="side-item">
-    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" alt="Ilustrasi informasi">
-    <div><small>DAERAH</small><h3>Ruang Berita PASIFIKPOST</h3><p>Morotai dan Maluku Utara</p></div>
-   </article>
-   <article class="side-item">
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400" alt="Ilustrasi nasional">
-    <div><small>NASIONAL</small><h3>Berita dan Peristiwa Indonesia</h3><p>Kabar Indonesia</p></div>
-   </article>
-   <article class="side-item">
-    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=400" alt="Ilustrasi alam">
-    <div><small>BUDAYA</small><h3>Merawat Cerita dan Warisan Daerah</h3><p>Tradisi dan budaya</p></div>
-   </article>
+  <div class="side-list">
+   <h3>JELAJAHI KABAR</h3>
+   <a class="side-item" href="berita.html?artikel=daerah">
+    <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=400" alt="Laut dan pesisir">
+    <div><small>DAERAH</small><h4>Ruang Berita Morotai dan Maluku Utara</h4><p>Kanal daerah</p></div>
+   </a>
+   <a class="side-item" href="berita.html?artikel=nasional">
+    <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400" alt="Pemandangan kota">
+    <div><small>NASIONAL</small><h4>Berita dan Peristiwa Indonesia</h4><p>Kanal nasional</p></div>
+   </a>
+   <a class="side-item" href="berita.html?artikel=budaya">
+    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=400" alt="Hutan tropis">
+    <div><small>CERITA RAKYAT</small><h4>Merawat Cerita dan Warisan Daerah</h4><p>Kanal budaya</p></div>
+   </a>
   </div>
  </section>
 
- <nav class="quick-categories">
+ <nav class="channels">
   <a href="#daerah">BERITA DAERAH</a>
   <a href="#nasional">NASIONAL</a>
   <a href="#budaya">CERITA RAKYAT</a>
   <a href="#tentang">TENTANG KAMI</a>
  </nav>
 
- <div class="content-grid">
-  <section id="daerah">
-   <div class="section-heading"><h2>BERITA TERKINI</h2><small>DAERAH & NASIONAL</small></div>
-   <div class="news-list">
-     <a href="berita.html" class="news-card">">
-     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="Laut dan pesisir">
-     <div class="news-body"><small>MALUKU UTARA</small><h3>Perkembangan dan kehidupan masyarakat kepulauan</h3><p>Ruang untuk menyajikan laporan dan informasi terbaru dari daerah.</p></div>
-    </a>
-    <article class="news-card" id="nasional">
-     <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=700" alt="Suasana perkotaan">
-     <div class="news-body"><small>NASIONAL</small><h3>Informasi penting dari berbagai wilayah Indonesia</h3><p>Berita nasional disajikan secara lugas, akurat, dan berimbang.</p></div>
-    </article>
-    <article class="news-card" id="budaya">
-     <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Hutan tropis">
-     <div class="news-body"><small>CERITA RAKYAT</small><h3>Kisah, tradisi, dan warisan budaya Nusantara</h3><p>Merekam cerita dan kekayaan budaya masyarakat kepulauan.</p></div>
-    </article>
-    <article class="news-card">
-     <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="Pemandangan alam">
-     <div class="news-body"><small>MOROTAI</small><h3>Mengangkat suara dan kehidupan masyarakat lokal</h3><p>Informasi dari masyarakat, untuk masyarakat.</p></div>
-    </article>
+ <div class="main-grid">
+  <section>
+   <div class="heading" id="daerah">
+    <h2>BERITA TERKINI</h2>
+    <span>JELAJAHI BERITA</span>
    </div>
+
+   <div class="news-grid" id="newsGrid">
+
+    <a class="news-card" data-search="morotai maluku utara daerah masyarakat kepulauan" href="berita.html?artikel=daerah">
+     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="Laut dan pesisir">
+     <div class="news-body">
+      <small>MALUKU UTARA</small>
+      <h3>Perkembangan dan Kehidupan Masyarakat Kepulauan</h3>
+      <p>Ruang untuk menyajikan laporan dan informasi terbaru dari daerah.</p>
+      <div class="meta">KANAL DAERAH</div>
+     </div>
+    </a>
+
+    <a class="news-card" id="nasional" data-search="nasional indonesia peristiwa berita" href="berita.html?artikel=nasional">
+     <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=700" alt="Suasana perkotaan">
+     <div class="news-body">
+      <small>NASIONAL</small>
+      <h3>Informasi Penting dari Berbagai Wilayah Indonesia</h3>
+      <p>Berita nasional disajikan secara lugas, akurat, dan berimbang.</p>
+      <div class="meta">KANAL NASIONAL</div>
+     </div>
+    </a>
+
+    <a class="news-card" id="budaya" data-search="cerita rakyat tradisi budaya warisan daerah" href="berita.html?artikel=budaya">
+     <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Hutan tropis">
+     <div class="news-body">
+      <small>CERITA RAKYAT</small>
+      <h3>Kisah, Tradisi, dan Warisan Budaya Nusantara</h3>
+      <p>Merekam cerita dan kekayaan budaya masyarakat kepulauan.</p>
+      <div class="meta">KANAL CERITA RAKYAT</div>
+     </div>
+    </a>
+
+    <a class="news-card" data-search="morotai masyarakat kehidupan lokal" href="berita.html?artikel=morotai">
+     <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="Pemandangan alam">
+     <div class="news-body">
+      <small>MOROTAI</small>
+      <h3>Mengangkat Suara dan Kehidupan Masyarakat Lokal</h3>
+      <p>Informasi dari masyarakat, untuk masyarakat.</p>
+      <div class="meta">KANAL DAERAH</div>
+     </div>
+    </a>
+
+   </div>
+   <div class="empty" id="emptyMessage">Berita yang Anda cari belum ditemukan.</div>
   </section>
 
   <aside>
    <div class="sidebar-box">
     <h3>PALING BANYAK DIBACA</h3>
-    <div class="popular-item"><span class="number">01</span><p>Berita dan perkembangan dari Maluku Utara</p></div>
-    <div class="popular-item"><span class="number">02</span><p>Kisah masyarakat dan kehidupan di Morotai</p></div>
-    <div class="popular-item"><span class="number">03</span><p>Tradisi dan cerita rakyat kepulauan</p></div>
+    <a class="popular" href="berita.html?artikel=daerah"><strong>01</strong><p>Berita dan perkembangan dari Maluku Utara</p></a>
+    <a class="popular" href="berita.html?artikel=morotai"><strong>02</strong><p>Kisah masyarakat dan kehidupan di Morotai</p></a>
+    <a class="popular" href="berita.html?artikel=budaya"><strong>03</strong><p>Tradisi dan cerita rakyat kepulauan</p></a>
    </div>
    <div class="sidebar-box">
     <h3>KANAL PASIFIKPOST</h3>
-    <p>Daerah</p><p>Nasional</p><p>Cerita Rakyat</p><p>Feature</p>
+    <a href="#daerah">Daerah</a>
+    <a href="#nasional">Nasional</a>
+    <a href="#budaya">Cerita Rakyat</a>
+    <a href="#tentang">Feature</a>
    </div>
   </aside>
  </div>
 
  <section class="about" id="tentang">
-  <h2>PASIFIKPOST</h2>
-  <p><strong>Media Informasi dan Cerita Rakyat.</strong> Suara Daerah, Cerita Indonesia. Kami mengangkat kehidupan, persoalan, peristiwa, dan suara masyarakat Morotai serta Maluku Utara dengan jurnalisme yang kritis, akurat, berimbang, dan mudah dipahami.</p>
+  <h2>TENTANG PASIFIKPOST</h2>
+  <p><strong>Media Informasi dan Cerita Rakyat.</strong> Suara Daerah, Cerita Indonesia. PASIFIKPOST mengangkat kehidupan, persoalan, peristiwa, dan suara masyarakat Morotai serta Maluku Utara dengan jurnalisme yang kritis, akurat, berimbang, dan mudah dipahami.</p>
  </section>
+
 </main>
 
 <footer>
  <div class="footer-inner">
-  <div><div class="brand">PASIFIK<span>POST</span></div><p>Media Informasi dan Cerita Rakyat<br>Suara Daerah, Cerita Indonesia.</p></div>
-  <div><strong>Wilayah Liputan</strong><p>Morotai, Maluku Utara<br>Indonesia</p></div>
-  <div><strong>© 2027 PASIFIKPOST</strong><p>Jurnalisme lokal untuk semua.</p></div>
+  <div>
+   <div class="brand">PASIFIK<span>POST</span></div>
+   <p>Media Informasi dan Cerita Rakyat<br>Suara Daerah, Cerita Indonesia.</p>
+  </div>
+  <div>
+   <strong>WILAYAH LIPUTAN</strong>
+   <p>Morotai, Maluku Utara<br>Indonesia</p>
+  </div>
+  <div>
+   <strong>© 2027 PASIFIKPOST</strong>
+   <p>Jurnalisme lokal untuk semua.</p>
+  </div>
  </div>
 </footer>
+
+<script>
+const form=document.getElementById('searchForm');
+const input=document.getElementById('searchInput');
+const cards=[...document.querySelectorAll('.news-card')];
+const empty=document.getElementById('emptyMessage');
+
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ const q=input.value.trim().toLowerCase();
+ let shown=0;
+ cards.forEach(card=>{
+  const match=card.innerText.toLowerCase().includes(q) ||
+   (card.dataset.search||'').includes(q);
+  card.style.display=match?'block':'none';
+  if(match) shown++;
+ });
+ empty.style.display=shown?'none':'block';
+ document.getElementById('daerah').scrollIntoView({behavior:'smooth'});
+});
+input.addEventListener('input',function(){
+ if(!input.value.trim()){
+  cards.forEach(card=>card.style.display='block');
+  empty.style.display='none';
+ }
+});
+</script>
 
 </body>
 </html>
