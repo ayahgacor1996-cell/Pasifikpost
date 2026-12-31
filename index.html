@@ -34,6 +34,10 @@ button,input{font:inherit}
 .search button{border:0;background:var(--red);color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer}
 .breaking{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:10px max(5%,calc((100% - 1156px)/2));font-size:12px;line-height:1.5}
 .breaking b{display:inline-flex;align-items:center;flex-shrink:0;background:var(--yellow);color:var(--navy);padding:5px 10px;border-radius:3px;font-size:10px;letter-spacing:.6px}
+.breaking-window{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.breaking-text{display:inline-block;min-width:max-content;padding-left:100%;animation:breaking-scroll 19s linear infinite}
+@keyframes breaking-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.breaking-text{padding-left:0;animation:none;white-space:normal}}
 .breaking b{background:white;color:var(--red);padding:5px 9px;margin-right:10px}
 .container{max-width:1200px;margin:28px auto;padding:0 22px}
 .heading{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:20px}
@@ -89,6 +93,7 @@ footer .brand{color:#fff}
 @media(max-width:550px){
  .breaking{gap:8px;padding:9px 13px;font-size:11px}
  .breaking b{font-size:9px;padding:5px 7px}
+ .breaking-text{animation-duration:19s}
  .topline{font-size:10px}
  .header-inner{padding:13px 15px;gap:12px}
  .brand{font-size:26px}
@@ -141,7 +146,7 @@ footer .brand{color:#fff}
  </div>
 </header>
 
-<div class="breaking"><b>BREAKING NEWS</b> Ikuti perkembangan berita terbaru dari Morotai, Maluku Utara, dan Indonesia.</div>
+<div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><span class="breaking-text" id="breakingText" aria-live="polite">Menunggu berita terbaru dari redaksi PASIFIKPOST.</span></div></div>
 
 <main class="container">
 
@@ -368,6 +373,27 @@ input.addEventListener('input',function(){
   }));
   return articles.filter(function(item){return item&&item.status==="terbit"&&item.title;});
  }
+ function startBreakingTicker(articles){
+  const ticker=document.getElementById("breakingText");
+  if(!ticker)return;
+  const headlines=articles.slice().sort(function(a,b){
+   return (Date.parse(b.date)||0)-(Date.parse(a.date)||0);
+  }).map(function(item){return item.title;}).filter(Boolean);
+  if(!headlines.length){ticker.textContent="Belum ada berita terbaru yang diterbitkan. Nantikan informasi dari redaksi PASIFIKPOST.";
+   ticker.style.paddingLeft="0";ticker.style.animation="none";return;
+  }
+  let current=0;
+  function showHeadline(){
+   ticker.textContent=headlines[current];
+   ticker.style.animation="none";
+   ticker.style.paddingLeft="100%";
+   void ticker.offsetWidth;
+   ticker.style.animation="";
+   current=(current+1)%headlines.length;
+  }
+  showHeadline();
+  if(headlines.length>1)window.setInterval(showHeadline,19000);
+ }
  async function start(){
   let articles;
   try{articles=await getPublishedArticles();}
@@ -376,6 +402,7 @@ input.addEventListener('input',function(){
    if(grid) grid.insertAdjacentHTML("beforeend",'<p class="cms-note">Berita dari panel redaksi belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>');
    return;
   }
+  startBreakingTicker(articles);
   const grid=document.getElementById("newsGrid");
   if(grid){
    if(articles.length){
