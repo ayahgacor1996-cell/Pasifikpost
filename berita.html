@@ -211,5 +211,111 @@ document.getElementById("intro").textContent = article.intro;
 document.title = article.title + " - PASIFIKPOST";
 </script>
 
+<script>
+(function(){
+ "use strict";
+ const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";
+ function esc(value){
+  return String(value||"").replace(/[&<>"']/g,function(c){
+   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+ }
+ function parseMarkdownFile(source,filename){
+  const match=source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+  const meta={};
+  if(match){
+   match[1].split(/\r?\n/).forEach(function(line){
+    const field=line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if(field) meta[field[1]]=field[2].trim().replace(/^["']|["']$/g,"");
+   });
+  }
+  return {
+   title:meta.title||"",
+   slug:(meta.slug||filename.replace(/\.md$/i,"")).trim(),
+   category:meta.category||"Daerah",
+   date:meta.date||"",
+   author:meta.author||"Redaksi PASIFIKPOST",
+   excerpt:meta.excerpt||"",
+   image:meta.image||"",
+   status:(meta.status||"Draft").toLowerCase(),
+   body:match?match[2]:source
+  };
+ }
+ function renderBody(source){
+  return String(source||"").trim().split(/\n\s*\n/).map(function(block){
+   const value=esc(block.trim()).replace(/\n/g,"<br>");
+   if(!value)return "";
+   if(value.indexOf("### ")===0)return "<h3>"+value.slice(4)+"</h3>";
+   if(value.indexOf("## ")===0)return "<h2>"+value.slice(3)+"</h2>";
+   if(value.indexOf("# ")===0)return "<h2>"+value.slice(2)+"</h2>";
+   return "<p>"+value+"</p>";
+  }).join("");
+ }
+ async function getPublishedArticles(){
+  const response=await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});
+  if(!response.ok) throw new Error("Daftar berita belum dapat dibaca.");
+  const files=await response.json();
+  const markdownFiles=files.filter(function(file){return file.type==="file"&&/\.md$/i.test(file.name);});
+  const articles=await Promise.all(markdownFiles.map(async function(file){
+   const response=await fetch(file.download_url);
+   if(!response.ok)return null;
+   return parseMarkdownFile(await response.text(),file.name);
+  }));
+  return articles.filter(function(item){return item&&item.status==="terbit"&&item.title;});
+ }
+ async function start(){
+  let articles;
+  try{articles=await getPublishedArticles();}
+  catch(error){
+   const grid=document.getElementById("newsGrid");
+   if(grid) grid.insertAdjacentHTML("beforeend",'<p class="cms-note">Berita dari panel redaksi belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>');
+   return;
+  }
+  const grid=document.getElementById("newsGrid");
+  if(grid){
+   if(articles.length){
+    grid.innerHTML=articles.map(function(item){
+     const photo=item.image?'<img src="'+esc(item.image)+'" alt="'+esc(item.title)+'">':'';
+     return '<a class="news-card" href="berita.html?slug='+encodeURIComponent(item.slug)+'">'+photo+
+      '<div class="news-body"><small>'+esc(item.category.toUpperCase())+'</small><h3>'+esc(item.title)+'</h3>'+
+      '<p>'+esc(item.excerpt)+'</p><div class="meta">'+esc(item.date)+' · '+esc(item.author)+'</div></div></a>';
+    }).join("");
+   }else{
+    grid.innerHTML='<p class="cms-note">Belum ada berita berstatus Terbit. Berita akan tampil di sini setelah diterbitkan melalui panel redaksi.</p>';
+   }
+  }
+  const slug=new URLSearchParams(window.location.search).get("slug");
+  if(slug){
+   const item=articles.find(function(entry){return entry.slug===slug;});
+   const title=document.getElementById("title");
+   const category=document.getElementById("category");
+   const intro=document.getElementById("intro");
+   if(item&&title&&category){
+    category.textContent=item.category.toUpperCase();
+    title.textContent=item.title;
+    document.title=item.title+" - PASIFIKPOST";
+    const meta=document.querySelector(".meta");
+    if(meta)meta.textContent=(item.date?item.date+" | ":"")+item.author;
+    const cover=document.querySelector(".cover");
+    if(cover){
+     if(item.image)cover.innerHTML='<img src="'+esc(item.image)+'" alt="'+esc(item.title)+'" style="width:100%;max-height:460px;object-fit:cover;border-radius:8px">';
+     else cover.style.display="none";
+    }
+    const content=document.querySelector(".content");
+    if(content)content.innerHTML=renderBody(item.body)||"<p>"+esc(item.excerpt)+"</p>";
+    const notice=document.querySelector(".notice");
+    if(notice)notice.style.display="none";
+    if(intro)intro.style.display="none";
+   }else if(title){
+    category.textContent="BERITA TIDAK DITEMUKAN";
+    title.textContent="Berita tidak tersedia";
+    if(intro)intro.textContent="Artikel mungkin masih berstatus Draft atau tautannya tidak ditemukan.";
+   }
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
+ else start();
+})();
+</script>
 </body>
 </html>
