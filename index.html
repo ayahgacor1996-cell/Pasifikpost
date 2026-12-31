@@ -58,6 +58,11 @@ button,input{font:inherit}
 .channels a{background:var(--navy);color:#fff;text-align:center;padding:17px 8px;border-radius:5px;font-size:12px;font-weight:bold}
 .channels a:nth-child(even){background:var(--red)}
 .channels a:hover{opacity:.85}
+.category-directory{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;margin:0 0 32px}
+.category-directory h2{font-size:18px;color:var(--navy);margin:0 0 15px}
+.category-links{display:flex;flex-wrap:wrap;gap:9px}
+.category-links a{display:inline-block;background:#f1f4f8;border:1px solid #e1e7ef;color:var(--navy);padding:9px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.category-links a:hover{background:var(--navy);color:#fff}
 .main-grid{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:25px}
 .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .news-card{background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden;display:block;transition:.2s}
@@ -192,6 +197,25 @@ footer .brand{color:#fff}
   <a href="#budaya">CERITA RAKYAT</a>
   <a href="#tentang">TENTANG KAMI</a>
  </nav>
+
+ <section class="category-directory" aria-label="Kategori berita">
+  <h2>JELAJAHI KATEGORI</h2>
+  <div class="category-links">
+   <a href="berita.html?kategori=Morotai">Morotai</a>
+   <a href="berita.html?kategori=Maluku%20Utara">Maluku Utara</a>
+   <a href="berita.html?kategori=Nasional">Nasional</a>
+   <a href="berita.html?kategori=Politik%20%26%20Pemerintahan">Politik &amp; Pemerintahan</a>
+   <a href="berita.html?kategori=Hukum%20%26%20Kriminal">Hukum &amp; Kriminal</a>
+   <a href="berita.html?kategori=Ekonomi%20%26%20Bisnis">Ekonomi &amp; Bisnis</a>
+   <a href="berita.html?kategori=Pendidikan%20%26%20Kesehatan">Pendidikan &amp; Kesehatan</a>
+   <a href="berita.html?kategori=Lingkungan%20%26%20Kelautan">Lingkungan &amp; Kelautan</a>
+   <a href="berita.html?kategori=Kabar%20Desa">Kabar Desa</a>
+   <a href="berita.html?kategori=Feature">Feature</a>
+   <a href="berita.html?kategori=Perspektif">Perspektif</a>
+   <a href="berita.html?kategori=Budaya%20%26%20Cerita%20Rakyat">Budaya &amp; Cerita Rakyat</a>
+   <a href="berita.html?kategori=Advetorial">Advetorial</a>
+  </div>
+ </section>
 
  <div class="main-grid">
   <section>
