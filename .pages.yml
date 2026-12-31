@@ -1,0 +1,58 @@
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: berita
+    label: Berita
+    type: file
+    path: data/berita.json
+    list: true
+    fields:
+      - name: title
+        label: Judul Berita
+        type: string
+        required: true
+
+      - name: slug
+        label: Tautan Berita
+        type: string
+
+      - name: category
+        label: Kategori
+        type: select
+        options:
+          values:
+            - Morotai
+            - Daerah
+            - Nasional
+            - Budaya
+
+      - name: date
+        label: Tanggal Terbit
+        type: date
+
+      - name: author
+        label: Nama Penulis
+        type: string
+
+      - name: excerpt
+        label: Ringkasan Berita
+        type: text
+
+      - name: image
+        label: Foto Berita
+        type: image
+
+      - name: status
+        label: Status Berita
+        type: select
+        options:
+          values:
+            - Draft
+            - Terbit
+
+      - name: body
+        label: Isi Berita
+        type: rich-text
