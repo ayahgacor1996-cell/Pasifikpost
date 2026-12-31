@@ -6,9 +6,9 @@ media:
 content:
   - name: berita
     label: Berita
-    type: file
-    path: data/berita.json
-    list: true
+    type: collection
+    path: content/berita
+    filename: "{primary}.md"
     fields:
       - name: title
         label: Judul Berita
