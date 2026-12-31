@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASIFIKPOST | Media Informasi dan Cerita Rakyat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#172536}
+header{background:white;padding:22px 5%;border-bottom:5px solid #f5c542}
+.logo{font-size:32px;font-weight:900;color:#102b4e}
+.logo span{color:#d62828}
+.tag{font-size:11px;letter-spacing:2px}
+nav{background:#102b4e;padding:15px 5%;color:white;overflow:auto;white-space:nowrap}
+nav a{color:white;text-decoration:none;margin-right:18px;font-size:13px}
+.breaking{padding:15px;background:white;margin:20px 5%}
+.breaking b{background:#d62828;color:white;padding:8px}
+main{margin:20px 5%}
+.hero{background:#102b4e;color:white;padding:55px 30px;border-left:8px solid #d62828}
+.hero h1{font-size:35px;max-width:650px}
+.hero p{color:#ddd}
+h2{border-bottom:3px solid #102b4e;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;padding:22px;border-bottom:4px solid #f5c542}
+.card small{color:#d62828;font-weight:bold}
+.card h3{line-height:1.4}
+footer{background:#102b4e;color:white;padding:35px 5%;margin-top:40px}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.hero h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PASIFIK<span>POST</span></div>
+<div class="tag">MEDIA INFORMASI DAN CERITA RAKYAT</div>
+</header>
+<nav>
+<a href="#">BERANDA</a>
+<a href="#berita">DAERAH</a>
+<a href="#berita">NASIONAL</a>
+<a href="#berita">POLITIK</a>
+<a href="#berita">HUKUM</a>
+<a href="#berita">EKONOMI</a>
+<a href="#opini">OPINI</a>
+<a href="#cerita">CERITA RAKYAT</a>
+</nav>
+<div class="breaking"><b>INFO TERKINI</b> Suara Daerah, Cerita Indonesia.</div>
+<main>
+<section class="hero">
+<small>PORTAL BERITA MOROTAI DAN MALUKU UTARA</small>
+<h1>Mengawal Suara Daerah, Mengangkat Cerita Indonesia.</h1>
+<p>Informasi yang kritis, lugas, akurat, dan berimbang.</p>
+</section>
+<h2 id="berita">BERITA TERBARU</h2>
+<section class="grid">
+<article class="card">
+<small>DAERAH</small>
+<h3>Morotai dan Dinamika Kehidupan Masyarakat</h3>
+<p>Ruang berita untuk mengangkat persoalan dan perkembangan daerah.</p>
+</article>
+<article class="card">
+<small>LINGKUNGAN</small>
+<h3>Menjaga Lingkungan dan Masa Depan Daerah</h3>
+<p>Informasi tentang lingkungan dan kepentingan masyarakat.</p>
+</article>
+<article class="card">
+<small>EKONOMI</small>
+<h3>Potensi Lokal dan Kehidupan Ekonomi Warga</h3>
+<p>Mengangkat perkembangan ekonomi masyarakat.</p>
+</article>
+</section>
+<h2 id="opini">OPINI</h2>
+<p>Ruang gagasan, kritik, dan percakapan publik.</p>
+<h2 id="cerita">CERITA RAKYAT</h2>
+<p>Merekam kisah, tradisi, dan warisan masyarakat.</p>
+</main>
+<footer>
+<h2>PASIFIKPOST</h2>
+<p>Media Informasi dan Cerita Rakyat</p>
+<p>Suara Daerah, Cerita Indonesia.</p>
+<p>Morotai – Maluku Utara – Indonesia</p>
+</footer>
+</body>
+</html>
