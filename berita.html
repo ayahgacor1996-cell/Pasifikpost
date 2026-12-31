@@ -1,332 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10213c">
 <title>Berita - PASIFIKPOST</title>
+<meta name="description" content="Jelajahi berita Morotai, Maluku Utara, nasional, budaya, dan berbagai rubrik PASIFIKPOST.">
 <style>
-:root {
-  --navy:#10213c;
-  --red:#d92735;
-  --yellow:#f5c542;
-  --light:#f4f6f9;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:#202938;
-  background:var(--light);
-  line-height:1.7;
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:20px;
-  border-bottom:5px solid var(--yellow);
-}
-.header-inner {
-  max-width:1000px;
-  margin:auto;
-}
-.logo {
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-.logo span {color:var(--yellow)}
-.tagline {
-  font-size:12px;
-  color:#e4e9f1;
-}
-nav {margin-top:15px}
-nav a {
-  color:white;
-  text-decoration:none;
-  margin-right:18px;
-  font-size:14px;
-}
-main {
-  max-width:850px;
-  margin:30px auto;
-  padding:0 16px;
-}
-.article {
-  background:white;
-  padding:28px;
-  border-radius:10px;
-  box-shadow:0 3px 15px #0000000d;
-}
-.category {
-  color:var(--red);
-  font-size:13px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-h1 {
-  color:var(--navy);
-  font-size:32px;
-  line-height:1.25;
-  margin:12px 0;
-}
-.meta {
-  color:#777;
-  font-size:13px;
-  border-bottom:1px solid #eee;
-  padding-bottom:18px;
-}
-.cover {
-  width:100%;
-  min-height:220px;
-  background:linear-gradient(135deg,#10213c,#315b83);
-  border-radius:8px;
-  margin:22px 0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:white;
-  font-size:25px;
-  font-weight:bold;
-}
-.content {
-  font-size:17px;
-  color:#303947;
-}
-.content p {margin-bottom:20px}
-.notice {
-  background:#fff8df;
-  border-left:4px solid var(--yellow);
-  padding:14px;
-  font-size:14px;
-  margin-top:25px;
-}
-.back {
-  display:inline-block;
-  margin-top:25px;
-  background:var(--red);
-  color:white;
-  text-decoration:none;
-  padding:11px 18px;
-  border-radius:5px;
-  font-weight:bold;
-}
-footer {
-  text-align:center;
-  padding:25px;
-  background:var(--navy);
-  color:white;
-  font-size:13px;
-  margin-top:40px;
-}
-@media(max-width:600px) {
-  h1 {font-size:25px}
-  .article {padding:20px}
-}
+:root{--navy:#10213c;--red:#d92735;--yellow:#f5c542;--bg:#f4f6f9;--text:#202b3b;--muted:#778295;--line:#e7ebf0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg);line-height:1.7}
+a{text-decoration:none;color:inherit}.top{background:var(--navy);color:#fff;padding:9px 5%;font-size:12px}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:1100px;margin:auto;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;color:var(--navy);letter-spacing:-1px}.logo span{color:var(--red)}.tag{font-size:11px;color:var(--muted)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:12px;font-weight:bold;color:var(--navy)}nav a:hover{color:var(--red)}
+main{max-width:1100px;margin:30px auto;padding:0 20px}.intro{margin-bottom:20px}.intro h1{font-size:27px;color:var(--navy);margin:0}.intro p{color:var(--muted);margin:4px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.filters a{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:20px;font-size:12px;font-weight:bold;color:var(--navy)}.filters a.active,.filters a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.card img{display:block;width:100%;height:180px;object-fit:cover}.cardbody{padding:15px}.category{font-size:10px;color:var(--red);font-weight:bold;text-transform:uppercase}.card h2{font-size:17px;line-height:1.4;color:var(--navy);margin:7px 0}.card p{font-size:12px;color:var(--muted);margin:0}.meta{font-size:10px;color:var(--muted);margin-top:12px}
+.empty{background:#fff;padding:25px;border-radius:8px;color:var(--muted)}
+.article{max-width:850px;margin:auto;background:#fff;padding:28px;border-radius:9px}.article h1{font-size:32px;line-height:1.25;color:var(--navy);margin:10px 0}.article .cover{width:100%;max-height:460px;object-fit:cover;border-radius:8px;margin:20px 0}.bodycopy{font-size:17px;color:#303947}.bodycopy p{margin:0 0 20px}.back{display:inline-block;margin-top:20px;background:var(--red);color:#fff;padding:10px 16px;border-radius:5px;font-weight:bold}
+footer{margin-top:40px;background:#0a1427;color:#fff;text-align:center;padding:25px;font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){main{padding:0 13px;margin:22px auto}.grid{grid-template-columns:1fr 1fr;gap:10px}.card img{height:115px}.cardbody{padding:10px}.card h2{font-size:13px}.card p{font-size:11px}.article{padding:19px}.article h1{font-size:25px}.bodycopy{font-size:15px}.head{padding:13px}.logo{font-size:24px}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="logo">PASIFIK<span>POST</span></div>
-    <div class="tagline">Media Informasi dan Cerita Rakyat</div>
-    <nav>
-      <a href="index.html">Beranda</a>
-      <a href="index.html#daerah">Daerah</a>
-      <a href="index.html#nasional">Nasional</a>
-      <a href="index.html#budaya">Budaya</a>
-    </nav>
-  </div>
-</header>
-
+<div class="top">PASIFIKPOST | MOROTAI, MALUKU UTARA</div>
+<header><div class="head">
+ <a href="index.html"><div class="logo">PASIFIK<span>POST</span></div><div class="tag">Media Informasi dan Cerita Rakyat</div></a>
+ <nav><a href="index.html">BERANDA</a><a href="tentang-kami.html">TENTANG KAMI</a><a href="kontak.html">KONTAK</a><a href="pedoman-media-siber.html">PEDOMAN MEDIA SIBER</a></nav>
+</div></header>
 <main>
-  <article class="article">
-    <div class="category" id="category">BERITA PASIFIKPOST</div>
-    <h1 id="title">Selamat Datang di PASIFIKPOST</h1>
-    <div class="meta">PASIFIKPOST | Media Informasi dan Cerita Rakyat</div>
-    <div class="cover">PASIFIKPOST</div>
-
-    <div class="content">
-      <p id="intro">
-        Halaman berita PASIFIKPOST.
-      </p>
-      <p>
-        Konten berita akan ditampilkan setelah naskah jurnalistik
-        yang telah diperiksa dan diverifikasi dimasukkan oleh redaksi.
-      </p>
-    </div>
-
-    <div class="notice">
-      <strong>Catatan redaksi:</strong> Halaman ini merupakan kerangka
-      artikel. Isi berita harus dilengkapi dengan fakta, data, dan
-      keterangan narasumber yang telah diverifikasi.
-    </div>
-
-    <a href="index.html" class="back">← Kembali ke Beranda</a>
-  </article>
+ <section class="intro" id="listingIntro"><h1 id="listingTitle">BERITA TERKINI</h1><p>Jelajahi laporan, kabar, dan cerita dari PASIFIKPOST.</p></section>
+ <nav class="filters" id="categoryFilters" aria-label="Filter kategori"></nav>
+ <section class="grid" id="newsGrid"><p class="empty">Memuat berita dari redaksi...</p></section>
+ <article class="article" id="articleDetail" hidden>
+  <div class="category" id="articleCategory"></div><h1 id="articleTitle"></h1><div class="meta" id="articleMeta"></div>
+  <img class="cover" id="articleImage" alt="" hidden><div class="bodycopy" id="articleBody"></div>
+  <a class="back" href="berita.html">← Kembali ke daftar berita</a>
+ </article>
 </main>
-
-<footer>
-  PASIFIKPOST © 2027<br>
-  Suara Daerah, Cerita Indonesia.
-</footer>
-
-<script>
-const articles = {
-  utama: {
-    category: "BERITA UTAMA",
-    title: "Berita Utama PASIFIKPOST",
-    intro: "Ruang untuk berita utama pilihan redaksi PASIFIKPOST."
-  },
-  daerah: {
-    category: "DAERAH",
-    title: "Berita Daerah",
-    intro: "Ruang berita mengenai perkembangan daerah Morotai dan Maluku Utara."
-  },
-  nasional: {
-    category: "NASIONAL",
-    title: "Berita Nasional",
-    intro: "Ruang berita mengenai perkembangan nasional Indonesia."
-  },
-  budaya: {
-    category: "BUDAYA",
-    title: "Budaya dan Cerita Rakyat",
-    intro: "Ruang untuk kisah budaya, tradisi, sejarah, dan cerita rakyat."
-  },
-  morotai: {
-    category: "PULAU MOROTAI",
-    title: "Kabar Pulau Morotai",
-    intro: "Ruang informasi mengenai kehidupan dan perkembangan masyarakat Pulau Morotai."
-  }
-};
-
-const params = new URLSearchParams(window.location.search);
-const key = params.get("artikel") || "utama";
-const article = articles[key] || articles.utama;
-
-document.getElementById("category").textContent = article.category;
-document.getElementById("title").textContent = article.title;
-document.getElementById("intro").textContent = article.intro;
-document.title = article.title + " - PASIFIKPOST";
-</script>
-
+<footer>PASIFIKPOST © 2027<br>Suara Daerah, Cerita Indonesia.</footer>
 <script>
 (function(){
- "use strict";
- const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";
- function esc(value){
-  return String(value||"").replace(/[&<>"']/g,function(c){
-   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
- }
- function parseMarkdownFile(source,filename){
-  const match=source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-  const meta={};
-  if(match){
-   const lines=match[1].split(/\r?\n/);
-   for(let i=0;i<lines.length;i++){
-    const field=lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
-    if(!field)continue;
-    let value=(field[2]||"").trim();
-    if(value===">"||value===">-"||value==="|"||value==="|-"){
-     const parts=[];
-     while(i+1<lines.length && /^\s+/.test(lines[i+1])){
-      i++;
-      const part=lines[i].trim();
-      if(part)parts.push(part);
-     }
-     value=parts.join(value.charAt(0)===">"?" ":"\n");
-    }
-    meta[field[1]]=value.replace(/^["']|["']$/g,"");
-   }
-  }
-  return {
-   title:meta.title||"",
-   slug:(meta.slug||filename.replace(/\.md$/i,"")).trim(),
-   category:meta.category||"Daerah",
-   date:meta.date||"",
-   author:meta.author||"Redaksi PASIFIKPOST",
-   excerpt:meta.excerpt||"",
-   image:meta.image||"",
-   status:(meta.status||"Draft").toLowerCase(),
-   body:match?match[2]:source
-  };
- }
- function renderBody(source){
-  return String(source||"").trim().split(/\n\s*\n/).map(function(block){
-   const value=esc(block.trim()).replace(/\n/g,"<br>");
-   if(!value)return "";
-   if(value.indexOf("### ")===0)return "<h3>"+value.slice(4)+"</h3>";
-   if(value.indexOf("## ")===0)return "<h2>"+value.slice(3)+"</h2>";
-   if(value.indexOf("# ")===0)return "<h2>"+value.slice(2)+"</h2>";
-   return "<p>"+value+"</p>";
-  }).join("");
- }
- async function getPublishedArticles(){
-  const response=await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});
-  if(!response.ok) throw new Error("Daftar berita belum dapat dibaca.");
-  const files=await response.json();
-  const markdownFiles=files.filter(function(file){return file.type==="file"&&/\.md$/i.test(file.name);});
-  const articles=await Promise.all(markdownFiles.map(async function(file){
-   const response=await fetch(file.download_url);
-   if(!response.ok)return null;
-   return parseMarkdownFile(await response.text(),file.name);
-  }));
-  return articles.filter(function(item){return item&&item.status==="terbit"&&item.title;});
- }
- async function start(){
-  let articles;
-  try{articles=await getPublishedArticles();}
-  catch(error){
-   const grid=document.getElementById("newsGrid");
-   if(grid) grid.insertAdjacentHTML("beforeend",'<p class="cms-note">Berita dari panel redaksi belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>');
-   return;
-  }
+"use strict";
+const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";
+const categories=["Morotai","Maluku Utara","Nasional","Politik & Pemerintahan","Hukum & Kriminal","Ekonomi & Bisnis","Pendidikan & Kesehatan","Lingkungan & Kelautan","Kabar Desa","Feature","Perspektif","Budaya & Cerita Rakyat","Advetorial"];
+const params=new URLSearchParams(location.search);
+const selected=params.get("kategori")||"";
+const slug=params.get("slug");
+const legacy=params.get("artikel");
+const legacyMap={utama:"",daerah:"Maluku Utara",nasional:"Nasional",budaya:"Budaya & Cerita Rakyat",morotai:"Morotai"};
+const filter=selected||(legacy?legacyMap[legacy]||"": "");
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function parse(source,filename){
+ const m=source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);const meta={};
+ if(m){const lines=m[1].split(/\r?\n/);for(let i=0;i<lines.length;i++){const f=lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);if(!f)continue;let v=(f[2]||"").trim();if([">",">-","|","|-"].includes(v)){const parts=[];while(i+1<lines.length&&/^\s+/.test(lines[i+1])){i++;if(lines[i].trim())parts.push(lines[i].trim());}v=parts.join(v[0]===">"?" ":"\n");}meta[f[1]]=v.replace(/^["']|["']$/g,"");}}
+ return {title:meta.title||"",slug:(meta.slug||filename.replace(/\.md$/i,"")).trim(),category:meta.category||"Morotai",date:meta.date||"",author:meta.author||"Redaksi PASIFIKPOST",excerpt:meta.excerpt||"",image:meta.image||"",status:(meta.status||"Draft").toLowerCase(),body:m?m[2]:""};
+}
+function bodyHtml(text){return String(text||"").trim().split(/\n\s*\n/).map(block=>{let v=esc(block.trim()).replace(/\n/g,"<br>");if(!v)return "";if(v.startsWith("### "))return "<h3>"+v.slice(4)+"</h3>";if(v.startsWith("## "))return "<h2>"+v.slice(3)+"</h2>";if(v.startsWith("# "))return "<h2>"+v.slice(2)+"</h2>";return "<p>"+v+"</p>";}).join("");}
+function card(a){return '<a class="card" href="berita.html?slug='+encodeURIComponent(a.slug)+'">'+(a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.title)+'">':'')+'<div class="cardbody"><div class="category">'+esc(a.category)+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.excerpt)+'</p><div class="meta">'+esc(a.date)+' · '+esc(a.author)+'</div></div></a>';}
+function filters(){const el=document.getElementById("categoryFilters");const all='<a class="'+(!filter?'active':'')+'" href="berita.html">Semua Berita</a>';el.innerHTML=all+categories.map(c=>'<a class="'+(filter.toLowerCase()===c.toLowerCase()?'active':'')+'" href="berita.html?kategori='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join("");}
+async function start(){
+ filters();
+ try{
+  const res=await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});if(!res.ok)throw new Error("Daftar berita tidak dapat dimuat.");
+  const files=await res.json();const md=files.filter(f=>f.type==="file"&&/\.md$/i.test(f.name));
+  const all=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parse(await r.text(),f.name):null;}))).filter(a=>a&&a.status==="terbit"&&a.title);
   const grid=document.getElementById("newsGrid");
-  if(grid){
-   if(articles.length){
-    grid.innerHTML=articles.map(function(item){
-     const photo=item.image?'<img src="'+esc(item.image)+'" alt="'+esc(item.title)+'">':'';
-     return '<a class="news-card" href="berita.html?slug='+encodeURIComponent(item.slug)+'">'+photo+
-      '<div class="news-body"><small>'+esc(item.category.toUpperCase())+'</small><h3>'+esc(item.title)+'</h3>'+
-      '<p>'+esc(item.excerpt)+'</p><div class="meta">'+esc(item.date)+' · '+esc(item.author)+'</div></div></a>';
-    }).join("");
-   }else{
-    grid.innerHTML='<p class="cms-note">Belum ada berita berstatus Terbit. Berita akan tampil di sini setelah diterbitkan melalui panel redaksi.</p>';
-   }
-  }
-  const slug=new URLSearchParams(window.location.search).get("slug");
   if(slug){
-   const item=articles.find(function(entry){return entry.slug===slug;});
-   const title=document.getElementById("title");
-   const category=document.getElementById("category");
-   const intro=document.getElementById("intro");
-   if(item&&title&&category){
-    category.textContent=item.category.toUpperCase();
-    title.textContent=item.title;
-    document.title=item.title+" - PASIFIKPOST";
-    const meta=document.querySelector(".meta");
-    if(meta)meta.textContent=(item.date?item.date+" | ":"")+item.author;
-    const cover=document.querySelector(".cover");
-    if(cover){
-     if(item.image)cover.innerHTML='<img src="'+esc(item.image)+'" alt="'+esc(item.title)+'" style="width:100%;max-height:460px;object-fit:cover;border-radius:8px">';
-     else cover.style.display="none";
-    }
-    const content=document.querySelector(".content");
-    if(content)content.innerHTML=renderBody(item.body)||"<p>"+esc(item.excerpt)+"</p>";
-    const notice=document.querySelector(".notice");
-    if(notice)notice.style.display="none";
-    if(intro)intro.style.display="none";
-   }else if(title){
-    category.textContent="BERITA TIDAK DITEMUKAN";
-    title.textContent="Berita tidak tersedia";
-    if(intro)intro.textContent="Artikel mungkin masih berstatus Draft atau tautannya tidak ditemukan.";
-   }
+   const a=all.find(x=>x.slug===slug);document.getElementById("listingIntro").hidden=true;document.getElementById("categoryFilters").hidden=true;grid.hidden=true;
+   const detail=document.getElementById("articleDetail");detail.hidden=false;
+   if(!a){document.getElementById("articleCategory").textContent="BERITA TIDAK DITEMUKAN";document.getElementById("articleTitle").textContent="Artikel tidak tersedia";return;}
+   document.title=a.title+" - PASIFIKPOST";document.getElementById("articleCategory").textContent=a.category;document.getElementById("articleTitle").textContent=a.title;document.getElementById("articleMeta").textContent=(a.date?a.date+" · ":"")+a.author;
+   const img=document.getElementById("articleImage");if(a.image){img.src=a.image;img.alt=a.title;img.hidden=false;}
+   document.getElementById("articleBody").innerHTML=bodyHtml(a.body)||"<p>"+esc(a.excerpt)+"</p>";return;
   }
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
- else start();
+  const filtered=filter?all.filter(a=>a.category.toLowerCase()===filter.toLowerCase()):all;
+  document.getElementById("listingTitle").textContent=filter.toUpperCase()||"BERITA TERKINI";
+  document.title=(filter?filter+" - ":"Berita Terkini - ")+"PASIFIKPOST";
+  grid.innerHTML=filtered.length?filtered.map(card).join(""):'<p class="empty">Belum ada berita berstatus Terbit pada kategori ini. Berita akan tampil setelah diterbitkan melalui panel redaksi.</p>';
+ }catch(e){document.getElementById("newsGrid").innerHTML='<p class="empty">Berita belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>';}
+}
+start();
 })();
 </script>
 </body>
