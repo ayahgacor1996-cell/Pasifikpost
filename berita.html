@@ -224,10 +224,22 @@ document.title = article.title + " - PASIFIKPOST";
   const match=source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
   const meta={};
   if(match){
-   match[1].split(/\r?\n/).forEach(function(line){
-    const field=line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if(field) meta[field[1]]=field[2].trim().replace(/^["']|["']$/g,"");
-   });
+   const lines=match[1].split(/\r?\n/);
+   for(let i=0;i<lines.length;i++){
+    const field=lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
+    if(!field)continue;
+    let value=(field[2]||"").trim();
+    if(value===">"||value===">-"||value==="|"||value==="|-"){
+     const parts=[];
+     while(i+1<lines.length && /^\s+/.test(lines[i+1])){
+      i++;
+      const part=lines[i].trim();
+      if(part)parts.push(part);
+     }
+     value=parts.join(value.charAt(0)===">"?" ":"\n");
+    }
+    meta[field[1]]=value.replace(/^["']|["']$/g,"");
+   }
   }
   return {
    title:meta.title||"",
