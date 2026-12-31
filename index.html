@@ -24,9 +24,10 @@ button,input{font:inherit}
 .topline{background:var(--navy);color:#fff;padding:9px 5%;font-size:12px}
 .header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
 .header-inner{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.brand{font-size:29px;font-weight:900;letter-spacing:-1.5px;color:var(--navy)}
+.brand{font-family:"Arial Black",Arial,Helvetica,sans-serif;font-size:31px;font-weight:900;font-style:italic;letter-spacing:-2px;line-height:1;color:var(--navy)}
 .brand span{color:var(--red)}
-.tagline{font-size:11px;color:var(--muted);margin-top:4px}
+.tagline{font-size:11px;font-weight:700;color:var(--navy);margin-top:6px;letter-spacing:.15px}
+.tagline-secondary{font-size:10px;font-style:italic;color:#687589;margin-top:2px;letter-spacing:.15px}
 .nav{display:flex;gap:22px;align-items:center;font-size:12px;font-weight:bold}
 .nav a:hover,.nav a.active{color:var(--red)}
 .search{display:flex;align-items:center;gap:5px}
@@ -90,7 +91,7 @@ footer .brand{color:#fff}
  .hero{height:340px}
  .main-grid{grid-template-columns:1fr}
 }
-@media(max-width:550px){
+@media(max-width:550px){\n .brand{font-size:27px}
  .breaking{gap:8px;padding:9px 13px;font-size:11px}
  .breaking b{font-size:9px;padding:5px 7px}
  .breaking-text{animation-duration:19s}
@@ -130,7 +131,7 @@ footer .brand{color:#fff}
  <div class="header-inner">
   <a href="index.html">
    <div class="brand">PASIFIK<span>POST</span></div>
-   <div class="tagline">Media Informasi dan Cerita Rakyat</div>
+   <div class="tagline">Media Informasi dan Cerita Rakyat</div>\n   <div class="tagline-secondary">Suara Daerah, Cerita Indonesia.</div>
   </a>
   <nav class="nav">
    <a class="active" href="index.html">BERANDA</a>
