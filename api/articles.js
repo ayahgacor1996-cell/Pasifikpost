@@ -1,4 +1,4 @@
-const {OWNER,REPO,BRANCH,getSession,json,github,safeSlug,markdown,parseMarkdown}=require("./_lib");
+const {OWNER,REPO,BRANCH,getSession,json,github,readBody,safeSlug,markdown,parseMarkdown}=require("./_lib");
 module.exports=async function(req,res){
  try{
   const session=getSession(req);if(!session)return json(res,401,{error:"Silakan masuk kembali."});
@@ -14,8 +14,7 @@ module.exports=async function(req,res){
    return json(res,200,{articles:items});
   }
   if(req.method==="POST"){
-   let raw="";for await(const chunk of req){raw+=chunk;if(raw.length>1500000)return json(res,413,{error:"Isi berita terlalu besar."});}
-   const data=JSON.parse(raw||"{}");
+   const data=await readBody(req,1500000);
    const title=String(data.title||"").trim(),body=String(data.body||"").trim();
    if(!title||!body)return json(res,400,{error:"Judul dan isi berita wajib diisi."});
    const slug=safeSlug(data.slug||title);if(!slug)return json(res,400,{error:"Tautan berita tidak valid."});
