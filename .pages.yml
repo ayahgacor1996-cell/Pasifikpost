@@ -53,6 +53,26 @@ content:
         label: Foto Berita
         type: image
 
+      - name: imageAlt
+        label: Teks Alternatif Foto
+        type: string
+
+      - name: imageCaption
+        label: Keterangan Foto
+        type: string
+
+      - name: seoTitle
+        label: Judul SEO
+        type: string
+
+      - name: seoDescription
+        label: Deskripsi SEO
+        type: text
+
+      - name: keywords
+        label: Kata Kunci SEO
+        type: string
+
       - name: status
         label: Status Berita
         type: select
