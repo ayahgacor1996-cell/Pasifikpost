@@ -391,7 +391,7 @@ input.addEventListener('input',function(){
 
  function esc(value){
   return String(value||"").replace(/[&<>\"']/g,function(c){
-   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c];
+   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
  }
 
