@@ -9,7 +9,7 @@ image: "/uploads/1000010753-1798793951232.jpg"
 imageAlt: "Foto dokumentasi untuk uji panel PASIFIKPOST."
 imageCaption: "Dokumentasi uji unggah foto redaksi."
 seoTitle: "Uji fungsi pengelolaan berita dan foto unggulan PASIFIKPOST."
-seoDescription: ""
+seoDescription: "PASIFIKPOST menguji fitur pengelolaan berita, unggah foto unggulan, dan optimasi mesin pencari."
 keywords: ""
 status: Draft
 ---
