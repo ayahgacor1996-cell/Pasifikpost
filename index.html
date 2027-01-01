@@ -443,7 +443,7 @@ input.addEventListener('input',function(){
     if(!result.ok)throw new Error(file.name+": GitHub API "+result.status);
     const payload=await result.json();
     if(!payload.content||payload.encoding!=="base64")throw new Error(file.name+": isi berkas tidak tersedia");
-    const bytes=Uint8Array.from(atob(payload.content.replace(/\\s/g,"")),function(c){return c.charCodeAt(0);});
+    const bytes=Uint8Array.from(atob(payload.content.replace(/\s/g,"")),function(c){return c.charCodeAt(0);});
     const source=new TextDecoder("utf-8").decode(bytes);
     return {article:parseMarkdownFile(source,file.name),error:null};
    }catch(error){return {article:null,error:String(error&&error.message||error)};}
@@ -486,6 +486,8 @@ input.addEventListener('input',function(){
   try{
    const result=await getPublishedArticles();
    const articles=result.articles;
+   window.kpPublishedArticles=articles;
+   window.kpStoriesLoadError="";
    startBreakingTicker(articles);
    window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:articles}));
    if(grid){
@@ -535,6 +537,11 @@ input.addEventListener('input',function(){
     }
    }
   }catch(error){
+   window.kpPublishedArticles=[];
+   window.kpStoriesLoadError=String(error&&error.message||error);
+   const ticker=document.getElementById("breakingText");
+   if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali beberapa saat lagi.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
+   window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:[]}));
    if(grid)grid.innerHTML='<p class="cms-note">Berita belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>';
    if(window.console&&console.error)console.error("KabarPasifik news loader:",error);
   }
@@ -548,9 +555,15 @@ input.addEventListener('input',function(){
 (function(){
  const track=document.getElementById("kpStoryTrack");
  if(!track)return;
- window.addEventListener("kabarpasifik:stories-ready",function(event){
-  const articles=(event.detail||[]).filter(function(item){return item&&item.title&&item.image;}).slice(0,8);
-  if(!articles.length){track.innerHTML='<div class="kp-story-empty">Story akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';return;}
+ function renderStories(source){
+  const articles=(source||[]).filter(function(item){return item&&item.title&&item.image;}).slice(0,8);
+  if(!articles.length){
+   const message=window.kpStoriesLoadError
+    ?"Story belum dapat dimuat. Silakan muat ulang halaman beberapa saat lagi."
+    :"Belum ada Story. Story akan tampil setelah redaksi menerbitkan berita dengan foto sampul.";
+   track.innerHTML='<div class="kp-story-empty">'+message+'</div>';
+   return;
+  }
   track.innerHTML=articles.map(function(item){
    const href="berita.html?slug="+encodeURIComponent(item.slug||"");
    const image=String(item.image||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -558,7 +571,9 @@ input.addEventListener('input',function(){
    const category=String(item.category||"STORY").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
    return '<a class="kp-story-card" href="'+href+'"><img loading="lazy" src="'+image+'" alt="'+title+'"><span class="kp-story-tag">'+category+'</span><span class="kp-story-title">'+title+'</span></a>';
   }).join("");
- });
+ }
+ window.addEventListener("kabarpasifik:stories-ready",function(event){renderStories(event.detail||[]);});
+ if(Array.isArray(window.kpPublishedArticles))renderStories(window.kpPublishedArticles);
 })();
 </script>
 
