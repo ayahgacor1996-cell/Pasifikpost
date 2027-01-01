@@ -233,17 +233,8 @@ footer{border-top:5px solid var(--red)}
   <span>KabarPasifik</span>
  </div>
 
- <section class="hero-grid">
-  <a class="hero" href="berita.html?artikel=utama">
-   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200" alt="Pemandangan alam kepulauan">
-   <div class="hero-content">
-    <span class="label">LIPUTAN UTAMA</span>
-    <h1>Suara Daerah, Cerita Indonesia</h1>
-    <p>Mengangkat kehidupan, persoalan, peristiwa, dan suara masyarakat Morotai serta Maluku Utara.</p>
-   </div>
-  </a>
-
-
+ <section class="hero-grid" id="featuredNews" aria-live="polite">
+  <div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>
  </section>
 
 
@@ -505,6 +496,15 @@ input.addEventListener('input',function(){
   try{
    const result=await getPublishedArticles();
    const articles=result.articles;
+   const featured=document.getElementById("featuredNews");
+   if(featured){
+    const lead=articles.find(function(item){return item.image;});
+    if(lead){
+     featured.innerHTML='<a class="hero" href="berita.html?slug='+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>';
+    }else{
+     featured.innerHTML='<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
+    }
+   }
    setDiagnostic("GitHub berhasil dihubungi; ditemukan "+articles.length+" berita berstatus Terbit.");
    window.kpPublishedArticles=articles;
    window.kpStoriesLoadError="";
