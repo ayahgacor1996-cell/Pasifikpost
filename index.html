@@ -187,6 +187,16 @@ footer{border-top:5px solid var(--red)}
 .kp-story-empty{color:var(--muted);font-size:12px;padding:14px 0}
 @media(max-width:550px){.kp-story-section{margin:20px 0 25px;padding:14px 12px}.kp-story-head h2{font-size:16px}.kp-story-card{flex-basis:132px;height:198px}.kp-story-track{gap:10px}}
 </style>
+<style>
+/* Slot iklan KabarPasifik: ruang sponsor yang jelas dan responsif */
+.kp-ad-slot{width:100%;max-width:970px;min-height:104px;margin:22px auto;padding:15px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#fff;border:1px dashed #b9c3d0;border-radius:7px;color:#778295}
+.kp-ad-slot strong{font-size:10px;letter-spacing:1px;color:#778295}
+.kp-ad-slot span{font-size:12px;line-height:1.5}
+.kp-ad-slot.kp-ad-top{max-width:970px;min-height:112px;margin:16px auto}
+.kp-ad-slot.kp-ad-inline{max-width:100%;min-height:100px;margin:24px 0}
+.kp-ad-slot.kp-ad-bottom{max-width:100%;min-height:100px;margin:24px 0}
+@media(max-width:600px){.kp-ad-slot{min-height:90px;margin:16px auto;padding:12px}.kp-ad-slot span{font-size:11px}.kp-ad-slot.kp-ad-top{margin:12px 13px;max-width:none;min-height:90px}}
+</style>
 </head>
 <body>
 
@@ -211,6 +221,8 @@ footer{border-top:5px solid var(--red)}
   </form>
  </div>
 </header>
+
+<div class="kp-ad-slot kp-ad-top" id="kpAdTop" aria-label="Ruang iklan KabarPasifik"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan KabarPasifik.</span></div>
 
 <div id="kpDiagnostic" role="status" style="margin:10px auto;max-width:1156px;padding:9px 12px;background:#fff4d6;border-left:4px solid #F5C542;color:#172536;font:12px/1.5 Arial,sans-serif">Pemeriksaan situs: JavaScript belum memulai pemeriksaan. Jika pesan ini tetap muncul, JavaScript halaman mungkin tidak dijalankan oleh browser.</div>
 
@@ -237,6 +249,8 @@ footer{border-top:5px solid var(--red)}
   <div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>
  </section>
 
+
+ <div class="kp-ad-slot kp-ad-home-mid" id="kpAdHomeMid" aria-label="Ruang iklan KabarPasifik"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan KabarPasifik.</span></div>
 
  <section class="category-directory" aria-label="Kategori berita">
   <h2>JELAJAHI KATEGORI</h2>
