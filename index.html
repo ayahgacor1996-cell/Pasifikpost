@@ -408,18 +408,24 @@ input.addEventListener('input',function(){
   const markdownFiles=files.filter(function(file){
    return file.type==="file"&&/\.md$/i.test(file.name);
   });
-  const articles=await Promise.all(markdownFiles.map(async function(file){
+  const outcomes=await Promise.all(markdownFiles.map(async function(file){
    try{
-    const result=await fetch(file.download_url);
-    if(!result.ok)return null;
-    return parseMarkdownFile(await result.text(),file.name);
-   }catch(error){return null;}
+    const result=await fetch(file.url,{headers:{"Accept":"application/vnd.github+json"}});
+    if(!result.ok)throw new Error(file.name+": GitHub API "+result.status);
+    const payload=await result.json();
+    if(!payload.content||payload.encoding!=="base64")throw new Error(file.name+": isi berkas tidak tersedia");
+    const bytes=Uint8Array.from(atob(payload.content.replace(/\\s/g,"")),function(c){return c.charCodeAt(0);});
+    const source=new TextDecoder("utf-8").decode(bytes);
+    return {article:parseMarkdownFile(source,file.name),error:null};
+   }catch(error){return {article:null,error:String(error&&error.message||error)};}
   }));
-  return articles.filter(function(item){
-   return item&&item.status==="terbit"&&item.title;
-  }).sort(function(a,b){
-   return (Date.parse(b.date)||0)-(Date.parse(a.date)||0);
-  });
+  const articles=outcomes.map(function(item){return item.article;}).filter(Boolean);
+  const errors=outcomes.map(function(item){return item.error;}).filter(Boolean);
+  return {
+   articles:articles.filter(function(item){return item.status==="terbit"&&item.title;})
+    .sort(function(a,b){return (Date.parse(b.date)||0)-(Date.parse(a.date)||0);}),
+   errors:errors
+  };
  }
 
  function startBreakingTicker(articles){
@@ -447,8 +453,10 @@ input.addEventListener('input',function(){
 
  async function start(){
   const grid=document.getElementById("newsGrid");
+  if(grid)grid.innerHTML='<p class="cms-note">Memuat berita terbaru dari redaksi...</p>';
   try{
-   const articles=await getPublishedArticles();
+   const result=await getPublishedArticles();
+   const articles=result.articles;
    startBreakingTicker(articles);
    if(grid){
     if(articles.length){
@@ -462,7 +470,10 @@ input.addEventListener('input',function(){
        '<div class="meta">'+esc(item.date)+' · '+esc(item.author)+'</div></div></a>';
      }).join("");
     }else{
-     grid.innerHTML='<p class="cms-note">Belum ada berita berstatus Terbit. Berita akan tampil di sini setelah diterbitkan melalui panel redaksi.</p>';
+     const detail=result.errors.length
+      ?' Gagal membaca '+result.errors.length+' berkas: '+esc(result.errors.join('; '))
+      :' Periksa status berita pada panel redaksi.';
+     grid.innerHTML='<p class="cms-note">Belum ada berita berstatus Terbit.'+detail+'</p>';
     }
    }
    const slug=new URLSearchParams(window.location.search).get("slug");
