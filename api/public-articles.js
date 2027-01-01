@@ -1,10 +1,19 @@
 const {OWNER,REPO,BRANCH,parseMarkdown}=require("../lib/admin");
+const db=require("../lib/database");
 
 module.exports=async function(req,res){
   if(req.method!=="GET"){
     res.setHeader("Allow","GET");
     res.statusCode=405;
     return res.end("Metode tidak diizinkan.");
+  }
+
+  if(db.configured()){
+    const published=await db.listArticles(true);
+    res.statusCode=200;
+    res.setHeader("Content-Type","application/json; charset=utf-8");
+    res.setHeader("Cache-Control","public, max-age=0, s-maxage=60, stale-while-revalidate=300");
+    return res.end(JSON.stringify(published));
   }
 
   const token=process.env.GITHUB_CONTENT_TOKEN||"";
