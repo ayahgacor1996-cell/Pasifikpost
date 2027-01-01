@@ -30,15 +30,6 @@ label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin:13px
 <aside class="panel"><h2>Daftar Berita <span class="count" id="count"></span></h2><input id="articleSearch" type="search" placeholder="Cari judul berita..." aria-label="Cari berita" style="margin-bottom:8px"><select id="statusFilter" aria-label="Filter status berita" style="margin-bottom:10px"><option value="">Semua Status</option><option value="Terbit">Terbit</option><option value="Draft">Draft</option></select><button class="btn red" id="new" style="width:100%;margin-bottom:12px">＋ Tulis Berita Baru</button><div class="article-list" id="list"><div class="hint">Memuat berita…</div></div></aside>
 <section class="panel">
 <h2 id="formTitle">Tulis Berita</h2><section class="seo-tools" aria-live="polite"><div class="seo-head"><strong>Pemeriksaan SEO Berita</strong><span id="seoScore">0/6</span></div><div class="seo-meter"><i id="seoMeter"></i></div><ul id="seoChecks"></ul><div class="serp-preview"><small>PRATINJAU GOOGLE</small><strong id="seoPreviewTitle">Judul berita akan tampil di sini</strong><span id="seoPreviewUrl">pasifikpost.vercel.app/berita.html?slug=tautan-berita</span><p id="seoPreviewDesc">Deskripsi berita akan tampil di sini.</p></div></section><div id="message" class="status hidden"></div>
-<section class="seo-tools" id="aiTools" style="border-color:#f0d98a;background:#fffdf5">
-<div class="seo-head"><strong>Bantuan AI Penyunting KabarPasifik</strong><span>Pratinjau · tetap dikendalikan editor</span></div>
-<p class="hint" style="line-height:1.6">AI membantu menyunting judul, lead (paragraf pertama), isi, ringkasan, tag, kategori, dan SEO. Hasil tidak akan mengubah naskah sebelum Anda menerapkannya.</p>
-<div class="two"><div><label for="aiAction">Bagian yang ingin disempurnakan</label><select id="aiAction"><option value="all">Periksa seluruh berita</option><option value="title">Judul berita</option><option value="lead">Lead / paragraf pembuka</option><option value="body">Seluruh isi berita</option><option value="summary">Ringkasan berita</option><option value="tags">Tag / kata kunci</option><option value="seoDescription">Deskripsi SEO</option><option value="category">Kategori berita</option></select></div><div style="display:flex;align-items:end"><button class="btn yellow" type="button" id="runAi" style="width:100%">✦ Bantu Sempurnakan dengan AI</button></div></div>
-<div id="aiStatus" class="status hidden" aria-live="polite"></div>
-<label for="aiResult">Hasil saran AI</label><textarea id="aiResult" rows="7" style="min-height:150px" placeholder="Hasil saran AI akan muncul di sini. Periksa sebelum diterapkan." readonly></textarea>
-<div class="toolbar" style="margin-top:8px;padding-top:8px"><button class="btn" type="button" id="applyAi" disabled>Terapkan Saran</button><button class="btn light" type="button" id="clearAi">Hapus Saran</button></div>
-<div class="hint">AI dapat keliru. Verifikasi kembali seluruh fakta, kutipan, nama, angka, tanggal, dan sumber. Penggunaan AI memerlukan API key dan biaya layanan terpisah.</div>
-</section>
 <form id="editor">
 <input type="hidden" id="sha"><input type="hidden" id="originalSlug">
 <label for="title">Judul Berita *</label><input id="title" required maxlength="180" placeholder="Tulis judul yang jelas dan faktual">
@@ -95,18 +86,4 @@ $("applyAi").onclick=()=>{
   if(result.seoDescription)$("seoDescription").value=result.seoDescription;
   if(result.category&&Array.from($("category").options).some(o=>o.value===result.category))$("category").value=result.category;
  }else if(action==="title")$("title").value=result;
- else if(action==="lead"){const p=$("body").value.trim().split(/\\n\\s*\\n/);p[0]=result;$("body").value=p.join("\\n\\n");}
- else if(action==="body")$("body").value=result;
- else if(action==="summary")$("excerpt").value=result;
- else if(action==="tags")$("keywords").value=result;
- else if(action==="seoDescription")$("seoDescription").value=result;
- else if(action==="category"&&Array.from($("category").options).some(o=>o.value===result.trim()))$("category").value=result.trim();
- ["title","excerpt","seoTitle","seoDescription","keywords","slug"].forEach(id=>$(id).dispatchEvent(new Event("input")));
- $("seoCount").textContent=String($("seoDescription").value.length);auditSeo();aiMessage("Saran diterapkan ke formulir. Simpan sebagai draft untuk menyimpan perubahan.","ok");
-};
-$("clearAi").onclick=()=>{aiPending=null;$("aiResult").value="";$("applyAi").disabled=true;aiMessage("Saran dibersihkan.");};
-$("logout").onclick=async()=>{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin"});location.reload();};
-$("upload").onclick=()=>$("file").click();
-$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;if(f.size>3*1024*1024){notice("Foto melebihi batas 3 MB.","error");return;}notice("Mengunggah foto…");try{const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f);});const d=await api("/api/upload",{method:"POST",body:JSON.stringify({name:f.name,base64})});$("image").value=d.url;setImagePreview();$("file").value="";notice("Foto berhasil diunggah.","ok");}catch(e){notice(e.message,"error");}};
-(async()=>{const params=new URLSearchParams(location.search);if(params.has("error")){$("loginError").textContent=params.get("error")==="unauthorized"?"Akun GitHub ini tidak diizinkan sebagai redaksi.":"Login gagal. Periksa konfigurasi OAuth di Vercel."; $("loginError").classList.remove("hidden");}try{const me=await api("/api/auth/me");$("app").classList.remove("hidden");$("who").textContent="Masuk sebagai @"+me.username+" · Sesi aman 8 jam";await load();blank();}catch(e){$("login").classList.remove("hidden");}})();
-</script></body></html>
+ else if(action==="lead"){const p=$("body").value.trim().split(/\\n\\s*\\n/);p[0]=re
