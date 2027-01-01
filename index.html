@@ -487,6 +487,7 @@ input.addEventListener('input',function(){
    const result=await getPublishedArticles();
    const articles=result.articles;
    startBreakingTicker(articles);
+   window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:articles}));
    if(grid){
     if(articles.length){
      grid.innerHTML=articles.map(function(item){
