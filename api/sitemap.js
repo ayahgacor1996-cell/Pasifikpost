@@ -6,7 +6,7 @@ const xml=value=>String(value||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").re
 module.exports=async function(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");res.statusCode=405;return res.end("Method not allowed");}
  const host=String(req.headers["x-forwarded-host"]||req.headers.host||"pasifikpost.vercel.app").split(",")[0].trim().toLowerCase();
- const safeHost=/^(?:[a-z0-9-]+\\.)*(?:vercel\\.app|kabarpasifik\\.id)$/.test(host)?host:"pasifikpost.vercel.app";
+ const safeHost=/^(?:[a-z0-9-]+\.)*(?:vercel\.app|kabarpasifik\.id)$/.test(host)?host:"pasifikpost.vercel.app";
  const origin="https://"+safeHost;
  try{
   const token=process.env.GITHUB_CONTENT_TOKEN||"";
@@ -17,13 +17,13 @@ module.exports=async function(req,res){
   if(!response.ok)throw new Error("Unable to read article list");
   const files=await response.json();
   if(!Array.isArray(files))throw new Error("Invalid article list");
-  const markdownFiles=files.filter(file=>file.type==="file"&&/\\.md$/i.test(file.name));
+  const markdownFiles=files.filter(file=>file.type==="file"&&/\.md$/i.test(file.name));
   const results=await Promise.all(markdownFiles.map(async file=>{
    const itemResponse=await fetch(base+"/"+encodeURIComponent(file.name)+"?ref="+encodeURIComponent(BRANCH),{headers});
    if(!itemResponse.ok)return null;
    const item=await itemResponse.json();
    if(!item.content||item.encoding!=="base64")return null;
-   const source=Buffer.from(item.content.replace(/\\s/g,""),"base64").toString("utf8");
+   const source=Buffer.from(item.content.replace(/\s/g,""),"base64").toString("utf8");
    return parseMarkdown(source,file.name);
   }));
   const articles=results.filter(a=>a&&String(a.status||"").toLowerCase()==="terbit"&&a.slug)
