@@ -7,7 +7,7 @@ author: "Redaksi KabarPasifik"
 excerpt: "Artikel percobaan untuk memeriksa tampilan berita, Breaking News, dan Story KabarPasifik. Naskah ini bukan laporan peristiwa dan hanya diterbitkan sementara untuk pengujian situs."
 image: "/uploads/1000010753-1798793951232.jpg"
 imageAlt: "Foto dokumentasi untuk uji coba tampilan portal KabarPasifik."
-status: "Terbit"
+status: "Draft"
 ---
 **PEMBERITAHUAN: ARTIKEL UJI COBA — BUKAN BERITA AKTUAL.**
 
