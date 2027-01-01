@@ -48,6 +48,15 @@ async function github(path,token,options={}) {
   if(!r.ok) { const e=new Error(data.message||"GitHub API error");e.status=r.status;throw e; }
   return data;
 }
+async function readBody(req,limit=1500000) {
+  if(req.body!==undefined && req.body!==null) {
+    if(typeof req.body==="string") return JSON.parse(req.body||"{}");
+    if(typeof req.body==="object") return req.body;
+  }
+  let raw="";
+  for await(const chunk of req) { raw+=chunk; if(raw.length>limit) { const e=new Error("Permintaan terlalu besar.");e.status=413;throw e; } }
+  return JSON.parse(raw||"{}");
+}
 function safeSlug(value) {
   return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90);
 }
@@ -76,4 +85,4 @@ function parseMarkdown(src,name) {
   }
   return {title:meta.title||name,slug:meta.slug||name.replace(/\.md$/,""),category:meta.category||"Morotai",date:meta.date||"",author:meta.author||"Redaksi PASIFIKPOST",excerpt:meta.excerpt||"",image:meta.image||"",status:meta.status||"Draft",body:m?m[2]:""};
 }
-module.exports={OWNER,REPO,BRANCH,COOKIE,config,parseCookies,setCookie,clearCookie,encrypt,decrypt,getSession,json,github,safeSlug,markdown,parseMarkdown};
+module.exports={OWNER,REPO,BRANCH,COOKIE,config,parseCookies,setCookie,clearCookie,encrypt,decrypt,getSession,json,github,readBody,safeSlug,markdown,parseMarkdown};
