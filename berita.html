@@ -107,8 +107,8 @@ footer{border-top:5px solid var(--red)}
 <script>
 (function(){
 "use strict";
-const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";
-const categories=["Morotai","Maluku Utara","Nasional","Politik & Pemerintahan","Hukum & Kriminal","Ekonomi & Bisnis","Pendidikan & Kesehatan","Lingkungan & Kelautan","Kabar Desa","Feature","Perspektif","Budaya & Cerita Rakyat","Advetorial"];
+const API="/api/public-articles";
+const categories=["Morotai","Maluku Utara","Nasional","Politik & Pemerintahan","Hukum & Kriminal","Ekonomi & Bisnis","Pendidikan & Kesehatan","Lingkungan & Kelautan","Kabar Desa","Feature","Perspektif","Budaya & Cerita Rakyat","Advertorial"];
 const params=new URLSearchParams(location.search);
 const selected=params.get("kategori")||"";
 const slug=params.get("slug");
@@ -127,9 +127,8 @@ function filters(){const el=document.getElementById("categoryFilters");const all
 async function start(){
  filters();
  try{
-  const res=await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});if(!res.ok)throw new Error("Daftar berita tidak dapat dimuat.");
-  const files=await res.json();const md=files.filter(f=>f.type==="file"&&/\.md$/i.test(f.name));
-  const all=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parse(await r.text(),f.name):null;}))).filter(a=>a&&a.status==="terbit"&&a.title);
+  const res=await fetch(API,{headers:{"Accept":"application/json"}});if(!res.ok)throw new Error("Daftar berita tidak dapat dimuat.");
+  const all=await res.json();if(!Array.isArray(all))throw new Error("Data berita tidak valid.");
   const grid=document.getElementById("newsGrid");
   if(slug){
    const a=all.find(x=>x.slug===slug);document.getElementById("listingIntro").hidden=true;document.getElementById("categoryFilters").hidden=true;grid.hidden=true;
