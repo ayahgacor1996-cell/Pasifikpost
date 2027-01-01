@@ -10,7 +10,7 @@ imageAlt: "Foto dokumentasi untuk uji panel PASIFIKPOST."
 imageCaption: "Dokumentasi uji unggah foto redaksi."
 seoTitle: "Uji fungsi pengelolaan berita dan foto unggulan PASIFIKPOST."
 seoDescription: "PASIFIKPOST menguji fitur pengelolaan berita, unggah foto unggulan, dan optimasi mesin pencari."
-keywords: ""
+keywords: "PASIFIKPOST, Morotai, Maluku Utara, berita daerah"
 status: Draft
 ---
 
