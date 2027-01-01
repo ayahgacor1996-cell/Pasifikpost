@@ -152,6 +152,12 @@ footer .brand{color:#fff}
 footer{border-top:5px solid var(--red)}
 @media(max-width:850px){.header{background:var(--navy)}.nav{border-top:1px solid #ffffff30}}
 
+
+/* Logo resmi KabarPasifik: satu aset untuk header desktop dan ponsel */
+.kp-brand-lockup{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none}
+.kp-brand-lockup img{display:block;width:260px;max-width:100%;height:auto;max-height:66px;object-fit:contain;object-position:left center}
+@media(max-width:850px){.kp-brand-lockup img{width:235px;max-height:60px}}
+@media(max-width:550px){.kp-brand-lockup img{width:205px;max-height:54px}}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -228,9 +234,7 @@ footer{border-top:5px solid var(--red)}
 
 <header class="header">
  <div class="header-inner">
-  <a href="index.html">
-   <div class="brand">KABAR<span>PASIFIK</span></div>
-  </a>
+  <a class="kp-brand-lockup" href="index.html" aria-label="KabarPasifik — Beranda"><img src="assets/kabarpasifik-header.svg" alt="KabarPasifik — Media Informasi dan Cerita Rakyat"></a>
   <nav class="nav kp-primary-nav" aria-label="Navigasi utama">
 <a href="index.html">BERANDA</a>
 <a href="berita.html">BERITA</a>
