@@ -4,7 +4,7 @@ module.exports=async function(req,res){
   const s=getSession(req);if(!s)return json(res,401,{error:"Silakan masuk kembali."});
   if(req.method!=="POST")return json(res,405,{error:"Metode tidak diizinkan."});
   const data=await readBody(req,6500000);
-  const data=data,name=String(data.name||"foto").split(/[\\/]/).pop();
+  const name=String(data.name||"foto").split(/[\\/]/).pop();
   const match=name.match(/\.(jpe?g|png|webp)$/i);if(!match)return json(res,400,{error:"Gunakan foto JPG, PNG, atau WebP."});
   const b64=String(data.base64||"").replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/,"");
   if(!b64||b64.length>5600000)return json(res,400,{error:"Data foto tidak valid atau terlalu besar."});
