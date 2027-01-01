@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#102B46">
 <title>Berita - KabarPasifik</title>
 <meta name="description" content="Jelajahi berita Morotai, Maluku Utara, nasional, budaya, dan berbagai rubrik KabarPasifik.">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:site_name" content="KabarPasifik"><meta property="og:type" content="article"><meta property="og:title" content="Berita - KabarPasifik"><meta property="og:description" content="Jelajahi berita Morotai, Maluku Utara, nasional, budaya, dan berbagai rubrik KabarPasifik."><meta property="og:url" content="https://pasifikpost.vercel.app/berita.html"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://pasifikpost.vercel.app/berita.html">
 <style>
 :root{--navy:#102B46;--red:#D9272E;--yellow:#F5C542;--bg:#F4F6F8;--text:#172536;--muted:#778295;--line:#e7ebf0}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg);line-height:1.7}
@@ -133,7 +134,12 @@ async function start(){
    const a=all.find(x=>x.slug===slug);document.getElementById("listingIntro").hidden=true;document.getElementById("categoryFilters").hidden=true;grid.hidden=true;
    const detail=document.getElementById("articleDetail");detail.hidden=false;
    if(!a){document.getElementById("articleCategory").textContent="BERITA TIDAK DITEMUKAN";document.getElementById("articleTitle").textContent="Artikel tidak tersedia";return;}
-   document.title=(a.seoTitle||a.title)+" - KabarPasifik";const description=document.querySelector('meta[name="description"]');if(description)description.content=a.seoDescription||a.excerpt||"Berita KabarPasifik.";let keywordMeta=document.querySelector('meta[name="keywords"]');if(a.keywords){if(!keywordMeta){keywordMeta=document.createElement("meta");keywordMeta.name="keywords";document.head.appendChild(keywordMeta);}keywordMeta.content=a.keywords;}document.getElementById("articleCategory").textContent=a.category;document.getElementById("articleTitle").textContent=a.title;document.getElementById("articleMeta").textContent=(a.date?a.date+" · ":"")+a.author;
+   document.title=(a.seoTitle||a.title)+" - KabarPasifik";const description=document.querySelector('meta[name="description"]');if(description)description.content=a.seoDescription||a.excerpt||"Berita KabarPasifik.";
+   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=location.href;
+   function setSocialMeta(key,value,isProperty){const selector=(isProperty?'meta[property="':'meta[name="')+key+'"]';let el=document.querySelector(selector);if(!el){el=document.createElement("meta");el.setAttribute(isProperty?"property":"name",key);document.head.appendChild(el);}el.setAttribute("content",value);}
+   setSocialMeta("og:title",a.seoTitle||a.title,true);setSocialMeta("og:description",a.seoDescription||a.excerpt||"Berita KabarPasifik.",true);setSocialMeta("og:url",location.href,true);setSocialMeta("og:type","article",true);
+   setSocialMeta("twitter:title",a.seoTitle||a.title,false);setSocialMeta("twitter:description",a.seoDescription||a.excerpt||"Berita KabarPasifik.",false);setSocialMeta("twitter:card",a.image?"summary_large_image":"summary",false);
+   if(a.image){const socialImage=new URL(a.image,location.href).href;setSocialMeta("og:image",socialImage,true);setSocialMeta("twitter:image",socialImage,false);}let keywordMeta=document.querySelector('meta[name="keywords"]');if(a.keywords){if(!keywordMeta){keywordMeta=document.createElement("meta");keywordMeta.name="keywords";document.head.appendChild(keywordMeta);}keywordMeta.content=a.keywords;}document.getElementById("articleCategory").textContent=a.category;document.getElementById("articleTitle").textContent=a.title;document.getElementById("articleMeta").textContent=(a.date?a.date+" · ":"")+a.author;
    const img=document.getElementById("articleImage");if(a.image){img.src=a.image;img.alt=a.imageAlt||a.title;img.hidden=false;}const caption=document.getElementById("imageCaption");if(a.imageCaption){caption.textContent=a.imageCaption;caption.hidden=false;}
    document.getElementById("articleBody").innerHTML=bodyHtml(a.body)||"<p>"+esc(a.excerpt)+"</p>";
    const inlineAd=document.getElementById("articleInlineAd");
