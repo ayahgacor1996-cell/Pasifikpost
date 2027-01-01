@@ -36,11 +36,11 @@ module.exports=async function(req,res){
       if(!item.content||item.encoding!=="base64")return null;
       const source=Buffer.from(item.content.replace(/\s/g,""),"base64").toString("utf8");
       const article=parseMarkdown(source,file.name);
-      if(article.category.toLowerCase()==="advetorial")article.category="Advertorial";
+      if(String(article.category||"").toLowerCase()==="advetorial")article.category="Advertorial";
       return article;
     }));
 
-    const published=results.filter(article=>article&&article.status.toLowerCase()==="terbit"&&article.title)
+    const published=results.filter(article=>article&&String(article.status||"").toLowerCase()==="terbit"&&article.title)
       .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 
     res.statusCode=200;
