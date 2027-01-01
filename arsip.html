@@ -1,5 +1,47 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10213c"><title>Arsip Berita - PASIFIKPOST</title><meta name="description" content="Arsip berita PASIFIKPOST berdasarkan bulan dan tahun."><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
 :root{--n:#10213c;--r:#d92735;--bg:#f4f6f9;--line:#e7ebf0;--muted:#778295}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#202b3b;line-height:1.6}.top,header,footer{background:var(--n);color:white;padding:15px 5%}.wrap{max-width:1000px;margin:auto}header a,footer a{color:white;text-decoration:none;margin-right:14px}.logo{font-size:25px;font-weight:900}main{max-width:1000px;margin:28px auto;padding:0 16px}.panel{background:white;padding:24px;border-radius:8px}h1{color:var(--n)}.months{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.months button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:8px 12px;cursor:pointer}.months button.active{background:var(--n);color:white}.entry{padding:13px 0;border-bottom:1px solid var(--line)}.entry a{font-weight:bold;color:var(--n);text-decoration:none}.meta{font-size:12px;color:var(--muted)}.note{font-size:13px;color:var(--muted)}footer{text-align:center;margin-top:35px;font-size:12px}
-</style></head><body><div class="top">PASIFIKPOST | MOROTAI, MALUKU UTARA</div><header><div class="wrap"><div class="logo">PASIFIKPOST</div><a href="index.html">Beranda</a><a href="berita.html">Berita</a><a href="kontak.html">Kontak</a></div></header><main><section class="panel"><h1>Arsip Berita</h1><p>Telusuri berita yang telah diterbitkan berdasarkan bulan.</p><div class="months" id="months"></div><div id="entries"><p class="note">Memuat arsip...</p></div></section></main><footer>PASIFIKPOST © 2027 · Suara Daerah, Cerita Indonesia.<p><a href="susunan-redaksi.html">Susunan Redaksi</a> · <a href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html">Kirim Berita</a> · <a href="kebijakan-privasi.html">Privasi</a> · <a href="syarat-ketentuan.html">Syarat</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="arsip.html">Arsip</a></p></footer><script>
+</style><style>
+.kp-primary-nav{display:flex;align-items:center;gap:clamp(10px,1.45vw,21px);flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.kp-primary-nav::-webkit-scrollbar{display:none}
+.kp-primary-nav a{font-size:11px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;flex:0 0 auto}
+.kp-primary-nav a:hover{color:#F5C542}
+.kp-header-brand{font-family:"Arial Black",Arial,sans-serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#fff;text-decoration:none;white-space:nowrap}
+.kp-header-brand span,.kp-footer-wordmark span{color:#F5C542}
+.kp-site-footer{margin-top:40px;background:#0a1427;color:#fff;padding:32px 22px;border-top:5px solid #D9272E;text-align:left}
+.kp-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px}
+.kp-site-footer strong{font-size:12px;color:#F5C542;letter-spacing:.45px}
+.kp-footer-wordmark{font-family:"Arial Black",Arial,sans-serif;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1.4px}
+.kp-site-footer p{font-size:12px;line-height:1.8;color:#c5cfdd;margin:10px 0}
+.kp-site-footer a{color:#fff;text-decoration:none}
+.kp-site-footer a:hover{color:#F5C542}
+@media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}
+</style>
+</head><body><div class="top">PASIFIKPOST | MOROTAI, MALUKU UTARA</div><header><div class="wrap"><a class="kp-header-brand" href="index.html">KABAR<span>PASIFIK</span></a><nav class="kp-primary-nav" aria-label="Navigasi utama">
+<a href="index.html">BERANDA</a>
+<a href="berita.html">BERITA</a>
+<a href="berita.html?kategori=Advetorial">ADVERTORIAL</a>
+<a href="berita.html?kategori=Hukum%20%26%20Kriminal">HUKUM</a>
+<a href="berita.html?kategori=Feature">FEATURE</a>
+<a href="berita.html?kategori=Perspektif">PERSPEKTIF</a>
+</nav></div></header><main><section class="panel"><h1>Arsip Berita</h1><p>Telusuri berita yang telah diterbitkan berdasarkan bulan.</p><div class="months" id="months"></div><div id="entries"><p class="note">Memuat arsip...</p></div></section></main><footer class="kp-site-footer">
+<div class="kp-footer-inner">
+ <div class="kp-footer-brand">
+  <div class="kp-footer-wordmark">KABAR<span>PASIFIK</span></div>
+  <p><strong>Media Informasi dan Cerita Rakyat</strong><br>Suara Daerah, Cerita Indonesia.</p>
+  <p>Jurnalisme lokal untuk semua.</p>
+ </div>
+ <div class="kp-footer-address">
+  <strong>ALAMAT REDAKSI</strong>
+  <p>Jl. Hi. Ahmad Syukur, Desa Daruba,<br>Kecamatan Morotai Selatan,<br>Kabupaten Pulau Morotai, Maluku Utara.</p>
+ </div>
+ <div class="kp-footer-links">
+  <strong>INFORMASI</strong>
+  <p><a href="tentang-kami.html">Tentang Kami</a> · <a href="kontak.html">Kontak</a> · <a href="pedoman-media-siber.html">Pedoman Media Siber</a></p>
+  <p><a href="susunan-redaksi.html">Susunan Redaksi</a> · <a href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html">Kirim Berita</a> · <a href="arsip.html">Arsip</a></p>
+  <p><a href="kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p>© 2027 KabarPasifik. Hak cipta dilindungi.</p>
+ </div>
+</div>
+</footer><script>
 (async()=>{const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";const months=document.getElementById("months"),entries=document.getElementById("entries");function parse(s,f){const m=s.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/),o={};if(m)m[1].split(/\r?\n/).forEach(l=>{const x=l.match(/^([\w-]+):\s*(.*)$/);if(x)o[x[1]]=x[2].replace(/^["']|["']$/g,"")});return{title:o.title||"",slug:o.slug||f.replace(/\.md$/i,""),date:o.date||"",category:o.category||""}}try{const r=await fetch(API);if(!r.ok)throw 0;const files=await r.json();const list=(await Promise.all(files.filter(x=>x.type==="file"&&/\.md$/i.test(x.name)).map(async x=>{const q=await fetch(x.download_url);return q.ok?parse(await q.text(),x.name):null}))).filter(x=>x&&x.title&&x.date);const published=[];for(const f of files.filter(x=>x.type==="file"&&/\.md$/i.test(x.name))){const q=await fetch(f.download_url);if(!q.ok)continue;const raw=await q.text();if(/^status:\s*Terbit/im.test(raw)){const a=parse(raw,f.name);if(a.title)published.push(a)}}const keys=[...new Set(published.map(x=>x.date.slice(0,7)))].sort().reverse();function draw(key){months.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.key===key));const shown=published.filter(x=>!key||x.date.startsWith(key)).sort((a,b)=>b.date.localeCompare(a.date));entries.innerHTML=shown.length?shown.map(x=>'<div class="entry"><div class="meta">'+x.date+' · '+x.category+'</div><a href="berita.html?slug='+encodeURIComponent(x.slug)+'">'+x.title+'</a></div>').join(""):'<p class="note">Belum ada berita terbit pada periode ini.</p>'}months.innerHTML='<button data-key="" class="active">Semua</button>'+keys.map(k=>'<button data-key="'+k+'">'+k+'</button>').join("");months.addEventListener("click",e=>{if(e.target.tagName==="BUTTON")draw(e.target.dataset.key)});draw("")}catch(e){entries.innerHTML='<p class="note">Arsip belum dapat dimuat. Silakan coba kembali.</p>'}})();
 </script></body></html>
