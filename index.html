@@ -214,7 +214,7 @@ footer{border-top:5px solid var(--red)}
 
 <div id="kpDiagnostic" role="status" style="margin:10px auto;max-width:1156px;padding:9px 12px;background:#fff4d6;border-left:4px solid #F5C542;color:#172536;font:12px/1.5 Arial,sans-serif">Pemeriksaan situs: JavaScript belum memulai pemeriksaan. Jika pesan ini tetap muncul, JavaScript halaman mungkin tidak dijalankan oleh browser.</div>
 
-<div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><span class="breaking-text" id="breakingText" aria-live="polite">Menunggu berita terbaru dari redaksi KabarPasifik.</span></div></div>
+<div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><a class="breaking-text" id="breakingText" href="berita.html" aria-live="polite" aria-label="Buka berita terbaru">Menunggu berita terbaru dari redaksi KabarPasifik.</a></div></div>
 
 <section class="kp-story-section" aria-label="Story KabarPasifik">
  <div class="kp-story-head">
@@ -485,6 +485,10 @@ input.addEventListener('input',function(){
   let current=0;
   function showHeadline(){
    ticker.textContent=headlines[current];
+   const article=articles[current];
+   ticker.href="berita.html?slug="+encodeURIComponent(article.slug||"");
+   ticker.setAttribute("aria-label","Buka berita: "+headlines[current]);
+   ticker.style.cursor="pointer";
    ticker.style.animation="none";
    ticker.style.paddingLeft="100%";
    void ticker.offsetWidth;
