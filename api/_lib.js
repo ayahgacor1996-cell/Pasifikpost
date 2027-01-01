@@ -15,7 +15,9 @@ function parseCookies(req) {
 }
 function setCookie(res,name,value,maxAge) {
   const secure=process.env.NODE_ENV==="production"?"; Secure":"";
-  res.setHeader("Set-Cookie",name+"="+encodeURIComponent(value)+"; Path=/; HttpOnly; SameSite=Lax; Max-Age="+maxAge+secure);
+  const entry=name+"="+encodeURIComponent(value)+"; Path=/; HttpOnly; SameSite=Lax; Max-Age="+maxAge+secure;
+  const prior=res.getHeader("Set-Cookie");
+  res.setHeader("Set-Cookie",prior?(Array.isArray(prior)?prior.concat(entry):[prior,entry]):entry);
 }
 function clearCookie(res,name) { setCookie(res,name,"",0); }
 function encrypt(payload,secret) {
