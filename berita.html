@@ -70,7 +70,17 @@ footer{border-top:5px solid var(--red)}
 .kp-site-footer a:hover{color:#F5C542}
 @media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}
 </style>
-<style>.kp-primary-nav{display:flex;align-items:center;gap:clamp(10px,1.45vw,21px);flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.kp-primary-nav::-webkit-scrollbar{display:none}.kp-primary-nav a{font-size:11px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;flex:0 0 auto}.kp-primary-nav a:hover{color:#F5C542}.kp-header-brand{font-family:"Arial Black",Arial,sans-serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#fff;text-decoration:none;white-space:nowrap}.kp-header-brand span,.kp-footer-wordmark span{color:#F5C542}.kp-site-footer{margin-top:40px;background:#0a1427;color:#fff;padding:32px 22px;border-top:5px solid #D9272E;text-align:left}.kp-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px}.kp-site-footer strong{font-size:12px;color:#F5C542;letter-spacing:.45px}.kp-footer-wordmark{font-family:"Arial Black",Arial,sans-serif;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1.4px}.kp-site-footer p{font-size:12px;line-height:1.8;color:#c5cfdd;margin:10px 0}.kp-site-footer a{color:#fff;text-decoration:none}.kp-site-footer a:hover{color:#F5C542}@media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}</style></head>
+<style>.kp-primary-nav{display:flex;align-items:center;gap:clamp(10px,1.45vw,21px);flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.kp-primary-nav::-webkit-scrollbar{display:none}.kp-primary-nav a{font-size:11px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;flex:0 0 auto}.kp-primary-nav a:hover{color:#F5C542}.kp-header-brand{font-family:"Arial Black",Arial,sans-serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#fff;text-decoration:none;white-space:nowrap}.kp-header-brand span,.kp-footer-wordmark span{color:#F5C542}.kp-site-footer{margin-top:40px;background:#0a1427;color:#fff;padding:32px 22px;border-top:5px solid #D9272E;text-align:left}.kp-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px}.kp-site-footer strong{font-size:12px;color:#F5C542;letter-spacing:.45px}.kp-footer-wordmark{font-family:"Arial Black",Arial,sans-serif;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1.4px}.kp-site-footer p{font-size:12px;line-height:1.8;color:#c5cfdd;margin:10px 0}.kp-site-footer a{color:#fff;text-decoration:none}.kp-site-footer a:hover{color:#F5C542}@media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}</style><style>
+/* Slot iklan KabarPasifik: ruang sponsor yang jelas dan responsif */
+.kp-ad-slot{width:100%;max-width:970px;min-height:104px;margin:22px auto;padding:15px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#fff;border:1px dashed #b9c3d0;border-radius:7px;color:#778295}
+.kp-ad-slot strong{font-size:10px;letter-spacing:1px;color:#778295}
+.kp-ad-slot span{font-size:12px;line-height:1.5}
+.kp-ad-slot.kp-ad-top{max-width:970px;min-height:112px;margin:16px auto}
+.kp-ad-slot.kp-ad-inline{max-width:100%;min-height:100px;margin:24px 0}
+.kp-ad-slot.kp-ad-bottom{max-width:100%;min-height:100px;margin:24px 0}
+@media(max-width:600px){.kp-ad-slot{min-height:90px;margin:16px auto;padding:12px}.kp-ad-slot span{font-size:11px}.kp-ad-slot.kp-ad-top{margin:12px 13px;max-width:none;min-height:90px}}
+</style>
+</head>
 <body>
 <div class="top">KabarPasifik | MOROTAI, MALUKU UTARA</div>
 <header><div class="head">
@@ -84,6 +94,8 @@ footer{border-top:5px solid var(--red)}
  <article class="article" id="articleDetail" hidden>
   <div class="category" id="articleCategory"></div><h1 id="articleTitle"></h1><div class="meta" id="articleMeta"></div>
   <img class="cover" id="articleImage" alt="" hidden><div class="image-caption" id="imageCaption" hidden></div><div class="bodycopy" id="articleBody"></div>
+  <div class="kp-ad-slot kp-ad-inline" id="articleInlineAd" aria-label="Ruang iklan KabarPasifik"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan KabarPasifik.</span></div>
+  <div class="kp-ad-slot kp-ad-bottom" id="articleBottomAd" aria-label="Ruang iklan KabarPasifik"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan KabarPasifik.</span></div>
   <div class="share" id="shareButtons" hidden><a class="wa" id="shareWhatsApp" href="#" target="_blank" rel="noopener">Bagikan WhatsApp</a><a id="shareFacebook" href="#" target="_blank" rel="noopener">Bagikan Facebook</a><button type="button" id="copyLink">Salin Tautan</button></div>
   <section class="related" id="relatedBox" hidden><h2>Berita Terkait</h2><div id="relatedList"></div></section>
   <a class="back" href="berita.html">← Kembali ke daftar berita</a>
@@ -124,6 +136,12 @@ async function start(){
    document.title=(a.seoTitle||a.title)+" - KabarPasifik";const description=document.querySelector('meta[name="description"]');if(description)description.content=a.seoDescription||a.excerpt||"Berita KabarPasifik.";let keywordMeta=document.querySelector('meta[name="keywords"]');if(a.keywords){if(!keywordMeta){keywordMeta=document.createElement("meta");keywordMeta.name="keywords";document.head.appendChild(keywordMeta);}keywordMeta.content=a.keywords;}document.getElementById("articleCategory").textContent=a.category;document.getElementById("articleTitle").textContent=a.title;document.getElementById("articleMeta").textContent=(a.date?a.date+" · ":"")+a.author;
    const img=document.getElementById("articleImage");if(a.image){img.src=a.image;img.alt=a.imageAlt||a.title;img.hidden=false;}const caption=document.getElementById("imageCaption");if(a.imageCaption){caption.textContent=a.imageCaption;caption.hidden=false;}
    document.getElementById("articleBody").innerHTML=bodyHtml(a.body)||"<p>"+esc(a.excerpt)+"</p>";
+   const inlineAd=document.getElementById("articleInlineAd");
+   const bodyParagraphs=document.querySelectorAll("#articleBody p");
+   if(inlineAd){
+    if(bodyParagraphs.length>=3)bodyParagraphs[2].insertAdjacentElement("afterend",inlineAd);
+    else document.getElementById("articleBody").insertAdjacentElement("afterend",inlineAd);
+   }
    const url=location.href;const title=a.title;
    const share=document.getElementById("shareButtons");share.hidden=false;
    document.getElementById("shareWhatsApp").href="https://wa.me/?text="+encodeURIComponent(title+" "+url);
