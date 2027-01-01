@@ -35,7 +35,7 @@ module.exports=async function(req,res){
       const item=await request(base+"/"+encodeURIComponent(file.name)+"?ref="+encodeURIComponent(BRANCH));
       if(!item.content||item.encoding!=="base64")return null;
       const source=Buffer.from(item.content.replace(/\s/g,""),"base64").toString("utf8");
-      return parseMarkdown(source,file.name);
+      const article=parseMarkdown(source,file.name);\n      if(article.category.toLowerCase()==="advetorial")article.category="Advertorial";\n      return article;
     }));
 
     const published=results.filter(article=>article&&article.status.toLowerCase()==="terbit"&&article.title)
