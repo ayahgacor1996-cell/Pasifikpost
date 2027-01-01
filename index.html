@@ -212,6 +212,8 @@ footer{border-top:5px solid var(--red)}
  </div>
 </header>
 
+<div id="kpDiagnostic" role="status" style="margin:10px auto;max-width:1156px;padding:9px 12px;background:#fff4d6;border-left:4px solid #F5C542;color:#172536;font:12px/1.5 Arial,sans-serif">Pemeriksaan situs: JavaScript belum memulai pemeriksaan. Jika pesan ini tetap muncul, JavaScript halaman mungkin tidak dijalankan oleh browser.</div>
+
 <div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><span class="breaking-text" id="breakingText" aria-live="polite">Menunggu berita terbaru dari redaksi KabarPasifik.</span></div></div>
 
 <section class="kp-story-section" aria-label="Story KabarPasifik">
@@ -373,6 +375,18 @@ input.addEventListener('input',function(){
 <script>
 (function(){
  "use strict";
+ const diagnostic=document.getElementById("kpDiagnostic");
+ function setDiagnostic(message){
+  if(diagnostic)diagnostic.textContent="Pemeriksaan situs: "+message;
+ }
+ window.addEventListener("error",function(event){
+  setDiagnostic("JavaScript mengalami kesalahan: "+(event.message||"kesalahan tidak diketahui"));
+ });
+ window.addEventListener("unhandledrejection",function(event){
+  const reason=event.reason&&event.reason.message?event.reason.message:String(event.reason||"kesalahan tidak diketahui");
+  setDiagnostic("Proses JavaScript gagal: "+reason);
+ });
+ setDiagnostic("JavaScript berjalan; memulai pengambilan daftar berita dari GitHub.");
  const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";
 
  function esc(value){
@@ -430,6 +444,7 @@ input.addEventListener('input',function(){
  }
 
  async function getPublishedArticles(){
+  setDiagnostic("JavaScript berjalan; menghubungi GitHub API untuk mengambil daftar berita.");
   const response=await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});
   if(!response.ok)throw new Error("GitHub API mengembalikan status "+response.status);
   const files=await response.json();
@@ -486,6 +501,7 @@ input.addEventListener('input',function(){
   try{
    const result=await getPublishedArticles();
    const articles=result.articles;
+   setDiagnostic("GitHub berhasil dihubungi; ditemukan "+articles.length+" berita berstatus Terbit.");
    window.kpPublishedArticles=articles;
    window.kpStoriesLoadError="";
    startBreakingTicker(articles);
@@ -539,6 +555,7 @@ input.addEventListener('input',function(){
   }catch(error){
    window.kpPublishedArticles=[];
    window.kpStoriesLoadError=String(error&&error.message||error);
+   setDiagnostic("Pengambilan berita gagal: "+window.kpStoriesLoadError);
    const ticker=document.getElementById("breakingText");
    if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali beberapa saat lagi.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
    window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:[]}));
