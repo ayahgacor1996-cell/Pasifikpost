@@ -55,7 +55,23 @@ function markdown(data) {
 }
 function parseMarkdown(src,name) {
   const m=src.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-  const meta={}; if(m) for(const line of m[1].split(/\r?\n/)){const x=line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);if(x){let v=x[2].trim();if(v===">-"||v===">"||v==="|"){continue;}try{meta[x[1]]=JSON.parse(v)}catch(e){meta[x[1]]=v.replace(/^["']|["']$/g,"")}}}
+  const meta={};
+  if(m) {
+    const lines=m[1].split(/\r?\n/);
+    for(let i=0;i<lines.length;i++) {
+      const x=lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+      if(!x) continue;
+      const key=x[1]; let value=x[2].trim();
+      if(value===">-"||value===">"||value==="|"||value==="|-") {
+        const parts=[];
+        while(i+1<lines.length && /^\s+/.test(lines[i+1])) { i++; if(lines[i].trim()) parts.push(lines[i].trim()); }
+        meta[key]=parts.join(value[0]===">"?" ":"\n");
+      } else {
+        try { meta[key]=JSON.parse(value); }
+        catch(e) { meta[key]=value.replace(/^["']|["']$/g,""); }
+      }
+    }
+  }
   return {title:meta.title||name,slug:meta.slug||name.replace(/\.md$/,""),category:meta.category||"Morotai",date:meta.date||"",author:meta.author||"Redaksi PASIFIKPOST",excerpt:meta.excerpt||"",image:meta.image||"",status:meta.status||"Draft",body:m?m[2]:""};
 }
 module.exports={OWNER,REPO,BRANCH,COOKIE,config,parseCookies,setCookie,clearCookie,encrypt,decrypt,getSession,json,github,safeSlug,markdown,parseMarkdown};
