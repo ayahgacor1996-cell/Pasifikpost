@@ -88,8 +88,8 @@ $("applyAi").onclick=()=>{
  const {action,result}=aiPending;
  if(action==="all"){
   if(result.title)$("title").value=result.title;
-  if(result.lead){const p=$("body").value.trim().split(/\\n\\s*\\n/);p[0]=result.lead;$("body").value=p.join("\\n\\n");}
   if(result.body)$("body").value=result.body;
+  if(result.lead){const p=$("body").value.trim().split(/\\n\\s*\\n/);p[0]=result.lead;$("body").value=p.join("\\n\\n");}
   if(result.summary)$("excerpt").value=result.summary;
   if(result.tags)$("keywords").value=result.tags;
   if(result.seoDescription)$("seoDescription").value=result.seoDescription;
