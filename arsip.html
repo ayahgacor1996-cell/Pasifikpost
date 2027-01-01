@@ -25,7 +25,7 @@
   if(!response.ok)throw new Error("Arsip belum dapat dimuat.");
   const published=await response.json();
   if(!Array.isArray(published))throw new Error("Data arsip tidak valid.");
-  const keys=[...new Set(published.map(x=>String(x.date||"").slice(0,7)).filter(x=>/^\\d{4}-\\d{2}$/.test(x)))].sort().reverse();
+  const keys=[...new Set(published.map(x=>String(x.date||"").slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
   function draw(key){
    months.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.key===key));
    const shown=published.filter(x=>!key||String(x.date||"").startsWith(key)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
