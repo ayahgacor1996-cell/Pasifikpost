@@ -154,6 +154,22 @@ footer{border-top:5px solid var(--red)}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
+<style>
+.kp-primary-nav{display:flex;align-items:center;gap:clamp(10px,1.45vw,21px);flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.kp-primary-nav::-webkit-scrollbar{display:none}
+.kp-primary-nav a{font-size:11px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;flex:0 0 auto}
+.kp-primary-nav a:hover{color:#F5C542}
+.kp-header-brand{font-family:"Arial Black",Arial,sans-serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#fff;text-decoration:none;white-space:nowrap}
+.kp-header-brand span,.kp-footer-wordmark span{color:#F5C542}
+.kp-site-footer{margin-top:40px;background:#0a1427;color:#fff;padding:32px 22px;border-top:5px solid #D9272E;text-align:left}
+.kp-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px}
+.kp-site-footer strong{font-size:12px;color:#F5C542;letter-spacing:.45px}
+.kp-footer-wordmark{font-family:"Arial Black",Arial,sans-serif;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1.4px}
+.kp-site-footer p{font-size:12px;line-height:1.8;color:#c5cfdd;margin:10px 0}
+.kp-site-footer a{color:#fff;text-decoration:none}
+.kp-site-footer a:hover{color:#F5C542}
+@media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}
+</style>
 </head>
 <body>
 
@@ -164,13 +180,14 @@ footer{border-top:5px solid var(--red)}
   <a href="index.html">
    <div class="brand">KABAR<span>PASIFIK</span></div>
   </a>
-  <nav class="nav">
-   <a class="active" href="index.html">BERANDA</a>
-   <a href="#berita">BERITA</a>
-   <a href="tentang-kami.html">TENTANG KAMI</a>
-   <a href="kontak.html">KONTAK</a>
-   <a href="pedoman-media-siber.html">PEDOMAN MEDIA SIBER</a>
-  </nav>
+  <nav class="nav kp-primary-nav" aria-label="Navigasi utama">
+<a href="index.html">BERANDA</a>
+<a href="berita.html">BERITA</a>
+<a href="berita.html?kategori=Advetorial">ADVERTORIAL</a>
+<a href="berita.html?kategori=Hukum%20%26%20Kriminal">HUKUM</a>
+<a href="berita.html?kategori=Feature">FEATURE</a>
+<a href="berita.html?kategori=Perspektif">PERSPEKTIF</a>
+</nav>
   <form class="search" id="searchForm">
    <input id="searchInput" type="search" placeholder="Cari berita...">
    <button aria-label="Cari" type="submit">⌕</button>
@@ -296,21 +313,25 @@ footer{border-top:5px solid var(--red)}
 
 </main>
 
-<footer>
- <div class="footer-inner">
-  <div>
-   <p style="font-size:13px;font-weight:700;color:#fff;margin:0 0 16px">Media Informasi dan Cerita Rakyat</p>
-  </div>
-  <div>
-   <strong>ALAMAT REDAKSI</strong>
-   <p>Jl. Hi. Ahmad Syukur, Desa Daruba,<br>Kecamatan Morotai Selatan,<br>Kabupaten Pulau Morotai, Maluku Utara.</p>
-  </div>
-  <div>
-   <strong>© 2027 KabarPasifik</strong>
-   <p>Jurnalisme lokal untuk semua.</p>
-   <p><a href="kontak.html" style="color:#fff">Kontak</a> · <a href="tentang-kami.html" style="color:#fff">Tentang Kami</a> · <a href="pedoman-media-siber.html" style="color:#fff">Pedoman Media Siber</a> · <a href="susunan-redaksi.html" style="color:#fff">Redaksi</a> · <a href="hak-jawab-koreksi.html" style="color:#fff">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html" style="color:#fff">Kirim Berita</a> · <a href="arsip.html" style="color:#fff">Arsip</a> · <a href="kebijakan-privasi.html" style="color:#fff">Privasi</a> · <a href="syarat-ketentuan.html" style="color:#fff">Syarat</a> · <a href="disclaimer.html" style="color:#fff">Disclaimer</a></p>
-  </div>
+<footer class="kp-site-footer">
+<div class="kp-footer-inner">
+ <div class="kp-footer-brand">
+  <div class="kp-footer-wordmark">KABAR<span>PASIFIK</span></div>
+  <p><strong>Media Informasi dan Cerita Rakyat</strong><br>Suara Daerah, Cerita Indonesia.</p>
+  <p>Jurnalisme lokal untuk semua.</p>
  </div>
+ <div class="kp-footer-address">
+  <strong>ALAMAT REDAKSI</strong>
+  <p>Jl. Hi. Ahmad Syukur, Desa Daruba,<br>Kecamatan Morotai Selatan,<br>Kabupaten Pulau Morotai, Maluku Utara.</p>
+ </div>
+ <div class="kp-footer-links">
+  <strong>INFORMASI</strong>
+  <p><a href="tentang-kami.html">Tentang Kami</a> · <a href="kontak.html">Kontak</a> · <a href="pedoman-media-siber.html">Pedoman Media Siber</a></p>
+  <p><a href="susunan-redaksi.html">Susunan Redaksi</a> · <a href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html">Kirim Berita</a> · <a href="arsip.html">Arsip</a></p>
+  <p><a href="kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p>
+  <p>© 2027 KabarPasifik. Hak cipta dilindungi.</p>
+ </div>
+</div>
 </footer>
 
 <script>
