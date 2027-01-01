@@ -1,4 +1,5 @@
 const {OWNER,REPO,BRANCH,parseMarkdown}=require("../lib/admin");
+const db=require("../lib/database");
 
 const pages=["/","/berita.html","/arsip.html","/tentang-kami.html","/kontak.html","/susunan-redaksi.html","/pedoman-media-siber.html","/hak-jawab-koreksi.html","/kebijakan-privasi.html","/syarat-ketentuan.html","/disclaimer.html","/kirim-berita.html"];
 const xml=value=>String(value||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
@@ -9,6 +10,14 @@ module.exports=async function(req,res){
  const safeHost=/^(?:[a-z0-9-]+\.)*(?:vercel\.app|kabarpasifik\.id)$/.test(host)?host:"pasifikpost.vercel.app";
  const origin="https://"+safeHost;
  try{
+  if(db.configured()){
+   const articles=await db.listArticles(true);
+   const articleUrls=articles.filter(a=>a.slug).map(a=>'<url><loc>'+xml(origin+"/berita.html?slug="+encodeURIComponent(a.slug))+'</loc>'+(a.date?'<lastmod>'+xml(a.date)+'</lastmod>':"")+'</url>');
+   const staticUrls=pages.map(path=>'<url><loc>'+xml(origin+path)+'</loc></url>');
+   res.statusCode=200;res.setHeader("Content-Type","application/xml; charset=utf-8");
+   res.setHeader("Cache-Control","public, max-age=0, s-maxage=300, stale-while-revalidate=900");
+   return res.end('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+staticUrls.join("")+articleUrls.join("")+'</urlset>');
+  }
   const token=process.env.GITHUB_CONTENT_TOKEN||"";
   const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
   if(token)headers.Authorization="Bearer "+token;
