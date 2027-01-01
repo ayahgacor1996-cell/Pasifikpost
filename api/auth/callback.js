@@ -1,4 +1,4 @@
-const {config,json,parseCookies,setCookie,clearCookie,encrypt}=require("../_lib");
+const {config,json,parseCookies,setCookie,clearCookie,encrypt}=require("../../lib/admin");
 module.exports=async function(req,res){
  if(req.method!=="GET")return json(res,405,{error:"Metode tidak diizinkan."});
  try{
