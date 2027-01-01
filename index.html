@@ -447,7 +447,7 @@ input.addEventListener('input',function(){
   if(grid){
    if(articles.length){
     grid.innerHTML=articles.map(function(item){
-     const photo=item.image?'<img src="'+esc(item.image)+'" alt="'+esc(item.title)+'">':'';
+     const photo=item.image?'<img src="'+esc(item.image)+'" alt="'+esc(item.imageAlt||item.title)+'">':'';
      return '<a class="news-card" href="berita.html?slug='+encodeURIComponent(item.slug)+'">'+photo+
       '<div class="news-body"><small>'+esc(item.category.toUpperCase())+'</small><h3>'+esc(item.title)+'</h3>'+
       '<p>'+esc(item.excerpt)+'</p><div class="meta">'+esc(item.date)+' · '+esc(item.author)+'</div></div></a>';
