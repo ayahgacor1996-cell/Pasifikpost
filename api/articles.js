@@ -1,4 +1,4 @@
-const {OWNER,REPO,BRANCH,getSession,json,github,readBody,safeSlug,markdown,parseMarkdown}=require("./_lib");
+const {OWNER,REPO,BRANCH,getSession,json,github,readBody,safeSlug,markdown,parseMarkdown}=require("../lib/admin");
 module.exports=async function(req,res){
  try{
   const session=getSession(req);if(!session)return json(res,401,{error:"Silakan masuk kembali."});
