@@ -198,6 +198,29 @@ footer{border-top:5px solid var(--red)}
 .kp-ad-slot.kp-ad-bottom{max-width:100%;min-height:100px;margin:24px 0}
 @media(max-width:600px){.kp-ad-slot{min-height:90px;margin:16px auto;padding:12px}.kp-ad-slot span{font-size:11px}.kp-ad-slot.kp-ad-top{margin:12px 13px;max-width:none;min-height:90px}}
 </style>
+
+<style>
+/* Foto unggulan dan foto kartu berita: proporsional di desktop dan ponsel */
+.news-card{min-width:0}
+.news-card>img{
+ width:100%;
+ height:auto;
+ aspect-ratio:16/9;
+ object-fit:cover;
+ object-position:center;
+ display:block;
+ background:#e8edf2;
+}
+@media(max-width:550px){
+ .news-card>img{
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+ }
+}
+</style>
+
 </head>
 <body>
 
