@@ -170,7 +170,24 @@ footer{border-top:5px solid var(--red)}
 .kp-site-footer a:hover{color:#F5C542}
 @media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}
 </style>
-<style>.kp-primary-nav{display:flex;align-items:center;gap:clamp(10px,1.45vw,21px);flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.kp-primary-nav::-webkit-scrollbar{display:none}.kp-primary-nav a{font-size:11px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;flex:0 0 auto}.kp-primary-nav a:hover{color:#F5C542}.kp-header-brand{font-family:"Arial Black",Arial,sans-serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#fff;text-decoration:none;white-space:nowrap}.kp-header-brand span,.kp-footer-wordmark span{color:#F5C542}.kp-site-footer{margin-top:40px;background:#0a1427;color:#fff;padding:32px 22px;border-top:5px solid #D9272E;text-align:left}.kp-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px}.kp-site-footer strong{font-size:12px;color:#F5C542;letter-spacing:.45px}.kp-footer-wordmark{font-family:"Arial Black",Arial,sans-serif;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1.4px}.kp-site-footer p{font-size:12px;line-height:1.8;color:#c5cfdd;margin:10px 0}.kp-site-footer a{color:#fff;text-decoration:none}.kp-site-footer a:hover{color:#F5C542}@media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}</style></head>
+<style>.kp-primary-nav{display:flex;align-items:center;gap:clamp(10px,1.45vw,21px);flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.kp-primary-nav::-webkit-scrollbar{display:none}.kp-primary-nav a{font-size:11px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;flex:0 0 auto}.kp-primary-nav a:hover{color:#F5C542}.kp-header-brand{font-family:"Arial Black",Arial,sans-serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#fff;text-decoration:none;white-space:nowrap}.kp-header-brand span,.kp-footer-wordmark span{color:#F5C542}.kp-site-footer{margin-top:40px;background:#0a1427;color:#fff;padding:32px 22px;border-top:5px solid #D9272E;text-align:left}.kp-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px}.kp-site-footer strong{font-size:12px;color:#F5C542;letter-spacing:.45px}.kp-footer-wordmark{font-family:"Arial Black",Arial,sans-serif;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1.4px}.kp-site-footer p{font-size:12px;line-height:1.8;color:#c5cfdd;margin:10px 0}.kp-site-footer a{color:#fff;text-decoration:none}.kp-site-footer a:hover{color:#F5C542}@media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}</style><style>
+/* KabarPasifik Story: format editorial visual, responsif dan dapat digeser */
+.kp-story-section{margin:28px 0 34px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;padding:18px}
+.kp-story-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}
+.kp-story-head h2{margin:0;color:var(--navy);font-size:19px;font-weight:900}
+.kp-story-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.kp-story-head a{font-size:11px;font-weight:800;color:var(--red);white-space:nowrap}
+.kp-story-track{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin}
+.kp-story-card{position:relative;display:block;flex:0 0 148px;height:218px;border-radius:9px;overflow:hidden;background:var(--navy);scroll-snap-align:start;color:#fff;box-shadow:0 3px 12px #102b461c}
+.kp-story-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.kp-story-card:hover img{transform:scale(1.04)}
+.kp-story-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,39,.05) 20%,rgba(10,20,39,.88) 100%)}
+.kp-story-tag{position:absolute;z-index:1;top:10px;left:10px;background:var(--red);color:#fff;border:2px solid var(--yellow);border-radius:20px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:.5px}
+.kp-story-title{position:absolute;z-index:1;left:11px;right:11px;bottom:12px;font-size:12px;line-height:1.35;font-weight:800}
+.kp-story-empty{color:var(--muted);font-size:12px;padding:14px 0}
+@media(max-width:550px){.kp-story-section{margin:20px 0 25px;padding:14px 12px}.kp-story-head h2{font-size:16px}.kp-story-card{flex-basis:132px;height:198px}.kp-story-track{gap:10px}}
+</style>
+</head>
 <body>
 
 <div class="topline">KabarPasifik | MOROTAI, MALUKU UTARA</div>
@@ -196,6 +213,16 @@ footer{border-top:5px solid var(--red)}
 </header>
 
 <div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><span class="breaking-text" id="breakingText" aria-live="polite">Menunggu berita terbaru dari redaksi KabarPasifik.</span></div></div>
+
+<section class="kp-story-section" aria-label="Story KabarPasifik">
+ <div class="kp-story-head">
+  <div><h2>STORY KABARPASIFIK</h2><p>Foto dan cerita pilihan redaksi dari Morotai, Maluku Utara, dan Indonesia.</p></div>
+  <a href="berita.html">LIHAT BERITA →</a>
+ </div>
+ <div class="kp-story-track" id="kpStoryTrack" aria-live="polite">
+  <div class="kp-story-empty">Memuat Story terbaru...</div>
+ </div>
+</section>
 
 <main class="container">
 
@@ -515,5 +542,24 @@ input.addEventListener('input',function(){
  else start();
 })();
 </script>
+
+<script>
+(function(){
+ const track=document.getElementById("kpStoryTrack");
+ if(!track)return;
+ window.addEventListener("kabarpasifik:stories-ready",function(event){
+  const articles=(event.detail||[]).filter(function(item){return item&&item.title&&item.image;}).slice(0,8);
+  if(!articles.length){track.innerHTML='<div class="kp-story-empty">Story akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';return;}
+  track.innerHTML=articles.map(function(item){
+   const href="berita.html?slug="+encodeURIComponent(item.slug||"");
+   const image=String(item.image||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+   const title=String(item.title||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+   const category=String(item.category||"STORY").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+   return '<a class="kp-story-card" href="'+href+'"><img loading="lazy" src="'+image+'" alt="'+title+'"><span class="kp-story-tag">'+category+'</span><span class="kp-story-title">'+title+'</span></a>';
+  }).join("");
+ });
+})();
+</script>
+
 </body>
 </html>
