@@ -9,7 +9,7 @@ module.exports=async function(req,res){
   if(!db.configured())return json(res,503,{error:"Penyimpanan foto CERNA belum siap. Aktifkan Supabase terlebih dahulu. Foto tidak akan disimpan ke GitHub."});
 
   const data=await readBody(req,4300000);
-  const name=String(data.name||"foto").split(/[\/]/).pop();
+  const name=String(data.name||"foto").split(/[\\/]/).pop();
   const match=name.match(/\.(jpe?g|png|webp)$/i);
   if(!match)return json(res,400,{error:"Gunakan foto JPG, PNG, atau WebP."});
   const b64=String(data.base64||"").replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/,"");
