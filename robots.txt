@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pasifikpost.vercel.app/api/sitemap
+Sitemap: https://cernamor.com/api/sitemap
