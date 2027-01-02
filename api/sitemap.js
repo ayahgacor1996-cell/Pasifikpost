@@ -6,9 +6,10 @@ const xml=value=>String(value||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").re
 
 module.exports=async function(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");res.statusCode=405;return res.end("Method not allowed");}
- const host=String(req.headers["x-forwarded-host"]||req.headers.host||"pasifikpost.vercel.app").split(",")[0].trim().toLowerCase();
- const safeHost=/^(?:[a-z0-9-]+\.)*(?:vercel\.app|kabarpasifik\.id)$/.test(host)?host:"pasifikpost.vercel.app";
- const origin="https://"+safeHost;
+ const configuredSite=String(process.env.SITE_URL||"").trim();
+ let origin="https://pasifikpost.vercel.app";
+ if(configuredSite){try{const parsed=new URL(configuredSite);if(parsed.protocol==="https:")origin=parsed.origin;}catch(e){}}
+ else {const host=String(req.headers["x-forwarded-host"]||req.headers.host||"").split(",")[0].trim().toLowerCase();if(/^(?:[a-z0-9-]+\.)+vercel\.app$/.test(host))origin="https://"+host;}
  try{
   if(db.configured()){
    const articles=await db.listArticles(true);
