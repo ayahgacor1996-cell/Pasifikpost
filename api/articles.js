@@ -10,7 +10,7 @@ module.exports=async function(req,res){
     const title=String(data.title||"").trim(),body=String(data.body||"").trim();
     if(!title||!body)return json(res,400,{error:"Judul dan isi berita wajib diisi."});
     const slug=safeSlug(data.slug||title);if(!slug)return json(res,400,{error:"Tautan berita tidak valid."});
-    const article={title,slug,category:String(data.category||"Morotai"),date:String(data.date||new Date().toISOString().slice(0,10)),author:String(data.author||"Redaksi KabarPasifik"),editor:String(data.editor||""),excerpt:String(data.excerpt||""),image:String(data.image||""),imageAlt:String(data.imageAlt||""),imageCaption:String(data.imageCaption||""),seoTitle:String(data.seoTitle||""),seoDescription:String(data.seoDescription||""),keywords:String(data.keywords||""),status:data.status==="Terbit"?"Terbit":"Draft",body};
+    const article={title,slug,category:String(data.category||"Morotai"),date:String(data.date||new Date().toISOString().slice(0,10)),author:String(data.author||"Redaksi CERNA"),editor:String(data.editor||""),excerpt:String(data.excerpt||""),image:String(data.image||""),imageAlt:String(data.imageAlt||""),imageCaption:String(data.imageCaption||""),seoTitle:String(data.seoTitle||""),seoDescription:String(data.seoDescription||""),keywords:String(data.keywords||""),status:data.status==="Terbit"?"Terbit":"Draft",body};
     const saved=await db.saveArticle(article);
     return json(res,200,{ok:true,slug:saved.slug,status:saved.status,storage:"supabase"});
    }
@@ -33,7 +33,7 @@ module.exports=async function(req,res){
    if(!title||!body)return json(res,400,{error:"Judul dan isi berita wajib diisi."});
    const slug=safeSlug(data.slug||title);if(!slug)return json(res,400,{error:"Tautan berita tidak valid."});
    const status=data.status==="Terbit"?"Terbit":"Draft";
-   const article={title,slug,category:String(data.category||"Morotai"),date:String(data.date||new Date().toISOString().slice(0,10)),author:String(data.author||"Redaksi KabarPasifik"),editor:String(data.editor||""),excerpt:String(data.excerpt||""),image:String(data.image||""),imageAlt:String(data.imageAlt||""),imageCaption:String(data.imageCaption||""),seoTitle:String(data.seoTitle||""),seoDescription:String(data.seoDescription||""),keywords:String(data.keywords||""),status,body};
+   const article={title,slug,category:String(data.category||"Morotai"),date:String(data.date||new Date().toISOString().slice(0,10)),author:String(data.author||"Redaksi CERNA"),editor:String(data.editor||""),excerpt:String(data.excerpt||""),image:String(data.image||""),imageAlt:String(data.imageAlt||""),imageCaption:String(data.imageCaption||""),seoTitle:String(data.seoTitle||""),seoDescription:String(data.seoDescription||""),keywords:String(data.keywords||""),status,body};
    const filename=slug+".md";let sha=data.sha||null;
    if(!sha){try{const old=await github(base+"/"+encodeURIComponent(filename)+"?ref="+encodeURIComponent(BRANCH),session.token);sha=old.sha;}catch(e){if(e.status!==404)throw e;}}
    const payload={message:(sha?"Perbarui":"Tambah")+" berita: "+title,content:Buffer.from(markdown(article),"utf8").toString("base64"),branch:BRANCH};if(sha)payload.sha=sha;
