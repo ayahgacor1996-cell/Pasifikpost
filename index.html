@@ -191,6 +191,15 @@ footer{border-top:5px solid var(--red)}
 @media(max-width:460px){.cerna-pick-grid{grid-template-columns:1fr 1fr;gap:9px}.cerna-pick-card .cerna-card-body,.cerna-explore-card .cerna-card-body{padding:9px}.cerna-pick-card h3,.cerna-explore-card h3{font-size:13px}.cerna-pick-card p,.cerna-explore-card p{display:none}.cerna-explore-grid{gap:9px}.cerna-section-note{display:none}}
 
 
+.cerna-focus{margin:28px 0 32px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:7px;padding:19px}
+.cerna-focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cerna-focus-item{display:block;padding:13px;border:1px solid #e7ebf0;border-radius:5px;background:#f8fafc;color:var(--navy);min-width:0}
+.cerna-focus-item strong{display:block;font-size:13px;margin-bottom:5px}
+.cerna-focus-item span{display:block;font-size:11px;line-height:1.5;color:var(--muted)}
+.cerna-focus-item:hover{background:var(--navy);border-color:var(--navy)}
+.cerna-focus-item:hover strong,.cerna-focus-item:hover span{color:#fff}
+@media(max-width:700px){.cerna-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cerna-focus{padding:14px}}
+
 .cerna-trending{max-width:1180px;margin:22px auto 28px;padding:0 20px}
 .cerna-trending-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #e5e9ee;border-bottom:1px solid #e5e9ee;background:#fff}
 .cerna-trending-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-right:1px solid #e5e9ee;color:var(--navy);text-decoration:none;min-width:0}
@@ -292,11 +301,11 @@ footer{border-top:5px solid var(--red)}
 
 <div class="kp-ad-slot kp-ad-top" id="kpAdTop" aria-label="Ruang iklan Cerna"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan Cerna.</span></div>
 
-<div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><a class="breaking-text" id="breakingText" href="berita.html" aria-live="polite" aria-label="Buka berita terbaru">Menunggu berita terbaru dari redaksi Cerna.</a></div></div>
+<div class="breaking"><b>INFO CERNA</b><div class="breaking-window"><a class="breaking-text" id="breakingText" href="berita.html" aria-live="polite" aria-label="Informasi dan berita CERNA">cernamor.com: Menyajikan Cerita Rakyat dan Narasi Aktual. Fokus liputan Morotai dan Maluku Utara.</a></div></div>
 
 <section class="kp-story-section" aria-label="Story Cerna">
  <div class="kp-story-head">
-  <div><h2>STORY CERNA</h2><p>Foto dan cerita pilihan redaksi dari Morotai, Maluku Utara, dan Indonesia.</p></div>
+  <div><h2>STORY CERNA</h2><p>Ruang cerita rakyat, sejarah lokal, tradisi, tokoh masyarakat, dan kehidupan warga.</p></div>
   <a href="berita.html">LIHAT BERITA →</a>
  </div>
  <div class="kp-story-track" id="kpStoryTrack" aria-live="polite">
@@ -344,6 +353,21 @@ footer{border-top:5px solid var(--red)}
   <div class="cerna-rubric" data-category="Budaya"><div class="cerna-section-head"><h2>BUDAYA</h2><a href="berita.html?kategori=Budaya">Selengkapnya →</a></div><div id="cernaCulture" class="cerna-rubric-list"><p class="cms-note">Memuat berita budaya...</p></div></div>
  </section>
  <div class="kp-ad-slot kp-ad-home-mid" id="kpAdHomeMid" aria-label="Ruang iklan Cerna"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan Cerna.</span></div>
+
+
+ <section class="cerna-focus" aria-label="Fokus liputan CERNA">
+  <div class="cerna-section-head"><div><span class="cerna-kicker">ARAH PEMBERITAAN</span><h2>FOKUS LIPUTAN</h2></div><span class="cerna-section-note">Liputan dekat dengan masyarakat</span></div>
+  <div class="cerna-focus-grid">
+   <a class="cerna-focus-item" href="berita.html?kategori=Morotai"><strong>Morotai &amp; Maluku Utara</strong><span>Peristiwa, kabar desa, dan dinamika daerah.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Pemerintahan"><strong>Pemerintahan</strong><span>Kebijakan publik, pelayanan, dan pembangunan.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Hukum"><strong>Hukum</strong><span>Penegakan hukum, keadilan, dan pengawasan.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Ekonomi"><strong>Ekonomi</strong><span>Pasar, usaha, perikanan, dan kesejahteraan.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Pendidikan"><strong>Pendidikan</strong><span>Sekolah, kampus, tenaga pendidik, dan pelajar.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Sosial"><strong>Sosial</strong><span>Pelayanan masyarakat dan persoalan warga.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Lingkungan"><strong>Lingkungan</strong><span>Alam, pesisir, laut, dan kelestarian wilayah.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Budaya"><strong>Budaya &amp; Cerita Rakyat</strong><span>Tradisi, sejarah, kearifan lokal, dan kisah warga.</span></a>
+  </div>
+ </section>
 
  <section class="category-directory" aria-label="Kategori berita">
   <h2>JELAJAHI KATEGORI</h2>
@@ -438,7 +462,7 @@ const endpoint="/api/public-articles";
 const esc=value=>String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function startTicker(articles){
  const ticker=document.getElementById("breakingText");if(!ticker)return;
- if(!articles.length){ticker.textContent="Belum ada berita terbaru yang diterbitkan. Nantikan informasi dari redaksi Cerna.";ticker.style.paddingLeft="0";ticker.style.animation="none";return;}
+ if(!articles.length){ticker.textContent="cernamor.com: Menyajikan Cerita Rakyat dan Narasi Aktual. Fokus liputan Morotai dan Maluku Utara.";ticker.href="berita.html";ticker.setAttribute("aria-label","Identitas dan fokus liputan CERNA");ticker.style.paddingLeft="0";ticker.style.animation="none";return;}
  let i=0;function show(){const a=articles[i];ticker.textContent=a.title;ticker.href="/b/"+encodeURIComponent(a.slug);ticker.setAttribute("aria-label","Buka berita: "+a.title);ticker.style.animation="none";ticker.style.paddingLeft="100%";void ticker.offsetWidth;ticker.style.animation="";i=(i+1)%articles.length;}
  show();if(articles.length>1)window.setInterval(show,19000);
 }
@@ -489,7 +513,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   if(!articles.length){
    const message=window.kpStoriesLoadError
     ?"Story belum dapat dimuat. Silakan muat ulang halaman beberapa saat lagi."
-    :"Belum ada Story. Story akan tampil setelah redaksi menerbitkan berita dengan foto sampul.";
+    :"CERNA Story akan mengangkat cerita rakyat, sejarah lokal, tradisi, tokoh masyarakat, dan kisah kehidupan warga setelah materi pilihan redaksi diterbitkan.";
    track.innerHTML='<div class="kp-story-empty">'+message+'</div>';
    return;
   }
