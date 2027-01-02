@@ -9,12 +9,13 @@
 1. Buka SQL Editor pada proyek Supabase.
 2. Buka file `supabase/schema.sql` di repositori ini.
 3. Salin seluruh SQL dan jalankan.
-4. Pastikan tabel `public.articles` dan bucket `kabarpasifik-images` sudah terbentuk.
+4. Pastikan tabel `public.articles` dan bucket `kabarpasifik-images` sudah terbentuk. Nama bucket lama sengaja dipertahankan sebagai ID teknis agar URL foto dan migrasi yang sudah ada tetap kompatibel; nama tersebut bukan merek publik CERNA.
 
 ## 3. Tambahkan Environment Variables di Vercel
 Di Project Settings → Environment Variables, tambahkan untuk Production (dan Preview bila diperlukan):
 - `SUPABASE_URL`: Project URL dari Supabase → Project Settings → API.
 - `SUPABASE_SERVICE_ROLE_KEY`: service_role secret dari Supabase → Project Settings → API Keys.
+- `SITE_URL`: alamat utama CERNA dengan HTTPS setelah domain resmi terhubung, misalnya `https://domain-anda`; gunakan domain yang benar-benar sudah dimiliki dan aktif.
 
 PENTING: `SUPABASE_SERVICE_ROLE_KEY` adalah rahasia server. Jangan memakai `anon` key, jangan menaruhnya di HTML/browser, dan jangan pernah membagikannya melalui chat atau GitHub.
 
