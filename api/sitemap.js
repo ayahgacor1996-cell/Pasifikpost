@@ -13,7 +13,7 @@ module.exports=async function(req,res){
  if(!db.configured()){res.statusCode=503;res.setHeader("Content-Type","text/plain; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.end("Database Supabase belum dikonfigurasi.");}
  try{
   const articles=await db.listArticles(true);
-  const articleUrls=articles.filter(a=>a.slug).map(a=>'<url><loc>'+xml(origin+"/berita.html?slug="+encodeURIComponent(a.slug))+'</loc>'+(a.date?'<lastmod>'+xml(a.date)+'</lastmod>':"")+'</url>');
+  const articleUrls=articles.filter(a=>a.slug).map(a=>'<url><loc>'+xml(origin+"/b/"+encodeURIComponent(a.slug))+'</loc>'+(a.date?'<lastmod>'+xml(a.date)+'</lastmod>':"")+'</url>');
   const staticUrls=pages.map(path=>'<url><loc>'+xml(origin+path)+'</loc></url>');
   res.statusCode=200;res.setHeader("Content-Type","application/xml; charset=utf-8");
   res.setHeader("Cache-Control","public, max-age=0, s-maxage=300, stale-while-revalidate=900");
