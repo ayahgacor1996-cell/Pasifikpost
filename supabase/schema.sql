@@ -6,7 +6,7 @@ create table if not exists public.articles (
   title text not null,
   category text not null default 'Morotai',
   date date not null default current_date,
-  author text not null default 'Redaksi KabarPasifik',
+  author text not null default 'Redaksi CERNA',
   editor text not null default '',
   excerpt text not null default '',
   image text not null default '',
