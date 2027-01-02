@@ -56,7 +56,7 @@ module.exports=async function(req,res){
     res.statusCode=200;
     res.setHeader("Content-Type","text/html; charset=utf-8");
     res.setHeader("Cache-Control","public, max-age=0, s-maxage=60, stale-while-revalidate=300");
-    return res.end('<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+' - KabarPasifik</title><meta name="description" content="'+escapeHtml(description)+'"><meta name="robots" content="index,follow,max-image-preview:large">'+meta.join("")+'<link rel="canonical" href="'+escapeHtml(articleUrl)+'"><meta http-equiv="refresh" content="0;url='+escapeHtml(redirectUrl)+'"></head><body><p>Membuka berita KabarPasifik… <a href="'+escapeHtml(redirectUrl)+'">Lanjutkan membaca</a>.</p></body></html>');
+    return res.end('<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+' - KabarPasifik</title><meta name="description" content="'+escapeHtml(description)+'"><meta name="robots" content="index,follow,max-image-preview:large">'+meta.join("")+'<link rel="canonical" href="'+escapeHtml(articleUrl)+'"></head><body><p>Membuka berita KabarPasifik… <a href="'+escapeHtml(redirectUrl)+'">Lanjutkan membaca</a>.</p><script>window.location.replace('+JSON.stringify(redirectUrl)+')</script></body></html>');
   }catch(error){
     res.statusCode=502;
     res.setHeader("Content-Type","text/html; charset=utf-8");
