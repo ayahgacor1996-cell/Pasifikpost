@@ -2,14 +2,14 @@ const {config,json,parseCookies,setCookie,clearCookie,encrypt}=require("../../li
 module.exports=async function(req,res){
  if(req.method!=="GET")return json(res,405,{error:"Metode tidak diizinkan."});
  try{
-  const c=config(),u=new URL(req.url,"https://pasifikpost.vercel.app"),code=u.searchParams.get("code"),state=u.searchParams.get("state");
+  const c=config(),u=new URL(req.url,"https://cernamor.com"),code=u.searchParams.get("code"),state=u.searchParams.get("state");
   const cookies=parseCookies(req),expected=cookies.pasifikpost_oauth_state;
   clearCookie(res,"pasifikpost_oauth_state");
   if(!code||!state||!expected||state!==expected){
    console.error("PASIFIKPOST OAuth: state/cookie validation failed", {hasCode:!!code,hasState:!!state,hasCookie:!!expected,matched:!!(state&&expected&&state===expected)});
    res.statusCode=302;res.setHeader("Location","/admin/?error=state");return res.end();
   }
-  const tokenRes=await fetch("https://github.com/login/oauth/access_token",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({client_id:c.clientId,client_secret:c.clientSecret,code,redirect_uri:"https://pasifikpost.vercel.app/api/auth/callback"})});
+  const tokenRes=await fetch("https://github.com/login/oauth/access_token",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({client_id:c.clientId,client_secret:c.clientSecret,code,redirect_uri:"https://cernamor.com/api/auth/callback"})});
   const tokenData=await tokenRes.json().catch(()=>({}));
   if(!tokenRes.ok||!tokenData.access_token){
    console.error("PASIFIKPOST OAuth: token exchange failed", {httpStatus:tokenRes.status,oauthError:tokenData.error||"unknown",description:tokenData.error_description||"none"});

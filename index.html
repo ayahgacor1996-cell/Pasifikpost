@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102B46">
-<title>KabarPasifik - Media Informasi dan Cerita Rakyat</title>
-<meta name="description" content="KabarPasifik menyajikan berita Morotai, Maluku Utara, nasional, dan cerita rakyat Indonesia.">
-<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="KabarPasifik"><meta property="og:title" content="KabarPasifik - Media Informasi dan Cerita Rakyat"><meta property="og:description" content="KabarPasifik menyajikan berita Morotai, Maluku Utara, nasional, dan cerita rakyat Indonesia."><meta property="og:url" content="https://pasifikpost.vercel.app/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://pasifikpost.vercel.app/">
+<title>Cerna - Cerita Rakyat dan Narasi Aktual</title>
+<meta name="description" content="Cerna menyajikan berita Morotai, Maluku Utara, nasional, dan cerita rakyat Indonesia.">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Cerna"><meta property="og:title" content="Cerna - Cerita Rakyat dan Narasi Aktual"><meta property="og:description" content="Cerna menyajikan berita Morotai, Maluku Utara, nasional, dan cerita rakyat Indonesia."><meta property="og:url" content="https://cernamor.com/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://cernamor.com/">
 <style>
 :root{
  --navy:#102B46;
@@ -46,8 +46,8 @@ button,input{font:inherit}
 .heading h2{font-size:19px;color:var(--navy);margin:0}
 .heading span{font-size:11px;color:var(--red);font-weight:bold}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:20px}
-.hero{position:relative;height:410px;border-radius:8px;overflow:hidden;background:var(--navy)}
-.hero img{width:100%;height:100%;object-fit:cover}
+.hero{position:relative;height:auto;aspect-ratio:16/9;min-height:260px;border-radius:8px;overflow:hidden;background:var(--navy)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(5,15,32,.9))}
 .hero-content{position:absolute;bottom:26px;left:27px;right:27px;color:#fff;z-index:1}
 .label{display:inline-block;background:var(--red);color:#fff;padding:6px 10px;font-size:10px;font-weight:bold;border-radius:3px}
@@ -89,7 +89,7 @@ footer .brand{color:#fff}
  .header-inner{flex-wrap:wrap}
  .nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding:8px 0}
  .hero-grid{grid-template-columns:1fr}
- .hero{height:340px}
+ .hero{height:auto;aspect-ratio:16/9;min-height:240px}
  .main-grid{grid-template-columns:1fr}
 }
 @media(max-width:550px){
@@ -104,7 +104,7 @@ footer .brand{color:#fff}
  .search input{width:115px}
  .nav{gap:17px;font-size:11px}
  .container{padding:0 13px;margin:21px auto}
- .hero{height:290px}
+ .hero{height:auto;aspect-ratio:16/9;min-height:210px}
  .hero-content{left:18px;right:18px;bottom:17px}
  .hero h1{font-size:24px}
  .hero p{font-size:12px}
@@ -122,7 +122,7 @@ footer .brand{color:#fff}
  .news-card img{height:180px}
 }
 
-/* KabarPasifik: identitas warna lebih tegas di seluruh tampilan */
+/* Cerna: identitas warna lebih tegas di seluruh tampilan */
 .topline{background:var(--red);color:#fff;font-weight:800;letter-spacing:.5px}
 .header{background:var(--navy);border-bottom:4px solid var(--yellow);box-shadow:0 4px 16px #102B4622}
 .brand{color:#fff}
@@ -152,6 +152,63 @@ footer .brand{color:#fff}
 footer{border-top:5px solid var(--red)}
 @media(max-width:850px){.header{background:var(--navy)}.nav{border-top:1px solid #ffffff30}}
 
+
+/* Logo resmi Cerna: satu aset untuk header desktop dan ponsel */
+.kp-brand-lockup{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none}
+.kp-brand-lockup img{display:block;width:260px;max-width:100%;height:auto;max-height:66px;object-fit:contain;object-position:left center}
+@media(max-width:850px){.kp-brand-lockup img{width:235px;max-height:60px}}
+@media(max-width:550px){.kp-brand-lockup img{width:205px;max-height:54px}}
+
+/* CERNA editorial homepage sections */
+.cerna-topics,.cerna-editor-picks,.cerna-explore,.cerna-rubrics{margin:30px 0}
+.cerna-section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 15px;padding-bottom:10px;border-bottom:2px solid var(--navy)}
+.cerna-section-head h2{margin:3px 0 0;color:var(--navy);font-size:20px;font-weight:900;letter-spacing:.2px}
+.cerna-section-head>a{font-size:12px;font-weight:800;color:var(--red);white-space:nowrap}
+.cerna-kicker{font-size:10px;font-weight:900;letter-spacing:1.2px;color:var(--red)}
+.cerna-section-note{font-size:12px;color:var(--muted)}
+.cerna-topic-list{display:flex;gap:9px;flex-wrap:wrap}
+.cerna-topic-list a{display:inline-flex;padding:8px 13px;border:1px solid #e2e7ed;border-radius:3px;background:#fff;color:var(--navy);font-size:12px;font-weight:800}
+.cerna-topic-list a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cerna-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cerna-pick-card,.cerna-explore-card{display:block;min-width:0;color:inherit;text-decoration:none;background:#fff;border:1px solid #e7ebf0;border-radius:5px;overflow:hidden}
+.cerna-pick-card img,.cerna-explore-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e9edf1}
+.cerna-pick-card .cerna-card-body,.cerna-explore-card .cerna-card-body{padding:12px}
+.cerna-pick-card small,.cerna-explore-card small{color:var(--red);font-size:10px;font-weight:900;text-transform:uppercase}
+.cerna-pick-card h3,.cerna-explore-card h3{margin:5px 0;color:var(--navy);font-size:16px;line-height:1.35}
+.cerna-pick-card p,.cerna-explore-card p{margin:6px 0 0;color:#647184;font-size:12px;line-height:1.55}
+.cerna-explore-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+.cerna-explore-card:first-child img{aspect-ratio:16/10}
+.cerna-rubrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cerna-rubric{min-width:0;background:#fff;border:1px solid #e7ebf0;padding:14px;border-radius:5px}
+.cerna-rubric .cerna-section-head{align-items:center;margin-bottom:10px}
+.cerna-rubric .cerna-section-head h2{font-size:16px}
+.cerna-rubric .cerna-section-head>a{font-size:10px}
+.cerna-rubric-list a{display:block;padding:10px 0;border-bottom:1px solid #edf0f3;color:var(--navy);font-size:13px;font-weight:700;line-height:1.4}
+.cerna-rubric-list a:last-child{border-bottom:0}
+.cerna-rubric-list small{display:block;color:var(--red);font-size:9px;font-weight:900;margin-bottom:4px}
+.cerna-empty{padding:14px;background:#f7f9fb;color:#788596;font-size:12px;border-radius:4px}
+@media(max-width:760px){.cerna-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cerna-explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cerna-explore-card:first-child{grid-column:1/-1}.cerna-rubrics{grid-template-columns:1fr}.cerna-section-head h2{font-size:17px}}
+@media(max-width:460px){.cerna-pick-grid{grid-template-columns:1fr 1fr;gap:9px}.cerna-pick-card .cerna-card-body,.cerna-explore-card .cerna-card-body{padding:9px}.cerna-pick-card h3,.cerna-explore-card h3{font-size:13px}.cerna-pick-card p,.cerna-explore-card p{display:none}.cerna-explore-grid{gap:9px}.cerna-section-note{display:none}}
+
+
+.cerna-focus{margin:28px 0 32px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:7px;padding:19px}
+.cerna-focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cerna-focus-item{display:block;padding:13px;border:1px solid #e7ebf0;border-radius:5px;background:#f8fafc;color:var(--navy);min-width:0}
+.cerna-focus-item strong{display:block;font-size:13px;margin-bottom:5px}
+.cerna-focus-item span{display:block;font-size:11px;line-height:1.5;color:var(--muted)}
+.cerna-focus-item:hover{background:var(--navy);border-color:var(--navy)}
+.cerna-focus-item:hover strong,.cerna-focus-item:hover span{color:#fff}
+@media(max-width:700px){.cerna-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cerna-focus{padding:14px}}
+
+.cerna-trending{max-width:1180px;margin:22px auto 28px;padding:0 20px}
+.cerna-trending-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #e5e9ee;border-bottom:1px solid #e5e9ee;background:#fff}
+.cerna-trending-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-right:1px solid #e5e9ee;color:var(--navy);text-decoration:none;min-width:0}
+.cerna-trending-item:last-child{border-right:0}
+.cerna-trending-number{font-size:27px;line-height:1;color:var(--red);font-weight:900}
+.cerna-trending-item small{display:block;color:var(--red);font-size:9px;font-weight:900;margin-bottom:4px}
+.cerna-trending-item strong{font-size:13px;line-height:1.4}
+@media(max-width:650px){.cerna-trending-list{grid-template-columns:1fr}.cerna-trending-item{border-right:0;border-bottom:1px solid #e5e9ee;padding:11px}.cerna-trending-item:last-child{border-bottom:0}}
+
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -172,7 +229,7 @@ footer{border-top:5px solid var(--red)}
 @media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}
 </style>
 <style>.kp-primary-nav{display:flex;align-items:center;gap:clamp(10px,1.45vw,21px);flex-wrap:nowrap;white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.kp-primary-nav::-webkit-scrollbar{display:none}.kp-primary-nav a{font-size:11px;font-weight:800;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;flex:0 0 auto}.kp-primary-nav a:hover{color:#F5C542}.kp-header-brand{font-family:"Arial Black",Arial,sans-serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-1.5px;color:#fff;text-decoration:none;white-space:nowrap}.kp-header-brand span,.kp-footer-wordmark span{color:#F5C542}.kp-site-footer{margin-top:40px;background:#0a1427;color:#fff;padding:32px 22px;border-top:5px solid #D9272E;text-align:left}.kp-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px}.kp-site-footer strong{font-size:12px;color:#F5C542;letter-spacing:.45px}.kp-footer-wordmark{font-family:"Arial Black",Arial,sans-serif;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1.4px}.kp-site-footer p{font-size:12px;line-height:1.8;color:#c5cfdd;margin:10px 0}.kp-site-footer a{color:#fff;text-decoration:none}.kp-site-footer a:hover{color:#F5C542}@media(max-width:700px){.kp-primary-nav{width:100%;padding:9px 0;gap:15px}.kp-primary-nav a{font-size:10px}.kp-footer-inner{grid-template-columns:1fr;gap:16px}.kp-site-footer{padding:26px 16px}}</style><style>
-/* KabarPasifik Story: format editorial visual, responsif dan dapat digeser */
+/* Cerna Story: format editorial visual, responsif dan dapat digeser */
 .kp-story-section{margin:28px 0 34px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;padding:18px}
 .kp-story-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}
 .kp-story-head h2{margin:0;color:var(--navy);font-size:19px;font-weight:900}
@@ -189,7 +246,7 @@ footer{border-top:5px solid var(--red)}
 @media(max-width:550px){.kp-story-section{margin:20px 0 25px;padding:14px 12px}.kp-story-head h2{font-size:16px}.kp-story-card{flex-basis:132px;height:198px}.kp-story-track{gap:10px}}
 </style>
 <style>
-/* Slot iklan KabarPasifik: ruang sponsor yang jelas dan responsif */
+/* Slot iklan Cerna: ruang sponsor yang jelas dan responsif */
 .kp-ad-slot{width:100%;max-width:970px;min-height:104px;margin:22px auto;padding:15px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#fff;border:1px dashed #b9c3d0;border-radius:7px;color:#778295}
 .kp-ad-slot strong{font-size:10px;letter-spacing:1px;color:#778295}
 .kp-ad-slot span{font-size:12px;line-height:1.5}
@@ -221,24 +278,20 @@ footer{border-top:5px solid var(--red)}
 }
 </style>
 
+
+/* Header putih agar wordmark navy-merah terbaca jelas */
+.header,header{background:#fff!important;border-bottom:4px solid #F5C542!important;color:#102B46!important}
+.header .nav a,.kp-primary-nav a{color:#102B46!important}
+.header .nav a:hover,.kp-primary-nav a:hover{color:#D9272E!important}
 </head>
 <body>
 
-<div class="topline">KabarPasifik | MOROTAI, MALUKU UTARA</div>
+<div class="topline">Cerna | MOROTAI, MALUKU UTARA</div>
 
 <header class="header">
  <div class="header-inner">
-  <a href="index.html">
-   <div class="brand">KABAR<span>PASIFIK</span></div>
-  </a>
-  <nav class="nav kp-primary-nav" aria-label="Navigasi utama">
-<a href="index.html">BERANDA</a>
-<a href="berita.html">BERITA</a>
-<a href="berita.html?kategori=Advertorial">ADVERTORIAL</a>
-<a href="berita.html?kategori=Hukum%20%26%20Kriminal">HUKUM</a>
-<a href="berita.html?kategori=Feature">FEATURE</a>
-<a href="berita.html?kategori=Perspektif">PERSPEKTIF</a>
-</nav>
+  <a class="kp-brand-lockup" href="index.html" aria-label="Cerna — Beranda"><img src="assets/cerna-header.svg" alt="Cerna — Cerita Rakyat dan Narasi Aktual"></a>
+  <nav class="kp-primary-nav" aria-label="Navigasi utama"><a href="index.html">BERANDA</a><a href="berita.html?kategori=Daerah">DAERAH</a><a href="berita.html?kategori=Ekonomi">EKONOMI</a><a href="berita.html?kategori=Wisata">WISATA</a><a href="berita.html?kategori=Budaya">BUDAYA</a><a href="berita.html?kategori=Pendidikan">PENDIDIKAN</a><a href="berita.html?kategori=Olahraga">OLAHRAGA</a><a href="berita.html?kategori=Opini">OPINI</a></nav>
   <form class="search" id="searchForm">
    <input id="searchInput" type="search" placeholder="Cari berita...">
    <button aria-label="Cari" type="submit">⌕</button>
@@ -246,15 +299,13 @@ footer{border-top:5px solid var(--red)}
  </div>
 </header>
 
-<div class="kp-ad-slot kp-ad-top" id="kpAdTop" aria-label="Ruang iklan KabarPasifik"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan KabarPasifik.</span></div>
+<div class="kp-ad-slot kp-ad-top" id="kpAdTop" aria-label="Ruang iklan Cerna"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan Cerna.</span></div>
 
-<div id="kpDiagnostic" role="status" style="margin:10px auto;max-width:1156px;padding:9px 12px;background:#fff4d6;border-left:4px solid #F5C542;color:#172536;font:12px/1.5 Arial,sans-serif">Pemeriksaan situs: JavaScript belum memulai pemeriksaan. Jika pesan ini tetap muncul, JavaScript halaman mungkin tidak dijalankan oleh browser.</div>
+<div class="breaking"><b>INFO CERNA</b><div class="breaking-window"><a class="breaking-text" id="breakingText" href="berita.html" aria-live="polite" aria-label="Informasi dan berita CERNA">cernamor.com: Menyajikan Cerita Rakyat dan Narasi Aktual. Fokus liputan Morotai dan Maluku Utara.</a></div></div>
 
-<div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><a class="breaking-text" id="breakingText" href="berita.html" aria-live="polite" aria-label="Buka berita terbaru">Menunggu berita terbaru dari redaksi KabarPasifik.</a></div></div>
-
-<section class="kp-story-section" aria-label="Story KabarPasifik">
+<section class="kp-story-section" aria-label="Story Cerna">
  <div class="kp-story-head">
-  <div><h2>STORY KABARPASIFIK</h2><p>Foto dan cerita pilihan redaksi dari Morotai, Maluku Utara, dan Indonesia.</p></div>
+  <div><h2>STORY CERNA</h2><p>Ruang cerita rakyat, sejarah lokal, tradisi, tokoh masyarakat, dan kehidupan warga.</p></div>
   <a href="berita.html">LIHAT BERITA →</a>
  </div>
  <div class="kp-story-track" id="kpStoryTrack" aria-live="polite">
@@ -262,11 +313,16 @@ footer{border-top:5px solid var(--red)}
  </div>
 </section>
 
+<section class="cerna-trending" aria-label="Trending CERNA">
+ <div class="cerna-section-head"><div><span class="cerna-kicker">SOROTAN TERKINI</span><h2>TRENDING</h2></div><a href="berita.html">Lihat semua →</a></div>
+ <div class="cerna-trending-list" id="cernaTrending"><p class="cms-note">Memuat berita pilihan...</p></div>
+</section>
+
 <main class="container">
 
  <div class="heading">
   <h2>BERITA PILIHAN</h2>
-  <span>KabarPasifik</span>
+  <span>Cerna</span>
  </div>
 
  <section class="hero-grid" id="featuredNews" aria-live="polite">
@@ -274,7 +330,44 @@ footer{border-top:5px solid var(--red)}
  </section>
 
 
- <div class="kp-ad-slot kp-ad-home-mid" id="kpAdHomeMid" aria-label="Ruang iklan KabarPasifik"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan KabarPasifik.</span></div>
+ <section class="cerna-topics" aria-label="Topik hangat CERNA">
+  <div class="cerna-section-head"><div><span class="cerna-kicker">IKUTI PERKEMBANGAN</span><h2>TOPIK HANGAT</h2></div><span class="cerna-section-note">Jelajahi isu dan cerita pilihan</span></div>
+  <div class="cerna-topic-list">
+   <a href="berita.html?kategori=Daerah"># Daerah</a><a href="berita.html?kategori=Ekonomi"># Ekonomi</a><a href="berita.html?kategori=Wisata"># Wisata</a><a href="berita.html?kategori=Budaya"># Budaya</a><a href="berita.html?kategori=Pendidikan"># Pendidikan</a><a href="berita.html?kategori=Hukum"># Hukum</a><a href="berita.html?kategori=Cerita%20Rakyat"># Cerita Rakyat</a>
+  </div>
+ </section>
+
+ <section class="cerna-editor-picks" aria-label="Pilihan redaksi CERNA">
+  <div class="cerna-section-head"><div><span class="cerna-kicker">KURASI REDAKSI</span><h2>PILIHAN REDAKSI</h2></div><a href="berita.html">Lihat semua berita →</a></div>
+  <div class="cerna-pick-grid" id="cernaPicks"><p class="cms-note">Memuat pilihan redaksi...</p></div>
+ </section>
+
+ <section class="cerna-explore" aria-label="Jelajah Morotai">
+  <div class="cerna-section-head"><div><span class="cerna-kicker">CERITA DARI DAERAH</span><h2>JELAJAH MOROTAI</h2></div><a href="berita.html?kategori=Wisata">Jelajahi wisata →</a></div>
+  <div class="cerna-explore-grid" id="cernaExplore"><p class="cms-note">Memuat cerita Morotai...</p></div>
+ </section>
+
+ <section class="cerna-rubrics" aria-label="Rubrik CERNA">
+  <div class="cerna-rubric" data-category="Ekonomi"><div class="cerna-section-head"><h2>EKONOMI</h2><a href="berita.html?kategori=Ekonomi">Selengkapnya →</a></div><div id="cernaEconomy" class="cerna-rubric-list"><p class="cms-note">Memuat berita ekonomi...</p></div></div>
+  <div class="cerna-rubric" data-category="Pendidikan"><div class="cerna-section-head"><h2>PENDIDIKAN</h2><a href="berita.html?kategori=Pendidikan">Selengkapnya →</a></div><div id="cernaEducation" class="cerna-rubric-list"><p class="cms-note">Memuat berita pendidikan...</p></div></div>
+  <div class="cerna-rubric" data-category="Budaya"><div class="cerna-section-head"><h2>BUDAYA</h2><a href="berita.html?kategori=Budaya">Selengkapnya →</a></div><div id="cernaCulture" class="cerna-rubric-list"><p class="cms-note">Memuat berita budaya...</p></div></div>
+ </section>
+ <div class="kp-ad-slot kp-ad-home-mid" id="kpAdHomeMid" aria-label="Ruang iklan Cerna"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan Cerna.</span></div>
+
+
+ <section class="cerna-focus" aria-label="Fokus liputan CERNA">
+  <div class="cerna-section-head"><div><span class="cerna-kicker">ARAH PEMBERITAAN</span><h2>FOKUS LIPUTAN</h2></div><span class="cerna-section-note">Liputan dekat dengan masyarakat</span></div>
+  <div class="cerna-focus-grid">
+   <a class="cerna-focus-item" href="berita.html?kategori=Morotai"><strong>Morotai &amp; Maluku Utara</strong><span>Peristiwa, kabar desa, dan dinamika daerah.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Pemerintahan"><strong>Pemerintahan</strong><span>Kebijakan publik, pelayanan, dan pembangunan.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Hukum"><strong>Hukum</strong><span>Penegakan hukum, keadilan, dan pengawasan.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Ekonomi"><strong>Ekonomi</strong><span>Pasar, usaha, perikanan, dan kesejahteraan.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Pendidikan"><strong>Pendidikan</strong><span>Sekolah, kampus, tenaga pendidik, dan pelajar.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Sosial"><strong>Sosial</strong><span>Pelayanan masyarakat dan persoalan warga.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Lingkungan"><strong>Lingkungan</strong><span>Alam, pesisir, laut, dan kelestarian wilayah.</span></a>
+   <a class="cerna-focus-item" href="berita.html?kategori=Budaya"><strong>Budaya &amp; Cerita Rakyat</strong><span>Tradisi, sejarah, kearifan lokal, dan kisah warga.</span></a>
+  </div>
+ </section>
 
  <section class="category-directory" aria-label="Kategori berita">
   <h2>JELAJAHI KATEGORI</h2>
@@ -304,57 +397,18 @@ footer{border-top:5px solid var(--red)}
 
    <div class="news-grid" id="newsGrid">
 
-    <a class="news-card" data-search="morotai maluku utara daerah masyarakat kepulauan" href="berita.html?artikel=daerah">
-     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="Laut dan pesisir">
-     <div class="news-body">
-      <small>MALUKU UTARA</small>
-      <h3>Perkembangan dan Kehidupan Masyarakat Kepulauan</h3>
-      <p>Ruang untuk menyajikan laporan dan informasi terbaru dari daerah.</p>
-      <div class="meta">KANAL DAERAH</div>
-     </div>
-    </a>
-
-    <a class="news-card" id="nasional" data-search="nasional indonesia peristiwa berita" href="berita.html?artikel=nasional">
-     <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=700" alt="Suasana perkotaan">
-     <div class="news-body">
-      <small>NASIONAL</small>
-      <h3>Informasi Penting dari Berbagai Wilayah Indonesia</h3>
-      <p>Berita nasional disajikan secara lugas, akurat, dan berimbang.</p>
-      <div class="meta">KANAL NASIONAL</div>
-     </div>
-    </a>
-
-    <a class="news-card" id="budaya" data-search="cerita rakyat tradisi budaya warisan daerah" href="berita.html?artikel=budaya">
-     <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Hutan tropis">
-     <div class="news-body">
-      <small>CERITA RAKYAT</small>
-      <h3>Kisah, Tradisi, dan Warisan Budaya Nusantara</h3>
-      <p>Merekam cerita dan kekayaan budaya masyarakat kepulauan.</p>
-      <div class="meta">KANAL CERITA RAKYAT</div>
-     </div>
-    </a>
-
-    <a class="news-card" data-search="morotai masyarakat kehidupan lokal" href="berita.html?artikel=morotai">
-     <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="Pemandangan alam">
-     <div class="news-body">
-      <small>MOROTAI</small>
-      <h3>Mengangkat Suara dan Kehidupan Masyarakat Lokal</h3>
-      <p>Informasi dari masyarakat, untuk masyarakat.</p>
-      <div class="meta">KANAL DAERAH</div>
-     </div>
-    </a>
-
+    <p class="cms-note">Memuat berita terbaru dari redaksi...</p>
    </div>
-   <div class="empty" id="emptyMessage">Berita yang Anda cari belum ditemukan.</div>
+   <div class="empty" id="emptyMessage" hidden>Berita yang Anda cari belum ditemukan.</div>
   </section>
 
   <aside>
    <div class="sidebar-box">
-    <h3>JELAJAHI KabarPasifik</h3>
+    <h3>JELAJAHI Cerna</h3>
     <a class="useful-link" href="arsip.html">Arsip Berita<span>Telusuri berita yang telah diterbitkan.</span></a>
     <a class="useful-link" href="kirim-berita.html">Kirim Informasi<span>Sampaikan informasi dan dokumentasi kepada redaksi.</span></a>
     <a class="useful-link" href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi<span>Ajukan koreksi atau hak jawab sesuai pedoman.</span></a>
-    <a class="useful-link" href="susunan-redaksi.html">Susunan Redaksi<span>Kenali struktur redaksi KabarPasifik.</span></a>
+    <a class="useful-link" href="susunan-redaksi.html">Susunan Redaksi<span>Kenali struktur redaksi Cerna.</span></a>
    </div>
    <div class="sidebar-box">
     <h3>FOKUS LIPUTAN</h3>
@@ -364,14 +418,14 @@ footer{border-top:5px solid var(--red)}
  </div>
 
  <section class="about" id="tentang">
-  <h2>TENTANG KabarPasifik</h2>
-  <p><strong>Media Informasi dan Cerita Rakyat.</strong> Suara Daerah, Cerita Indonesia. KabarPasifik mengangkat kehidupan, persoalan, peristiwa, dan suara masyarakat Morotai serta Maluku Utara dengan jurnalisme yang kritis, akurat, berimbang, dan mudah dipahami.</p>
+  <h2>TENTANG Cerna</h2>
+  <p><strong>Cerita Rakyat dan Narasi Aktual.</strong> Merekam Peristiwa, Menyuarakan Fakta. Cerna mengangkat kehidupan, persoalan, peristiwa, dan suara masyarakat Morotai serta Maluku Utara dengan jurnalisme yang kritis, akurat, berimbang, dan mudah dipahami.</p>
   <p><a href="tentang-kami.html" style="color:#F5C542;font-weight:bold">Selengkapnya tentang kami →</a></p>
  </section>
 
 </main>
 
-<footer class="kp-site-footer"><div class="kp-footer-inner"><div><div class="kp-footer-wordmark">KABAR<span>PASIFIK</span></div><p><strong>Media Informasi dan Cerita Rakyat</strong><br>Suara Daerah, Cerita Indonesia.</p><p>Jurnalisme lokal untuk semua.</p></div><div><strong>ALAMAT REDAKSI</strong><p>Jl. Hi. Ahmad Syukur, Desa Daruba,<br>Kecamatan Morotai Selatan,<br>Kabupaten Pulau Morotai, Maluku Utara.</p></div><div><strong>INFORMASI</strong><p><a href="tentang-kami.html">Tentang Kami</a> · <a href="kontak.html">Kontak</a> · <a href="pedoman-media-siber.html">Pedoman Media Siber</a></p><p><a href="susunan-redaksi.html">Susunan Redaksi</a> · <a href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html">Kirim Berita</a> · <a href="arsip.html">Arsip</a></p><p><a href="kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p><p>© 2027 KabarPasifik. Hak cipta dilindungi.</p></div></div></footer>
+<footer class="kp-site-footer"><div class="kp-footer-inner"><div><div class="kp-footer-wordmark">CERNA</div><p><strong>Cerita Rakyat dan Narasi Aktual</strong><br>Merekam Peristiwa, Menyuarakan Fakta.</p><p>Jurnalisme lokal untuk semua.</p></div><div><strong>ALAMAT REDAKSI</strong><p>Jl. Hi. Ahmad Syukur, Desa Daruba,<br>Kecamatan Morotai Selatan,<br>Kabupaten Pulau Morotai, Maluku Utara.</p></div><div><strong>INFORMASI</strong><p><a href="tentang-kami.html">Tentang Kami</a> · <a href="kontak.html">Kontak</a> · <a href="pedoman-media-siber.html">Pedoman Media Siber</a></p><p><a href="susunan-redaksi.html">Susunan Redaksi</a> · <a href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html">Kirim Berita</a> · <a href="arsip.html">Arsip</a></p><p><a href="kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p><p>Perusahaan Pers: <strong>PT Cerna Media Digital</strong></p><p>© 2027 Cerna. Hak cipta dilindungi.</p></div></div></footer>
 
 <script>
 const form=document.getElementById('searchForm');
@@ -403,212 +457,52 @@ input.addEventListener('input',function(){
 
 <script>
 (function(){
- "use strict";
- const diagnostic=document.getElementById("kpDiagnostic");
- function setDiagnostic(message){
-  if(diagnostic)diagnostic.textContent="Pemeriksaan situs: "+message;
- }
- window.addEventListener("error",function(event){
-  setDiagnostic("JavaScript mengalami kesalahan: "+(event.message||"kesalahan tidak diketahui"));
- });
- window.addEventListener("unhandledrejection",function(event){
-  const reason=event.reason&&event.reason.message?event.reason.message:String(event.reason||"kesalahan tidak diketahui");
-  setDiagnostic("Proses JavaScript gagal: "+reason);
- });
- setDiagnostic("JavaScript berjalan; memulai pengambilan daftar berita dari GitHub.");
- const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";
+"use strict";
+const endpoint="/api/public-articles";
+const esc=value=>String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function startTicker(articles){
+ const ticker=document.getElementById("breakingText");if(!ticker)return;
+ if(!articles.length){ticker.textContent="cernamor.com: Menyajikan Cerita Rakyat dan Narasi Aktual. Fokus liputan Morotai dan Maluku Utara.";ticker.href="berita.html";ticker.setAttribute("aria-label","Identitas dan fokus liputan CERNA");ticker.style.paddingLeft="0";ticker.style.animation="none";return;}
+ let i=0;function show(){const a=articles[i];ticker.textContent=a.title;ticker.href="/b/"+encodeURIComponent(a.slug);ticker.setAttribute("aria-label","Buka berita: "+a.title);ticker.style.animation="none";ticker.style.paddingLeft="100%";void ticker.offsetWidth;ticker.style.animation="";i=(i+1)%articles.length;}
+ show();if(articles.length>1)window.setInterval(show,19000);
+}
+async function start(){
+ const grid=document.getElementById("newsGrid");
+ if(grid)grid.innerHTML='<p class="cms-note">Memuat berita terbaru dari redaksi...</p>';
+ try{
+  const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("Layanan berita belum tersedia.");
+  const articles=await response.json();if(!Array.isArray(articles))throw new Error("Data berita tidak valid.");
+  const featured=document.getElementById("featuredNews");
+  const lead=articles.find(a=>a.image);
+  if(featured)featured.innerHTML=lead?'<a class="hero" href="/b/'+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>':'<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
+  window.kpPublishedArticles=articles;window.kpStoriesLoadError="";
+  startTicker(articles);window.dispatchEvent(new CustomEvent("cerna:stories-ready",{detail:articles}));
 
- function esc(value){
-  return String(value||"").replace(/[&<>\"']/g,function(c){
-   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
+  const trendingBox=document.getElementById("cernaTrending");
+  if(trendingBox){const trending=articles.slice(0,3);trendingBox.innerHTML=trending.length?trending.map((a,i)=>'<a class="cerna-trending-item" href="/b/'+encodeURIComponent(a.slug)+'"><span class="cerna-trending-number">0'+(i+1)+'</span><span><small>'+esc(a.category||"TERKINI")+'</small><strong>'+esc(a.title)+'</strong></span></a>').join(""):'<div class="cerna-empty">Belum ada berita yang diterbitkan.</div>';}
+  const makeCard=(a,cls)=>'<a class="'+cls+'" href="/b/'+encodeURIComponent(a.slug)+'">'+(a.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'<div class="cerna-empty">CERNA</div>')+'<div class="cerna-card-body"><small>'+esc(a.category||"CERNA")+'</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt||"")+'</p></div></a>';
+  const pickList=articles.filter(a=>a.image).slice(1,4);
+  const picks=document.getElementById("cernaPicks");
+  if(picks)picks.innerHTML=pickList.length?pickList.map(a=>makeCard(a,"cerna-pick-card")).join(""):'<div class="cerna-empty">Belum ada artikel pilihan tambahan. Artikel terbit akan tampil di sini.</div>';
+  const explore=articles.filter(a=>/morotai|wisata|pantai|budaya|cerita rakyat/i.test(String(a.category||"")+" "+String(a.title||"")+" "+String(a.excerpt||""))).filter(a=>a.image).slice(0,3);
+  const exploreBox=document.getElementById("cernaExplore");
+  if(exploreBox)exploreBox.innerHTML=explore.length?explore.map(a=>makeCard(a,"cerna-explore-card")).join(""):'<div class="cerna-empty">Cerita dan liputan Morotai akan tampil setelah redaksi menerbitkannya.</div>';
+  const fillRubric=(id,matcher)=>{const box=document.getElementById(id);if(!box)return;const items=articles.filter(a=>matcher.test(String(a.category||"")+" "+String(a.title||"")+" "+String(a.excerpt||""))).slice(0,3);box.innerHTML=items.length?items.map(a=>'<a href="/b/'+encodeURIComponent(a.slug)+'"><small>'+esc(a.category||"")+'</small>'+esc(a.title)+'</a>').join(""):'<div class="cerna-empty">Belum ada berita pada rubrik ini.</div>';};
+  fillRubric("cernaEconomy",/ekonomi|bisnis|pasar|harga|usaha|pertanian|perikanan/i);
+  fillRubric("cernaEducation",/pendidikan|sekolah|kampus|guru|siswa|beasiswa/i);
+  fillRubric("cernaCulture",/budaya|adat|sejarah|tradisi|cerita rakyat|seni/i);
+  if(grid)grid.innerHTML=articles.length?articles.map(a=>'<a class="news-card" href="/b/'+encodeURIComponent(a.slug)+'">'+(a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'')+'<div class="news-body"><small>'+esc(String(a.category||"").toUpperCase())+'</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p><div class="meta">'+esc(a.date)+' · '+esc(a.author)+'</div></div></a>').join(""):'<p class="cms-note">Belum ada berita yang diterbitkan.</p>';
+ }catch(error){
+  window.kpPublishedArticles=[];window.kpStoriesLoadError=String(error&&error.message||error);
+  const ticker=document.getElementById("breakingText");if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
+  window.dispatchEvent(new CustomEvent("cerna:stories-ready",{detail:[]}));
+  if(grid)grid.innerHTML='<p class="cms-note">Berita belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>';
+  if(console&&console.error)console.error("Cerna:",error);
  }
-
- function parseMarkdownFile(source,filename){
-  const match=source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-  const meta={};
-  if(match){
-   const lines=match[1].split(/\r?\n/);
-   for(let i=0;i<lines.length;i++){
-    const field=lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
-    if(!field)continue;
-    let value=(field[2]||"").trim();
-    if(value===">"||value===">-"||value==="|"||value==="|-"){
-     const parts=[];
-     while(i+1<lines.length && /^\s+/.test(lines[i+1])){
-      i++;
-      const part=lines[i].trim();
-      if(part)parts.push(part);
-     }
-     value=parts.join(value.charAt(0)===">"?" ":"\n");
-    }else{
-     value=value.replace(/^["']|["']$/g,"");
-    }
-    meta[field[1]]=value;
-   }
-  }
-  return {
-   title:meta.title||"",
-   slug:(meta.slug||filename.replace(/\.md$/i,"")).trim(),
-   category:meta.category||"Daerah",
-   date:meta.date||"",
-   author:meta.author||"Redaksi KabarPasifik",
-   excerpt:meta.excerpt||"",
-   image:meta.image||"",
-   imageAlt:meta.imageAlt||"",
-   status:(meta.status||"Draft").trim().toLowerCase(),
-   body:match?match[2]:source
-  };
- }
-
- function renderBody(source){
-  return String(source||"").trim().split(/\n\s*\n/).map(function(block){
-   const value=esc(block.trim()).replace(/\n/g,"<br>");
-   if(!value)return "";
-   if(value.indexOf("### ")===0)return "<h3>"+value.slice(4)+"</h3>";
-   if(value.indexOf("## ")===0)return "<h2>"+value.slice(3)+"</h2>";
-   if(value.indexOf("# ")===0)return "<h2>"+value.slice(2)+"</h2>";
-   return "<p>"+value+"</p>";
-  }).join("");
- }
-
- async function getPublishedArticles(){
-  setDiagnostic("JavaScript berjalan; menghubungi GitHub API untuk mengambil daftar berita.");
-  const response=await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});
-  if(!response.ok)throw new Error("GitHub API mengembalikan status "+response.status);
-  const files=await response.json();
-  if(!Array.isArray(files))throw new Error("Daftar berkas berita tidak valid.");
-  const markdownFiles=files.filter(function(file){
-   return file.type==="file"&&/\.md$/i.test(file.name);
-  });
-  const outcomes=await Promise.all(markdownFiles.map(async function(file){
-   try{
-    const result=await fetch(file.url,{headers:{"Accept":"application/vnd.github+json"}});
-    if(!result.ok)throw new Error(file.name+": GitHub API "+result.status);
-    const payload=await result.json();
-    if(!payload.content||payload.encoding!=="base64")throw new Error(file.name+": isi berkas tidak tersedia");
-    const bytes=Uint8Array.from(atob(payload.content.replace(/\s/g,"")),function(c){return c.charCodeAt(0);});
-    const source=new TextDecoder("utf-8").decode(bytes);
-    return {article:parseMarkdownFile(source,file.name),error:null};
-   }catch(error){return {article:null,error:String(error&&error.message||error)};}
-  }));
-  const articles=outcomes.map(function(item){return item.article;}).filter(Boolean);
-  const errors=outcomes.map(function(item){return item.error;}).filter(Boolean);
-  return {
-   articles:articles.filter(function(item){return item.status==="terbit"&&item.title;})
-    .sort(function(a,b){return (Date.parse(b.date)||0)-(Date.parse(a.date)||0);}),
-   errors:errors
-  };
- }
-
- function startBreakingTicker(articles){
-  const ticker=document.getElementById("breakingText");
-  if(!ticker)return;
-  const headlines=articles.map(function(item){return item.title;}).filter(Boolean);
-  if(!headlines.length){
-   ticker.textContent="Belum ada berita terbaru yang diterbitkan. Nantikan informasi dari redaksi KabarPasifik.";
-   ticker.style.paddingLeft="0";
-   ticker.style.animation="none";
-   return;
-  }
-  let current=0;
-  function showHeadline(){
-   ticker.textContent=headlines[current];
-   const article=articles[current];
-   ticker.href="berita.html?slug="+encodeURIComponent(article.slug||"");
-   ticker.setAttribute("aria-label","Buka berita: "+headlines[current]);
-   ticker.style.cursor="pointer";
-   ticker.style.animation="none";
-   ticker.style.paddingLeft="100%";
-   void ticker.offsetWidth;
-   ticker.style.animation="";
-   current=(current+1)%headlines.length;
-  }
-  showHeadline();
-  if(headlines.length>1)window.setInterval(showHeadline,19000);
- }
-
- async function start(){
-  const grid=document.getElementById("newsGrid");
-  if(grid)grid.innerHTML='<p class="cms-note">Memuat berita terbaru dari redaksi...</p>';
-  try{
-   const result=await getPublishedArticles();
-   const articles=result.articles;
-   const featured=document.getElementById("featuredNews");
-   if(featured){
-    const lead=articles.find(function(item){return item.image;});
-    if(lead){
-     featured.innerHTML='<a class="hero" href="berita.html?slug='+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>';
-    }else{
-     featured.innerHTML='<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
-    }
-   }
-   setDiagnostic("GitHub berhasil dihubungi; ditemukan "+articles.length+" berita berstatus Terbit.");
-   window.kpPublishedArticles=articles;
-   window.kpStoriesLoadError="";
-   startBreakingTicker(articles);
-   window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:articles}));
-   if(grid){
-    if(articles.length){
-     grid.innerHTML=articles.map(function(item){
-      const photo=item.image
-       ?'<img src="'+esc(item.image)+'" alt="'+esc(item.imageAlt||item.title)+'">'
-       :'';
-      return '<a class="news-card" href="berita.html?slug='+encodeURIComponent(item.slug)+'">'+photo+
-       '<div class="news-body"><small>'+esc(item.category.toUpperCase())+'</small>'+
-       '<h3>'+esc(item.title)+'</h3><p>'+esc(item.excerpt)+'</p>'+
-       '<div class="meta">'+esc(item.date)+' · '+esc(item.author)+'</div></div></a>';
-     }).join("");
-    }else{
-     const detail=result.errors.length
-      ?' Gagal membaca '+result.errors.length+' berkas: '+esc(result.errors.join('; '))
-      :' Periksa status berita pada panel redaksi.';
-     grid.innerHTML='<p class="cms-note">Belum ada berita berstatus Terbit.'+detail+'</p>';
-    }
-   }
-   const slug=new URLSearchParams(window.location.search).get("slug");
-   if(slug){
-    const item=articles.find(function(entry){return entry.slug===slug;});
-    const title=document.getElementById("title");
-    const category=document.getElementById("category");
-    const intro=document.getElementById("intro");
-    if(item&&title&&category){
-     category.textContent=item.category.toUpperCase();
-     title.textContent=item.title;
-     document.title=item.title+" - KabarPasifik";
-     const meta=document.querySelector(".meta");
-     if(meta)meta.textContent=(item.date?item.date+" | ":"")+item.author;
-     const cover=document.querySelector(".cover");
-     if(cover){
-      if(item.image)cover.innerHTML='<img src="'+esc(item.image)+'" alt="'+esc(item.imageAlt||item.title)+'" style="width:100%;max-height:460px;object-fit:cover;border-radius:8px">';
-      else cover.style.display="none";
-     }
-     const content=document.querySelector(".content");
-     if(content)content.innerHTML=renderBody(item.body)||"<p>"+esc(item.excerpt)+"</p>";
-     const notice=document.querySelector(".notice");
-     if(notice)notice.style.display="none";
-     if(intro)intro.style.display="none";
-    }else if(title){
-     if(category)category.textContent="BERITA TIDAK DITEMUKAN";
-     title.textContent="Berita tidak tersedia";
-     if(intro)intro.textContent="Artikel mungkin masih berstatus Draft atau tautannya tidak ditemukan.";
-    }
-   }
-  }catch(error){
-   window.kpPublishedArticles=[];
-   window.kpStoriesLoadError=String(error&&error.message||error);
-   setDiagnostic("Pengambilan berita gagal: "+window.kpStoriesLoadError);
-   const ticker=document.getElementById("breakingText");
-   if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali beberapa saat lagi.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
-   window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:[]}));
-   if(grid)grid.innerHTML='<p class="cms-note">Berita belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>';
-   if(window.console&&console.error)console.error("KabarPasifik news loader:",error);
-  }
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
- else start();
-})();
-</script>
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();</script>
 
 <script>
 (function(){
@@ -619,19 +513,19 @@ input.addEventListener('input',function(){
   if(!articles.length){
    const message=window.kpStoriesLoadError
     ?"Story belum dapat dimuat. Silakan muat ulang halaman beberapa saat lagi."
-    :"Belum ada Story. Story akan tampil setelah redaksi menerbitkan berita dengan foto sampul.";
+    :"CERNA Story akan mengangkat cerita rakyat, sejarah lokal, tradisi, tokoh masyarakat, dan kisah kehidupan warga setelah materi pilihan redaksi diterbitkan.";
    track.innerHTML='<div class="kp-story-empty">'+message+'</div>';
    return;
   }
   track.innerHTML=articles.map(function(item){
-   const href="berita.html?slug="+encodeURIComponent(item.slug||"");
+   const href="/b/"+encodeURIComponent(item.slug||"");
    const image=String(item.image||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
    const title=String(item.title||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
    const category=String(item.category||"STORY").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
    return '<a class="kp-story-card" href="'+href+'"><img loading="lazy" src="'+image+'" alt="'+title+'"><span class="kp-story-tag">'+category+'</span><span class="kp-story-title">'+title+'</span></a>';
   }).join("");
  }
- window.addEventListener("kabarpasifik:stories-ready",function(event){renderStories(event.detail||[]);});
+ window.addEventListener("cerna:stories-ready",function(event){renderStories(event.detail||[]);});
  if(Array.isArray(window.kpPublishedArticles))renderStories(window.kpPublishedArticles);
 })();
 </script>
