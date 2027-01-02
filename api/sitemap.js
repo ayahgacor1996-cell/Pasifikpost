@@ -8,7 +8,7 @@ module.exports=async function(req,res){
  const configuredSite=String(process.env.SITE_URL||"").trim();
  let origin="";
  if(configuredSite){try{const parsed=new URL(configuredSite);if(parsed.protocol==="https:")origin=parsed.origin;}catch(e){}}
- if(!origin){const host=String(req.headers["x-forwarded-host"]||req.headers.host||"").split(",")[0].trim().toLowerCase();if(/^(?:[a-z0-9-]+\\.)+vercel\\.app$/.test(host))origin="https://"+host;}
+ if(!origin){const host=String(req.headers["x-forwarded-host"]||req.headers.host||"").split(",")[0].trim().toLowerCase();if(/^(?:[a-z0-9-]+\.)+vercel\.app$/.test(host))origin="https://"+host;}
  if(!origin){res.statusCode=503;res.setHeader("Content-Type","text/plain; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.end("SITE_URL belum dikonfigurasi.");}
  if(!db.configured()){res.statusCode=503;res.setHeader("Content-Type","text/plain; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.end("Database Supabase belum dikonfigurasi.");}
  try{
