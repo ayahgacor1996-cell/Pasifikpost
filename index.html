@@ -46,8 +46,8 @@ button,input{font:inherit}
 .heading h2{font-size:19px;color:var(--navy);margin:0}
 .heading span{font-size:11px;color:var(--red);font-weight:bold}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:20px}
-.hero{position:relative;height:410px;border-radius:8px;overflow:hidden;background:var(--navy)}
-.hero img{width:100%;height:100%;object-fit:cover}
+.hero{position:relative;height:auto;aspect-ratio:16/9;min-height:260px;border-radius:8px;overflow:hidden;background:var(--navy)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(5,15,32,.9))}
 .hero-content{position:absolute;bottom:26px;left:27px;right:27px;color:#fff;z-index:1}
 .label{display:inline-block;background:var(--red);color:#fff;padding:6px 10px;font-size:10px;font-weight:bold;border-radius:3px}
@@ -89,7 +89,7 @@ footer .brand{color:#fff}
  .header-inner{flex-wrap:wrap}
  .nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding:8px 0}
  .hero-grid{grid-template-columns:1fr}
- .hero{height:340px}
+ .hero{height:auto;aspect-ratio:16/9;min-height:240px}
  .main-grid{grid-template-columns:1fr}
 }
 @media(max-width:550px){
@@ -104,7 +104,7 @@ footer .brand{color:#fff}
  .search input{width:115px}
  .nav{gap:17px;font-size:11px}
  .container{padding:0 13px;margin:21px auto}
- .hero{height:290px}
+ .hero{height:auto;aspect-ratio:16/9;min-height:210px}
  .hero-content{left:18px;right:18px;bottom:17px}
  .hero h1{font-size:24px}
  .hero p{font-size:12px}
@@ -152,6 +152,12 @@ footer .brand{color:#fff}
 footer{border-top:5px solid var(--red)}
 @media(max-width:850px){.header{background:var(--navy)}.nav{border-top:1px solid #ffffff30}}
 
+
+/* Logo resmi KabarPasifik: satu aset untuk header desktop dan ponsel */
+.kp-brand-lockup{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none}
+.kp-brand-lockup img{display:block;width:260px;max-width:100%;height:auto;max-height:66px;object-fit:contain;object-position:left center}
+@media(max-width:850px){.kp-brand-lockup img{width:235px;max-height:60px}}
+@media(max-width:550px){.kp-brand-lockup img{width:205px;max-height:54px}}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -221,6 +227,11 @@ footer{border-top:5px solid var(--red)}
 }
 </style>
 
+
+/* Header putih agar wordmark navy-merah terbaca jelas */
+.header,header{background:#fff!important;border-bottom:4px solid #F5C542!important;color:#102B46!important}
+.header .nav a,.kp-primary-nav a{color:#102B46!important}
+.header .nav a:hover,.kp-primary-nav a:hover{color:#D9272E!important}
 </head>
 <body>
 
@@ -228,9 +239,7 @@ footer{border-top:5px solid var(--red)}
 
 <header class="header">
  <div class="header-inner">
-  <a href="index.html">
-   <div class="brand">KABAR<span>PASIFIK</span></div>
-  </a>
+  <a class="kp-brand-lockup" href="index.html" aria-label="KabarPasifik — Beranda"><img src="assets/kabarpasifik-header.svg" alt="KabarPasifik — Media Informasi dan Cerita Rakyat"></a>
   <nav class="nav kp-primary-nav" aria-label="Navigasi utama">
 <a href="index.html">BERANDA</a>
 <a href="berita.html">BERITA</a>
@@ -247,8 +256,6 @@ footer{border-top:5px solid var(--red)}
 </header>
 
 <div class="kp-ad-slot kp-ad-top" id="kpAdTop" aria-label="Ruang iklan KabarPasifik"><strong>RUANG IKLAN</strong><span>Tempat tersedia untuk mitra dan pengiklan KabarPasifik.</span></div>
-
-<div id="kpDiagnostic" role="status" style="margin:10px auto;max-width:1156px;padding:9px 12px;background:#fff4d6;border-left:4px solid #F5C542;color:#172536;font:12px/1.5 Arial,sans-serif">Pemeriksaan situs: JavaScript belum memulai pemeriksaan. Jika pesan ini tetap muncul, JavaScript halaman mungkin tidak dijalankan oleh browser.</div>
 
 <div class="breaking"><b>BREAKING NEWS</b><div class="breaking-window"><a class="breaking-text" id="breakingText" href="berita.html" aria-live="polite" aria-label="Buka berita terbaru">Menunggu berita terbaru dari redaksi KabarPasifik.</a></div></div>
 
@@ -304,48 +311,9 @@ footer{border-top:5px solid var(--red)}
 
    <div class="news-grid" id="newsGrid">
 
-    <a class="news-card" data-search="morotai maluku utara daerah masyarakat kepulauan" href="berita.html?artikel=daerah">
-     <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="Laut dan pesisir">
-     <div class="news-body">
-      <small>MALUKU UTARA</small>
-      <h3>Perkembangan dan Kehidupan Masyarakat Kepulauan</h3>
-      <p>Ruang untuk menyajikan laporan dan informasi terbaru dari daerah.</p>
-      <div class="meta">KANAL DAERAH</div>
-     </div>
-    </a>
-
-    <a class="news-card" id="nasional" data-search="nasional indonesia peristiwa berita" href="berita.html?artikel=nasional">
-     <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=700" alt="Suasana perkotaan">
-     <div class="news-body">
-      <small>NASIONAL</small>
-      <h3>Informasi Penting dari Berbagai Wilayah Indonesia</h3>
-      <p>Berita nasional disajikan secara lugas, akurat, dan berimbang.</p>
-      <div class="meta">KANAL NASIONAL</div>
-     </div>
-    </a>
-
-    <a class="news-card" id="budaya" data-search="cerita rakyat tradisi budaya warisan daerah" href="berita.html?artikel=budaya">
-     <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Hutan tropis">
-     <div class="news-body">
-      <small>CERITA RAKYAT</small>
-      <h3>Kisah, Tradisi, dan Warisan Budaya Nusantara</h3>
-      <p>Merekam cerita dan kekayaan budaya masyarakat kepulauan.</p>
-      <div class="meta">KANAL CERITA RAKYAT</div>
-     </div>
-    </a>
-
-    <a class="news-card" data-search="morotai masyarakat kehidupan lokal" href="berita.html?artikel=morotai">
-     <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="Pemandangan alam">
-     <div class="news-body">
-      <small>MOROTAI</small>
-      <h3>Mengangkat Suara dan Kehidupan Masyarakat Lokal</h3>
-      <p>Informasi dari masyarakat, untuk masyarakat.</p>
-      <div class="meta">KANAL DAERAH</div>
-     </div>
-    </a>
-
+    <p class="cms-note">Memuat berita terbaru dari redaksi...</p>
    </div>
-   <div class="empty" id="emptyMessage">Berita yang Anda cari belum ditemukan.</div>
+   <div class="empty" id="emptyMessage" hidden>Berita yang Anda cari belum ditemukan.</div>
   </section>
 
   <aside>
@@ -371,7 +339,7 @@ footer{border-top:5px solid var(--red)}
 
 </main>
 
-<footer class="kp-site-footer"><div class="kp-footer-inner"><div><div class="kp-footer-wordmark">KABAR<span>PASIFIK</span></div><p><strong>Media Informasi dan Cerita Rakyat</strong><br>Suara Daerah, Cerita Indonesia.</p><p>Jurnalisme lokal untuk semua.</p></div><div><strong>ALAMAT REDAKSI</strong><p>Jl. Hi. Ahmad Syukur, Desa Daruba,<br>Kecamatan Morotai Selatan,<br>Kabupaten Pulau Morotai, Maluku Utara.</p></div><div><strong>INFORMASI</strong><p><a href="tentang-kami.html">Tentang Kami</a> · <a href="kontak.html">Kontak</a> · <a href="pedoman-media-siber.html">Pedoman Media Siber</a></p><p><a href="susunan-redaksi.html">Susunan Redaksi</a> · <a href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html">Kirim Berita</a> · <a href="arsip.html">Arsip</a></p><p><a href="kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p><p>© 2027 KabarPasifik. Hak cipta dilindungi.</p></div></div></footer>
+<footer class="kp-site-footer"><div class="kp-footer-inner"><div><div class="kp-footer-wordmark">KABAR<span>PASIFIK</span></div><p><strong>Media Informasi dan Cerita Rakyat</strong><br>Suara Daerah, Cerita Indonesia.</p><p>Jurnalisme lokal untuk semua.</p></div><div><strong>ALAMAT REDAKSI</strong><p>Jl. Hi. Ahmad Syukur, Desa Daruba,<br>Kecamatan Morotai Selatan,<br>Kabupaten Pulau Morotai, Maluku Utara.</p></div><div><strong>INFORMASI</strong><p><a href="tentang-kami.html">Tentang Kami</a> · <a href="kontak.html">Kontak</a> · <a href="pedoman-media-siber.html">Pedoman Media Siber</a></p><p><a href="susunan-redaksi.html">Susunan Redaksi</a> · <a href="hak-jawab-koreksi.html">Hak Jawab &amp; Koreksi</a> · <a href="kirim-berita.html">Kirim Berita</a> · <a href="arsip.html">Arsip</a></p><p><a href="kebijakan-privasi.html">Kebijakan Privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> · <a href="disclaimer.html">Disclaimer</a></p><p>Perusahaan Pers: <strong>PT PASIFIK Media Digital</strong></p><p>© 2027 KabarPasifik. Hak cipta dilindungi.</p></div></div></footer>
 
 <script>
 const form=document.getElementById('searchForm');
@@ -403,212 +371,38 @@ input.addEventListener('input',function(){
 
 <script>
 (function(){
- "use strict";
- const diagnostic=document.getElementById("kpDiagnostic");
- function setDiagnostic(message){
-  if(diagnostic)diagnostic.textContent="Pemeriksaan situs: "+message;
+"use strict";
+const endpoint="/api/public-articles";
+const esc=value=>String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function startTicker(articles){
+ const ticker=document.getElementById("breakingText");if(!ticker)return;
+ if(!articles.length){ticker.textContent="Belum ada berita terbaru yang diterbitkan. Nantikan informasi dari redaksi KabarPasifik.";ticker.style.paddingLeft="0";ticker.style.animation="none";return;}
+ let i=0;function show(){const a=articles[i];ticker.textContent=a.title;ticker.href="berita.html?slug="+encodeURIComponent(a.slug);ticker.setAttribute("aria-label","Buka berita: "+a.title);ticker.style.animation="none";ticker.style.paddingLeft="100%";void ticker.offsetWidth;ticker.style.animation="";i=(i+1)%articles.length;}
+ show();if(articles.length>1)window.setInterval(show,19000);
+}
+async function start(){
+ const grid=document.getElementById("newsGrid");
+ if(grid)grid.innerHTML='<p class="cms-note">Memuat berita terbaru dari redaksi...</p>';
+ try{
+  const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("Layanan berita belum tersedia.");
+  const articles=await response.json();if(!Array.isArray(articles))throw new Error("Data berita tidak valid.");
+  const featured=document.getElementById("featuredNews");
+  const lead=articles.find(a=>a.image);
+  if(featured)featured.innerHTML=lead?'<a class="hero" href="berita.html?slug='+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>':'<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
+  window.kpPublishedArticles=articles;window.kpStoriesLoadError="";
+  startTicker(articles);window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:articles}));
+  if(grid)grid.innerHTML=articles.length?articles.map(a=>'<a class="news-card" href="berita.html?slug='+encodeURIComponent(a.slug)+'">'+(a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'')+'<div class="news-body"><small>'+esc(String(a.category||"").toUpperCase())+'</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p><div class="meta">'+esc(a.date)+' · '+esc(a.author)+'</div></div></a>').join(""):'<p class="cms-note">Belum ada berita yang diterbitkan.</p>';
+ }catch(error){
+  window.kpPublishedArticles=[];window.kpStoriesLoadError=String(error&&error.message||error);
+  const ticker=document.getElementById("breakingText");if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
+  window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:[]}));
+  if(grid)grid.innerHTML='<p class="cms-note">Berita belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>';
+  if(console&&console.error)console.error("KabarPasifik:",error);
  }
- window.addEventListener("error",function(event){
-  setDiagnostic("JavaScript mengalami kesalahan: "+(event.message||"kesalahan tidak diketahui"));
- });
- window.addEventListener("unhandledrejection",function(event){
-  const reason=event.reason&&event.reason.message?event.reason.message:String(event.reason||"kesalahan tidak diketahui");
-  setDiagnostic("Proses JavaScript gagal: "+reason);
- });
- setDiagnostic("JavaScript berjalan; memulai pengambilan daftar berita dari GitHub.");
- const API="https://api.github.com/repos/ayahgacor1996-cell/Pasifikpost/contents/content/berita?ref=main";
-
- function esc(value){
-  return String(value||"").replace(/[&<>\"']/g,function(c){
-   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
- }
-
- function parseMarkdownFile(source,filename){
-  const match=source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-  const meta={};
-  if(match){
-   const lines=match[1].split(/\r?\n/);
-   for(let i=0;i<lines.length;i++){
-    const field=lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
-    if(!field)continue;
-    let value=(field[2]||"").trim();
-    if(value===">"||value===">-"||value==="|"||value==="|-"){
-     const parts=[];
-     while(i+1<lines.length && /^\s+/.test(lines[i+1])){
-      i++;
-      const part=lines[i].trim();
-      if(part)parts.push(part);
-     }
-     value=parts.join(value.charAt(0)===">"?" ":"\n");
-    }else{
-     value=value.replace(/^["']|["']$/g,"");
-    }
-    meta[field[1]]=value;
-   }
-  }
-  return {
-   title:meta.title||"",
-   slug:(meta.slug||filename.replace(/\.md$/i,"")).trim(),
-   category:meta.category||"Daerah",
-   date:meta.date||"",
-   author:meta.author||"Redaksi KabarPasifik",
-   excerpt:meta.excerpt||"",
-   image:meta.image||"",
-   imageAlt:meta.imageAlt||"",
-   status:(meta.status||"Draft").trim().toLowerCase(),
-   body:match?match[2]:source
-  };
- }
-
- function renderBody(source){
-  return String(source||"").trim().split(/\n\s*\n/).map(function(block){
-   const value=esc(block.trim()).replace(/\n/g,"<br>");
-   if(!value)return "";
-   if(value.indexOf("### ")===0)return "<h3>"+value.slice(4)+"</h3>";
-   if(value.indexOf("## ")===0)return "<h2>"+value.slice(3)+"</h2>";
-   if(value.indexOf("# ")===0)return "<h2>"+value.slice(2)+"</h2>";
-   return "<p>"+value+"</p>";
-  }).join("");
- }
-
- async function getPublishedArticles(){
-  setDiagnostic("JavaScript berjalan; menghubungi GitHub API untuk mengambil daftar berita.");
-  const response=await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});
-  if(!response.ok)throw new Error("GitHub API mengembalikan status "+response.status);
-  const files=await response.json();
-  if(!Array.isArray(files))throw new Error("Daftar berkas berita tidak valid.");
-  const markdownFiles=files.filter(function(file){
-   return file.type==="file"&&/\.md$/i.test(file.name);
-  });
-  const outcomes=await Promise.all(markdownFiles.map(async function(file){
-   try{
-    const result=await fetch(file.url,{headers:{"Accept":"application/vnd.github+json"}});
-    if(!result.ok)throw new Error(file.name+": GitHub API "+result.status);
-    const payload=await result.json();
-    if(!payload.content||payload.encoding!=="base64")throw new Error(file.name+": isi berkas tidak tersedia");
-    const bytes=Uint8Array.from(atob(payload.content.replace(/\s/g,"")),function(c){return c.charCodeAt(0);});
-    const source=new TextDecoder("utf-8").decode(bytes);
-    return {article:parseMarkdownFile(source,file.name),error:null};
-   }catch(error){return {article:null,error:String(error&&error.message||error)};}
-  }));
-  const articles=outcomes.map(function(item){return item.article;}).filter(Boolean);
-  const errors=outcomes.map(function(item){return item.error;}).filter(Boolean);
-  return {
-   articles:articles.filter(function(item){return item.status==="terbit"&&item.title;})
-    .sort(function(a,b){return (Date.parse(b.date)||0)-(Date.parse(a.date)||0);}),
-   errors:errors
-  };
- }
-
- function startBreakingTicker(articles){
-  const ticker=document.getElementById("breakingText");
-  if(!ticker)return;
-  const headlines=articles.map(function(item){return item.title;}).filter(Boolean);
-  if(!headlines.length){
-   ticker.textContent="Belum ada berita terbaru yang diterbitkan. Nantikan informasi dari redaksi KabarPasifik.";
-   ticker.style.paddingLeft="0";
-   ticker.style.animation="none";
-   return;
-  }
-  let current=0;
-  function showHeadline(){
-   ticker.textContent=headlines[current];
-   const article=articles[current];
-   ticker.href="berita.html?slug="+encodeURIComponent(article.slug||"");
-   ticker.setAttribute("aria-label","Buka berita: "+headlines[current]);
-   ticker.style.cursor="pointer";
-   ticker.style.animation="none";
-   ticker.style.paddingLeft="100%";
-   void ticker.offsetWidth;
-   ticker.style.animation="";
-   current=(current+1)%headlines.length;
-  }
-  showHeadline();
-  if(headlines.length>1)window.setInterval(showHeadline,19000);
- }
-
- async function start(){
-  const grid=document.getElementById("newsGrid");
-  if(grid)grid.innerHTML='<p class="cms-note">Memuat berita terbaru dari redaksi...</p>';
-  try{
-   const result=await getPublishedArticles();
-   const articles=result.articles;
-   const featured=document.getElementById("featuredNews");
-   if(featured){
-    const lead=articles.find(function(item){return item.image;});
-    if(lead){
-     featured.innerHTML='<a class="hero" href="berita.html?slug='+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>';
-    }else{
-     featured.innerHTML='<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
-    }
-   }
-   setDiagnostic("GitHub berhasil dihubungi; ditemukan "+articles.length+" berita berstatus Terbit.");
-   window.kpPublishedArticles=articles;
-   window.kpStoriesLoadError="";
-   startBreakingTicker(articles);
-   window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:articles}));
-   if(grid){
-    if(articles.length){
-     grid.innerHTML=articles.map(function(item){
-      const photo=item.image
-       ?'<img src="'+esc(item.image)+'" alt="'+esc(item.imageAlt||item.title)+'">'
-       :'';
-      return '<a class="news-card" href="berita.html?slug='+encodeURIComponent(item.slug)+'">'+photo+
-       '<div class="news-body"><small>'+esc(item.category.toUpperCase())+'</small>'+
-       '<h3>'+esc(item.title)+'</h3><p>'+esc(item.excerpt)+'</p>'+
-       '<div class="meta">'+esc(item.date)+' · '+esc(item.author)+'</div></div></a>';
-     }).join("");
-    }else{
-     const detail=result.errors.length
-      ?' Gagal membaca '+result.errors.length+' berkas: '+esc(result.errors.join('; '))
-      :' Periksa status berita pada panel redaksi.';
-     grid.innerHTML='<p class="cms-note">Belum ada berita berstatus Terbit.'+detail+'</p>';
-    }
-   }
-   const slug=new URLSearchParams(window.location.search).get("slug");
-   if(slug){
-    const item=articles.find(function(entry){return entry.slug===slug;});
-    const title=document.getElementById("title");
-    const category=document.getElementById("category");
-    const intro=document.getElementById("intro");
-    if(item&&title&&category){
-     category.textContent=item.category.toUpperCase();
-     title.textContent=item.title;
-     document.title=item.title+" - KabarPasifik";
-     const meta=document.querySelector(".meta");
-     if(meta)meta.textContent=(item.date?item.date+" | ":"")+item.author;
-     const cover=document.querySelector(".cover");
-     if(cover){
-      if(item.image)cover.innerHTML='<img src="'+esc(item.image)+'" alt="'+esc(item.imageAlt||item.title)+'" style="width:100%;max-height:460px;object-fit:cover;border-radius:8px">';
-      else cover.style.display="none";
-     }
-     const content=document.querySelector(".content");
-     if(content)content.innerHTML=renderBody(item.body)||"<p>"+esc(item.excerpt)+"</p>";
-     const notice=document.querySelector(".notice");
-     if(notice)notice.style.display="none";
-     if(intro)intro.style.display="none";
-    }else if(title){
-     if(category)category.textContent="BERITA TIDAK DITEMUKAN";
-     title.textContent="Berita tidak tersedia";
-     if(intro)intro.textContent="Artikel mungkin masih berstatus Draft atau tautannya tidak ditemukan.";
-    }
-   }
-  }catch(error){
-   window.kpPublishedArticles=[];
-   window.kpStoriesLoadError=String(error&&error.message||error);
-   setDiagnostic("Pengambilan berita gagal: "+window.kpStoriesLoadError);
-   const ticker=document.getElementById("breakingText");
-   if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali beberapa saat lagi.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
-   window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:[]}));
-   if(grid)grid.innerHTML='<p class="cms-note">Berita belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>';
-   if(window.console&&console.error)console.error("KabarPasifik news loader:",error);
-  }
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
- else start();
-})();
-</script>
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();</script>
 
 <script>
 (function(){

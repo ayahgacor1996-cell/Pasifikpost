@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pasifikpost.vercel.app/sitemap.xml
+Sitemap: https://pasifikpost.vercel.app/api/sitemap
