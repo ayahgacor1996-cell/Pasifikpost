@@ -9,7 +9,7 @@
 1. Buka SQL Editor pada proyek Supabase.
 2. Buka file `supabase/schema.sql` di repositori ini.
 3. Salin seluruh SQL dan jalankan.
-4. Pastikan tabel `public.articles` dan bucket `kabarpasifik-images` sudah terbentuk. Nama bucket lama sengaja dipertahankan sebagai ID teknis agar URL foto dan migrasi yang sudah ada tetap kompatibel; nama tersebut bukan merek publik CERNA.
+4. Pastikan tabel `public.articles` dan bucket `cerna-images` sudah terbentuk.
 
 ## 3. Tambahkan Environment Variables di Vercel
 Di Project Settings → Environment Variables, tambahkan untuk Production (dan Preview bila diperlukan):
@@ -25,15 +25,17 @@ Setelah menyimpan variabel, lakukan redeploy agar API dapat membacanya.
 1. Pastikan PR integrasi Supabase sudah digabung dan deployment Vercel berhasil.
 2. Masuk ke `/admin/`.
 3. Klik **Pindahkan Berita Lama** dan konfirmasi.
-4. Sistem menyalin artikel Markdown dari GitHub ke Supabase serta mencoba memindahkan foto yang berada di `public/uploads` ke bucket Supabase.
-5. Migrasi aman dijalankan ulang: data artikel diperbarui berdasarkan slug, tidak menghapus berkas lama.
+4. Sistem menyalin artikel Markdown lama dari GitHub ke Supabase serta mencoba memindahkan foto yang berada di `public/uploads` ke bucket Supabase.
+5. Migrasi aman dijalankan ulang: data artikel diperbarui berdasarkan slug, tidak menghapus berkas sumber.
 
-## 5. Verifikasi
-- Panel redaksi menampilkan seluruh berita dan draf.
+Catatan: akses GitHub pada tahap ini hanya untuk membaca dan memindahkan konten lama. Setelah migrasi, operasi tulis berita, Draft, dan foto tidak menggunakan GitHub.
+
+## 5. Verifikasi sebelum publikasi
+- Panel redaksi menampilkan seluruh berita dan draf hasil migrasi.
 - Simpan satu draf uji, muat ulang panel, pastikan masih ada.
-- Unggah foto uji, pastikan URL foto mengarah ke Supabase.
+- Pastikan Draft tidak muncul pada endpoint publik.
+- Unggah foto uji, pastikan URL foto mengarah ke Supabase Storage.
 - Terbitkan berita uji dan periksa halaman publik.
-- Pastikan draf tidak muncul di endpoint publik.
 
 ## Cara kerja setelah aktif
-Jika kedua environment variables Supabase tersedia, panel menyimpan berita ke database dan foto ke Supabase Storage. Jika belum tersedia, aplikasi tetap memakai jalur GitHub lama. Jangan hapus folder `content/berita` atau `public/uploads` sebelum migrasi dan verifikasi selesai.
+Supabase menjadi satu-satunya tempat penyimpanan berita, Draft, dan foto. Jika Supabase belum dikonfigurasi atau sedang tidak tersedia, panel akan menampilkan pesan kegagalan dan tidak akan menyimpan konten ke repositori GitHub publik. Endpoint publik juga tidak mengambil berita dari GitHub sebagai cadangan.
