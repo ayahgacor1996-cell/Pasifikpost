@@ -31,7 +31,7 @@ alter table public.articles enable row level security;
 -- Jangan membuat policy publik untuk tabel articles.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('kabarpasifik-images', 'kabarpasifik-images', true, 5242880,
+values ('cerna-images', 'cerna-images', true, 5242880,
         array['image/jpeg','image/png','image/webp'])
 on conflict (id) do update set
   public = excluded.public,
