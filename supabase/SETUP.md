@@ -1,4 +1,4 @@
-# Menyiapkan penyimpanan Supabase KabarPasifik
+# Menyiapkan penyimpanan Supabase CERNA
 
 ## 1. Buat proyek
 1. Buat proyek baru di Supabase.
