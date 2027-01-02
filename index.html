@@ -439,7 +439,7 @@ const esc=value=>String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;
 function startTicker(articles){
  const ticker=document.getElementById("breakingText");if(!ticker)return;
  if(!articles.length){ticker.textContent="Belum ada berita terbaru yang diterbitkan. Nantikan informasi dari redaksi Cerna.";ticker.style.paddingLeft="0";ticker.style.animation="none";return;}
- let i=0;function show(){const a=articles[i];ticker.textContent=a.title;ticker.href="berita.html?slug="+encodeURIComponent(a.slug);ticker.setAttribute("aria-label","Buka berita: "+a.title);ticker.style.animation="none";ticker.style.paddingLeft="100%";void ticker.offsetWidth;ticker.style.animation="";i=(i+1)%articles.length;}
+ let i=0;function show(){const a=articles[i];ticker.textContent=a.title;ticker.href="/b/"+encodeURIComponent(a.slug);ticker.setAttribute("aria-label","Buka berita: "+a.title);ticker.style.animation="none";ticker.style.paddingLeft="100%";void ticker.offsetWidth;ticker.style.animation="";i=(i+1)%articles.length;}
  show();if(articles.length>1)window.setInterval(show,19000);
 }
 async function start(){
@@ -451,24 +451,24 @@ async function start(){
   const articles=await response.json();if(!Array.isArray(articles))throw new Error("Data berita tidak valid.");
   const featured=document.getElementById("featuredNews");
   const lead=articles.find(a=>a.image);
-  if(featured)featured.innerHTML=lead?'<a class="hero" href="berita.html?slug='+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>':'<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
+  if(featured)featured.innerHTML=lead?'<a class="hero" href="/b/'+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>':'<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
   window.kpPublishedArticles=articles;window.kpStoriesLoadError="";
   startTicker(articles);window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:articles}));
 
   const trendingBox=document.getElementById("cernaTrending");
-  if(trendingBox){const trending=articles.slice(0,3);trendingBox.innerHTML=trending.length?trending.map((a,i)=>'<a class="cerna-trending-item" href="berita.html?slug='+encodeURIComponent(a.slug)+'"><span class="cerna-trending-number">0'+(i+1)+'</span><span><small>'+esc(a.category||"TERKINI")+'</small><strong>'+esc(a.title)+'</strong></span></a>').join(""):'<div class="cerna-empty">Belum ada berita yang diterbitkan.</div>';}
-  const makeCard=(a,cls)=>'<a class="'+cls+'" href="berita.html?slug='+encodeURIComponent(a.slug)+'">'+(a.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'<div class="cerna-empty">CERNA</div>')+'<div class="cerna-card-body"><small>'+esc(a.category||"CERNA")+'</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt||"")+'</p></div></a>';
+  if(trendingBox){const trending=articles.slice(0,3);trendingBox.innerHTML=trending.length?trending.map((a,i)=>'<a class="cerna-trending-item" href="/b/'+encodeURIComponent(a.slug)+'"><span class="cerna-trending-number">0'+(i+1)+'</span><span><small>'+esc(a.category||"TERKINI")+'</small><strong>'+esc(a.title)+'</strong></span></a>').join(""):'<div class="cerna-empty">Belum ada berita yang diterbitkan.</div>';}
+  const makeCard=(a,cls)=>'<a class="'+cls+'" href="/b/'+encodeURIComponent(a.slug)+'">'+(a.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'<div class="cerna-empty">CERNA</div>')+'<div class="cerna-card-body"><small>'+esc(a.category||"CERNA")+'</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt||"")+'</p></div></a>';
   const pickList=articles.filter(a=>a.image).slice(1,4);
   const picks=document.getElementById("cernaPicks");
   if(picks)picks.innerHTML=pickList.length?pickList.map(a=>makeCard(a,"cerna-pick-card")).join(""):'<div class="cerna-empty">Belum ada artikel pilihan tambahan. Artikel terbit akan tampil di sini.</div>';
   const explore=articles.filter(a=>/morotai|wisata|pantai|budaya|cerita rakyat/i.test(String(a.category||"")+" "+String(a.title||"")+" "+String(a.excerpt||""))).filter(a=>a.image).slice(0,3);
   const exploreBox=document.getElementById("cernaExplore");
   if(exploreBox)exploreBox.innerHTML=explore.length?explore.map(a=>makeCard(a,"cerna-explore-card")).join(""):'<div class="cerna-empty">Cerita dan liputan Morotai akan tampil setelah redaksi menerbitkannya.</div>';
-  const fillRubric=(id,matcher)=>{const box=document.getElementById(id);if(!box)return;const items=articles.filter(a=>matcher.test(String(a.category||"")+" "+String(a.title||"")+" "+String(a.excerpt||""))).slice(0,3);box.innerHTML=items.length?items.map(a=>'<a href="berita.html?slug='+encodeURIComponent(a.slug)+'"><small>'+esc(a.category||"")+'</small>'+esc(a.title)+'</a>').join(""):'<div class="cerna-empty">Belum ada berita pada rubrik ini.</div>';};
+  const fillRubric=(id,matcher)=>{const box=document.getElementById(id);if(!box)return;const items=articles.filter(a=>matcher.test(String(a.category||"")+" "+String(a.title||"")+" "+String(a.excerpt||""))).slice(0,3);box.innerHTML=items.length?items.map(a=>'<a href="/b/'+encodeURIComponent(a.slug)+'"><small>'+esc(a.category||"")+'</small>'+esc(a.title)+'</a>').join(""):'<div class="cerna-empty">Belum ada berita pada rubrik ini.</div>';};
   fillRubric("cernaEconomy",/ekonomi|bisnis|pasar|harga|usaha|pertanian|perikanan/i);
   fillRubric("cernaEducation",/pendidikan|sekolah|kampus|guru|siswa|beasiswa/i);
   fillRubric("cernaCulture",/budaya|adat|sejarah|tradisi|cerita rakyat|seni/i);
-  if(grid)grid.innerHTML=articles.length?articles.map(a=>'<a class="news-card" href="berita.html?slug='+encodeURIComponent(a.slug)+'">'+(a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'')+'<div class="news-body"><small>'+esc(String(a.category||"").toUpperCase())+'</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p><div class="meta">'+esc(a.date)+' · '+esc(a.author)+'</div></div></a>').join(""):'<p class="cms-note">Belum ada berita yang diterbitkan.</p>';
+  if(grid)grid.innerHTML=articles.length?articles.map(a=>'<a class="news-card" href="/b/'+encodeURIComponent(a.slug)+'">'+(a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'')+'<div class="news-body"><small>'+esc(String(a.category||"").toUpperCase())+'</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p><div class="meta">'+esc(a.date)+' · '+esc(a.author)+'</div></div></a>').join(""):'<p class="cms-note">Belum ada berita yang diterbitkan.</p>';
  }catch(error){
   window.kpPublishedArticles=[];window.kpStoriesLoadError=String(error&&error.message||error);
   const ticker=document.getElementById("breakingText");if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
@@ -494,7 +494,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    return;
   }
   track.innerHTML=articles.map(function(item){
-   const href="berita.html?slug="+encodeURIComponent(item.slug||"");
+   const href="/b/"+encodeURIComponent(item.slug||"");
    const image=String(item.image||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
    const title=String(item.title||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
    const category=String(item.category||"STORY").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
