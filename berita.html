@@ -133,7 +133,7 @@ function parse(source,filename){
  return {title:meta.title||"",slug:(meta.slug||filename.replace(/\.md$/i,"")).trim(),category:meta.category||"Morotai",date:meta.date||"",author:meta.author||"Redaksi KabarPasifik",editor:meta.editor||"",excerpt:meta.excerpt||"",image:meta.image||"",imageAlt:meta.imageAlt||"",imageCaption:meta.imageCaption||"",seoTitle:meta.seoTitle||"",seoDescription:meta.seoDescription||"",keywords:meta.keywords||"",status:(meta.status||"Draft").toLowerCase(),body:m?m[2]:""};
 }
 function bodyHtml(text){return String(text||"").trim().split(/\n\s*\n/).map(block=>{let v=esc(block.trim()).replace(/\n/g,"<br>");if(!v)return "";if(v.startsWith("### "))return "<h3>"+v.slice(4)+"</h3>";if(v.startsWith("## "))return "<h2>"+v.slice(3)+"</h2>";if(v.startsWith("# "))return "<h2>"+v.slice(2)+"</h2>";return "<p>"+v+"</p>";}).join("");}
-function card(a){return '<a class="card" href="berita.html?slug='+encodeURIComponent(a.slug)+'">'+(a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'')+'<div class="cardbody"><div class="category">'+esc(a.category)+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.excerpt)+'</p><div class="meta">'+esc(a.date)+' · '+esc(a.author)+'</div></div></a>';}
+function card(a){return '<a class="card" href="/b/'+encodeURIComponent(a.slug)+'">'+(a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.imageAlt||a.title)+'">':'')+'<div class="cardbody"><div class="category">'+esc(a.category)+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.excerpt)+'</p><div class="meta">'+esc(a.date)+' · '+esc(a.author)+'</div></div></a>';}
 function filters(){const el=document.getElementById("categoryFilters");const all='<a class="'+(!filter?'active':'')+'" href="berita.html">Semua Berita</a>';el.innerHTML=all+categories.map(c=>'<a class="'+(filter.toLowerCase()===c.toLowerCase()?'active':'')+'" href="berita.html?kategori='+encodeURIComponent(c)+'">'+esc(c)+'</a>').join("");}
 async function start(){
  filters();
@@ -146,9 +146,9 @@ async function start(){
    const detail=document.getElementById("articleDetail");detail.hidden=false;
    if(!a){document.getElementById("articleCategory").textContent="BERITA TIDAK DITEMUKAN";document.getElementById("articleTitle").textContent="Artikel tidak tersedia";return;}
    document.title=(a.seoTitle||a.title)+" - KabarPasifik";const description=document.querySelector('meta[name="description"]');if(description)description.content=a.seoDescription||a.excerpt||"Berita KabarPasifik.";
-   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=location.href;
+   const shareUrl=new URL("/b/"+encodeURIComponent(a.slug),location.origin).href;history.replaceState({}, "", shareUrl);const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=shareUrl;
    function setSocialMeta(key,value,isProperty){const selector=(isProperty?'meta[property="':'meta[name="')+key+'"]';let el=document.querySelector(selector);if(!el){el=document.createElement("meta");el.setAttribute(isProperty?"property":"name",key);document.head.appendChild(el);}el.setAttribute("content",value);}
-   setSocialMeta("og:title",a.seoTitle||a.title,true);setSocialMeta("og:description",a.seoDescription||a.excerpt||"Berita KabarPasifik.",true);setSocialMeta("og:url",location.href,true);setSocialMeta("og:type","article",true);setSocialMeta("twitter:url",location.href,false);
+   setSocialMeta("og:title",a.seoTitle||a.title,true);setSocialMeta("og:description",a.seoDescription||a.excerpt||"Berita KabarPasifik.",true);setSocialMeta("og:url",shareUrl,true);setSocialMeta("og:type","article",true);setSocialMeta("twitter:url",shareUrl,false);
    setSocialMeta("twitter:title",a.seoTitle||a.title,false);setSocialMeta("twitter:description",a.seoDescription||a.excerpt||"Berita KabarPasifik.",false);setSocialMeta("twitter:card",a.image?"summary_large_image":"summary",false);
    if(a.image){const socialImage=new URL(a.image,location.href).href;setSocialMeta("og:image",socialImage,true);setSocialMeta("twitter:image",socialImage,false);}let keywordMeta=document.querySelector('meta[name="keywords"]');if(a.keywords){if(!keywordMeta){keywordMeta=document.createElement("meta");keywordMeta.name="keywords";document.head.appendChild(keywordMeta);}keywordMeta.content=a.keywords;}document.getElementById("articleCategory").textContent=a.category;document.getElementById("articleTitle").textContent=a.title;document.getElementById("articleMeta").textContent=(a.date?a.date+" · ":"")+a.author;
    const img=document.getElementById("articleImage");if(a.image){img.src=a.image;img.alt=a.imageAlt||a.title;img.hidden=false;}const caption=document.getElementById("imageCaption");if(a.imageCaption){caption.textContent=a.imageCaption;caption.hidden=false;}
@@ -160,13 +160,13 @@ async function start(){
     if(bodyParagraphs.length>=3)bodyParagraphs[2].insertAdjacentElement("afterend",inlineAd);
     else inlineAd.hidden=true;
    }
-   const url=location.href;const title=a.title;
+   const url=shareUrl;const title=a.title;
    const share=document.getElementById("shareButtons");share.hidden=false;
    document.getElementById("shareWhatsApp").href="https://wa.me/?text="+encodeURIComponent(title+" "+url);
    document.getElementById("shareFacebook").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
    document.getElementById("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);document.getElementById("copyLink").textContent="Tautan tersalin";}catch(e){document.getElementById("copyLink").textContent="Salin manual: "+url;}});
    const related=all.filter(x=>x.slug!==a.slug&&x.category.toLowerCase()===a.category.toLowerCase()).slice(0,3);
-   if(related.length){const box=document.getElementById("relatedBox");box.hidden=false;document.getElementById("relatedList").innerHTML=related.map(x=>'<a href="berita.html?slug='+encodeURIComponent(x.slug)+'">'+esc(x.title)+'</a>').join("");}
+   if(related.length){const box=document.getElementById("relatedBox");box.hidden=false;document.getElementById("relatedList").innerHTML=related.map(x=>'<a href="/b/'+encodeURIComponent(x.slug)+'">'+esc(x.title)+'</a>').join("");}
    return;
   }
   const filtered=filter?all.filter(a=>a.category.toLowerCase()===filter.toLowerCase()):all;
