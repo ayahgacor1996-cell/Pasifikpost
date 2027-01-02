@@ -1,4 +1,4 @@
--- KabarPasifik: database berita dan penyimpanan foto
+-- CERNA: database berita dan penyimpanan foto
 -- Jalankan seluruh SQL ini di Supabase SQL Editor.
 
 create table if not exists public.articles (
@@ -27,7 +27,7 @@ create index if not exists articles_category_date_idx
   on public.articles (category, date desc);
 
 alter table public.articles enable row level security;
--- Akses dilakukan melalui API server KabarPasifik menggunakan service role.
+-- Akses dilakukan melalui API server CERNA menggunakan service role.
 -- Jangan membuat policy publik untuk tabel articles.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
