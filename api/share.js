@@ -1,4 +1,4 @@
-const SITE_NAME="KabarPasifik";
+const SITE_NAME="Cerna";
 function escapeHtml(value){
   return String(value||"").replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
@@ -30,10 +30,10 @@ module.exports=async function(req,res){
     if(!article){
       res.statusCode=404;
       res.setHeader("Content-Type","text/html; charset=utf-8");
-      return res.end("<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><title>Berita tidak ditemukan - KabarPasifik</title><body><p>Berita tidak ditemukan atau belum diterbitkan.</p><p><a href=\"/berita.html\">Kembali ke KabarPasifik</a></p></body></html>");
+      return res.end("<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><title>Berita tidak ditemukan - Cerna</title><body><p>Berita tidak ditemukan atau belum diterbitkan.</p><p><a href=\"/berita.html\">Kembali ke Cerna</a></p></body></html>");
     }
-    const title=String(article.seoTitle||article.title||"Berita KabarPasifik").trim();
-    const description=String(article.seoDescription||article.excerpt||"Berita terbaru dari KabarPasifik.").trim();
+    const title=String(article.seoTitle||article.title||"Berita Cerna").trim();
+    const description=String(article.seoDescription||article.excerpt||"Berita terbaru dari Cerna.").trim();
     const image=article.image?new URL(article.image,origin).href:"";
     const articleUrl=origin+"/b/"+encodeURIComponent(article.slug);
     const redirectUrl=origin+"/berita.html?slug="+encodeURIComponent(article.slug);
@@ -56,11 +56,11 @@ module.exports=async function(req,res){
     res.statusCode=200;
     res.setHeader("Content-Type","text/html; charset=utf-8");
     res.setHeader("Cache-Control","public, max-age=0, s-maxage=60, stale-while-revalidate=300");
-    return res.end('<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+' - KabarPasifik</title><meta name="description" content="'+escapeHtml(description)+'"><meta name="robots" content="index,follow,max-image-preview:large">'+meta.join("")+'<link rel="canonical" href="'+escapeHtml(articleUrl)+'"></head><body><p>Membuka berita KabarPasifik… <a href="'+escapeHtml(redirectUrl)+'">Lanjutkan membaca</a>.</p><script>window.location.replace('+JSON.stringify(redirectUrl)+')</script></body></html>');
+    return res.end('<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+' - Cerna</title><meta name="description" content="'+escapeHtml(description)+'"><meta name="robots" content="index,follow,max-image-preview:large">'+meta.join("")+'<link rel="canonical" href="'+escapeHtml(articleUrl)+'"></head><body><p>Membuka berita Cerna… <a href="'+escapeHtml(redirectUrl)+'">Lanjutkan membaca</a>.</p><script>window.location.replace('+JSON.stringify(redirectUrl)+')</script></body></html>');
   }catch(error){
     res.statusCode=502;
     res.setHeader("Content-Type","text/html; charset=utf-8");
     res.setHeader("Cache-Control","no-store");
-    return res.end("<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><title>KabarPasifik</title><body><p>Pratinjau berita belum dapat dimuat. Silakan buka <a href=\"/berita.html\">KabarPasifik</a>.</p></body></html>");
+    return res.end("<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><title>Cerna</title><body><p>Pratinjau berita belum dapat dimuat. Silakan buka <a href=\"/berita.html\">Cerna</a>.</p></body></html>");
   }
 };
