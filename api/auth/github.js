@@ -5,7 +5,7 @@ module.exports=async function(req,res){
  try{
   const c=config(),state=crypto.randomBytes(24).toString("hex");
   setCookie(res,"pasifikpost_oauth_state",state,600);
-  const callback="https://pasifikpost.vercel.app/api/auth/callback";
+  const callback="https://cernamor.com/api/auth/callback";
   const url=new URL("https://github.com/login/oauth/authorize");
   url.searchParams.set("client_id",c.clientId);url.searchParams.set("redirect_uri",callback);
   url.searchParams.set("scope","public_repo");url.searchParams.set("state",state);

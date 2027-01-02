@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/b/:slug",
+      "destination": "/api/share?slug=:slug"
+    }
+  ]
+}
