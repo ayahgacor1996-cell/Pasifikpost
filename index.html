@@ -453,7 +453,7 @@ async function start(){
   const lead=articles.find(a=>a.image);
   if(featured)featured.innerHTML=lead?'<a class="hero" href="/b/'+encodeURIComponent(lead.slug)+'"><img src="'+esc(lead.image)+'" alt="'+esc(lead.imageAlt||lead.title)+'"><div class="hero-content"><span class="label">BERITA PILIHAN</span><h1>'+esc(lead.title)+'</h1><p>'+esc(lead.excerpt||lead.category)+'</p></div></a>':'<div class="cms-note">Belum ada berita pilihan. Berita pilihan akan tampil setelah redaksi menerbitkan berita dengan foto sampul.</div>';
   window.kpPublishedArticles=articles;window.kpStoriesLoadError="";
-  startTicker(articles);window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:articles}));
+  startTicker(articles);window.dispatchEvent(new CustomEvent("cerna:stories-ready",{detail:articles}));
 
   const trendingBox=document.getElementById("cernaTrending");
   if(trendingBox){const trending=articles.slice(0,3);trendingBox.innerHTML=trending.length?trending.map((a,i)=>'<a class="cerna-trending-item" href="/b/'+encodeURIComponent(a.slug)+'"><span class="cerna-trending-number">0'+(i+1)+'</span><span><small>'+esc(a.category||"TERKINI")+'</small><strong>'+esc(a.title)+'</strong></span></a>').join(""):'<div class="cerna-empty">Belum ada berita yang diterbitkan.</div>';}
@@ -472,7 +472,7 @@ async function start(){
  }catch(error){
   window.kpPublishedArticles=[];window.kpStoriesLoadError=String(error&&error.message||error);
   const ticker=document.getElementById("breakingText");if(ticker){ticker.textContent="Berita terbaru belum dapat dimuat. Silakan coba kembali.";ticker.style.paddingLeft="0";ticker.style.animation="none";}
-  window.dispatchEvent(new CustomEvent("kabarpasifik:stories-ready",{detail:[]}));
+  window.dispatchEvent(new CustomEvent("cerna:stories-ready",{detail:[]}));
   if(grid)grid.innerHTML='<p class="cms-note">Berita belum dapat dimuat. Silakan coba kembali beberapa saat lagi.</p>';
   if(console&&console.error)console.error("Cerna:",error);
  }
@@ -501,7 +501,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    return '<a class="kp-story-card" href="'+href+'"><img loading="lazy" src="'+image+'" alt="'+title+'"><span class="kp-story-tag">'+category+'</span><span class="kp-story-title">'+title+'</span></a>';
   }).join("");
  }
- window.addEventListener("kabarpasifik:stories-ready",function(event){renderStories(event.detail||[]);});
+ window.addEventListener("cerna:stories-ready",function(event){renderStories(event.detail||[]);});
  if(Array.isArray(window.kpPublishedArticles))renderStories(window.kpPublishedArticles);
 })();
 </script>
